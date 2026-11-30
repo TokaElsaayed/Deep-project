@@ -126,7 +126,11 @@ def run_trial(
     """Train one fresh model with Experiment 9's recipe and return its validation scores."""
     seed_everything(seed)
     train_loader.generator.manual_seed(seed)
-    model = ScratchResNet(num_classes=NUM_CLASSES, dropout=float(fixed["dropout"])).to(device)
+    model = ScratchResNet(
+        num_classes=NUM_CLASSES,
+        dropout=float(fixed["dropout"]),
+        stem_stride=int(fixed.get("stem_stride", 2)),
+    ).to(device)
     criterion = nn.CrossEntropyLoss(label_smoothing=float(fixed["label_smoothing"]))
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=params["max_lr"], weight_decay=params["weight_decay"]
@@ -509,6 +513,7 @@ def train_final_candidate(candidate: dict[str, Any], context: dict[str, Any]) ->
             label_smoothing=float(fixed["label_smoothing"]),
             cutmix_probability=float(fixed["cutmix_probability"]),
             seed=context["seed"],
+            stem_stride=int(fixed.get("stem_stride", 2)),
         ),
         context["device"],
     )
@@ -521,6 +526,7 @@ def train_final_candidate(candidate: dict[str, Any], context: dict[str, Any]) ->
             checkpoint=run_dir / "best.pth",
             output_dir=run_dir,
             batch_size=int(fixed["batch_size"]),
+            stem_stride=int(fixed.get("stem_stride", 2)),
         ),
         context["device"],
     )

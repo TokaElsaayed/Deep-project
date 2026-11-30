@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from models.scratch_resnet import ScratchResNet  # noqa: E402
+from models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE  # noqa: E402
 from training.train_scratch_resnet import (  # noqa: E402
     CACHE_SIZE, DEFAULT_MEAN, DEFAULT_STD, IMAGE_SIZE, NUM_CLASSES,
-    load_splits, load_hf_split, to_pil,
+    load_checkpoint, load_splits, load_hf_split, to_pil,
 )
 
 
@@ -49,6 +49,8 @@ def arguments() -> argparse.Namespace:
     parser.add_argument("--gradcam-count", type=int, default=16)
     parser.add_argument("--examples-count", type=int, default=20)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--stem-stride", type=int, choices=(1, 2), default=EXPERIMENT_9_STEM_STRIDE,
+                        help="2 for Experiment 9 (default); 1 for the recorded tuning/final runs.")
     return parser.parse_args()
 
 
@@ -86,16 +88,9 @@ def load_test_data(split_csv: Path, batch_size: int, device: torch.device):
     return loader, images, np.asarray(labels), ids, class_names_for(source)
 
 
-def restore_model(checkpoint_path: Path, device: torch.device):
-    if not checkpoint_path.is_file():
-        raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
-    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
-    if not isinstance(checkpoint, dict) or "model_state_dict" not in checkpoint:
-        raise ValueError("Expected the project's checkpoint with a model_state_dict entry.")
-    model = ScratchResNet(num_classes=NUM_CLASSES).to(device)
-    model.load_state_dict(checkpoint["model_state_dict"], strict=True)
-    model.eval()
-    return model, checkpoint
+def restore_model(checkpoint_path: Path, device: torch.device, stem_stride: int):
+    # Same loader as training/evaluation, so the two can't drift apart again.
+    return load_checkpoint(checkpoint_path, device, stem_stride)
 
 
 @torch.inference_mode()
@@ -243,7 +238,7 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
-    model, checkpoint = restore_model(args.checkpoint, device)
+    model, checkpoint = restore_model(args.checkpoint, device, args.stem_stride)
     loader, images, truths, ids, names = load_test_data(args.split_csv, args.batch_size, device)
     predictions, probabilities = predict(model, loader, device)
     confidence = probabilities.max(axis=1)

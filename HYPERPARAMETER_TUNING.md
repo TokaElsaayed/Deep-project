@@ -11,6 +11,8 @@ This step tunes the scratch-trained ResNet from Experiment 9 (`src/models/scratc
 
 Learning rate and weight decay are the two settings that most affect how this model trains and how much it overfits. Dropout (0.3), label smoothing (0.1), CutMix probability (0.5) and batch size (64) stay at their Experiment 9 values. The search space and the fixed values are set in `configs/hyperparameter_tuning.yaml`. To tune another hyperparameter, add an entry under `search_space`, for example `dropout`, which is read from `fixed` today. Any tuned parameter also has to be wired into `run_trial`.
 
+**Architecture note (stem stride).** All recorded tuning and final runs used a ScratchResNet with a **stride-1** stem. The Experiment 9 checkpoint they are compared against was trained with **stride 2** (see `docs/report/bug_postmortem.md`). The runs are comparable with each other, but they tune a stride-1 variant, not Experiment 9 itself; that includes the retrained "Experiment 9 settings" baseline. `fixed.stem_stride: 1` in `configs/hyperparameter_tuning.yaml` keeps them reproducible. Set it to 2 to tune the Experiment 9 architecture.
+
 ## How the comparison is kept fair
 
 - **Same search box.** Random search and Optuna sample from the range between the lowest and highest grid values.

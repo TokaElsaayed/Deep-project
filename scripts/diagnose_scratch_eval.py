@@ -224,7 +224,7 @@ def main() -> None:
             print(f"VERDICT: no variant reproduces the target within ±{args.tolerance * 100:.1f} points. "
                   "The cause is something this script does not vary; report this.")
         else:
-            strides = sorted(matches["stem_stride"].unique())
+            strides = sorted(int(s) for s in matches["stem_stride"].unique())
             print(f"VERDICT: {len(matches)} variant(s) match the target; their stem stride(s): {strides}.")
             if strides == [2]:
                 print("Only stride 2 reproduces the stored result: the checkpoint was trained with a stride-2 "
