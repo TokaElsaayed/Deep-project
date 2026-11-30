@@ -12,7 +12,7 @@ Train a convolutional neural network from random initialization to classify 200 
 - Random seed: 42
 
 ## Architecture
-- Convolutional stem with 64 output channels
+- Convolutional stem: 3×3 convolution, 64 output channels, **stride 2** (a 128×128 input reaches the last stage as an 8×8 map)
 - Four residual stages with widths 64, 128, 256, and 512
 - Two residual blocks per stage
 - Adaptive average pooling
@@ -37,6 +37,8 @@ Train a convolutional neural network from random initialization to classify 200 
 - Test accuracy with horizontal-flip test-time augmentation (TTA): 56.56%
 
 TTA averages predictions from the original and horizontally flipped versions of each test image. It is reported separately from standard test accuracy.
+
+Verification (2026-12-01): `scripts/diagnose_scratch_eval.py --split test` reproduced the standard test accuracy exactly (3,247 / 5,794 = 56.04%) with a stride-2 stem. An earlier evaluation that reported 22.6% loaded this checkpoint into a stride-1 model; see `docs/report/bug_postmortem.md`.
 
 ## Artifacts
 - `best.pth`: best model checkpoint
