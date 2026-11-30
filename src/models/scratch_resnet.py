@@ -39,15 +39,28 @@ class ResidualBlockV3(nn.Module):
         return self.relu(out + identity)
 
 
-class ScratchResNet(nn.Module):
-    """ResNet-style CNN trained from scratch for 200 bird classes."""
+EXPERIMENT_9_STEM_STRIDE = 2
 
-    def __init__(self, num_classes=200, dropout=0.3):
+
+class ScratchResNet(nn.Module):
+    """ResNet-style CNN trained from scratch for 200 bird classes.
+
+    stem_stride: stride of the first convolution. Experiment 9 (outputs/baseline/best.pth)
+    was trained with 2, so a 128x128 input reaches the last stage as an 8x8 map. With 1 the
+    same weights load without error (a stride has no parameters) but see 2x larger feature
+    maps than in training; that mismatch caused the 22.6% evaluation bug
+    (docs/report/bug_postmortem.md). The recorded hyperparameter-tuning runs used 1.
+    """
+
+    def __init__(self, num_classes=200, dropout=0.3, stem_stride=EXPERIMENT_9_STEM_STRIDE):
         super().__init__()
+        if stem_stride not in (1, 2):
+            raise ValueError(f"stem_stride must be 1 or 2, got {stem_stride!r}")
+        self.stem_stride = int(stem_stride)
 
         self.stem = nn.Sequential(
             nn.Conv2d(
-                3, 64, kernel_size=3, stride=1,
+                3, 64, kernel_size=3, stride=self.stem_stride,
                 padding=1, bias=False
             ),
             nn.BatchNorm2d(64),

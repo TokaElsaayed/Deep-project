@@ -36,7 +36,7 @@ if str(SRC_DIR) not in sys.path:
 
 # Use the one canonical model implementation. This architecture is compatible
 # with the committed Experiment 9 checkpoint.
-from models.scratch_resnet import ScratchResNet  # noqa: E402
+from models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE, ScratchResNet  # noqa: E402
 
 DEFAULT_SPLITS = PROJECT_ROOT / "outputs" / "eda" / "splits.csv"
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "outputs" / "baseline" / "best.pth"
@@ -285,7 +285,7 @@ def train(args: argparse.Namespace, device: torch.device) -> None:
     train_loader, val_loader, split_sizes = build_train_and_validation_loaders(
         args.split_csv, args.batch_size, args.seed, device
     )
-    model = ScratchResNet(num_classes=NUM_CLASSES).to(device)
+    model = ScratchResNet(num_classes=NUM_CLASSES, stem_stride=args.stem_stride).to(device)
     criterion = nn.CrossEntropyLoss(label_smoothing=args.label_smoothing)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=args.max_lr, weight_decay=args.weight_decay
@@ -306,6 +306,7 @@ def train(args: argparse.Namespace, device: torch.device) -> None:
 
     config = {
         "architecture": "ScratchResNet",
+        "stem_stride": args.stem_stride,
         "num_classes": NUM_CLASSES,
         "seed": args.seed,
         "epochs": args.epochs,
@@ -401,7 +402,18 @@ def train(args: argparse.Namespace, device: torch.device) -> None:
     print("The test images were not loaded or evaluated during training.")
 
 
-def load_checkpoint(checkpoint_path: Path, device: torch.device) -> tuple[nn.Module, dict[str, Any]]:
+def load_checkpoint(
+    checkpoint_path: Path,
+    device: torch.device,
+    stem_stride: int = EXPERIMENT_9_STEM_STRIDE,
+) -> tuple[nn.Module, dict[str, Any]]:
+    """Load a ScratchResNet checkpoint with the stem stride it was trained with.
+
+    Checkpoints saved by this script record their stride in config["stem_stride"], which
+    always wins. Older checkpoints (Experiment 9, the Kaggle tuning/final runs) don't
+    record it, so the caller's stem_stride is used: 2 for Experiment 9, 1 for tuning runs.
+    strict=True cannot catch a wrong stride because a stride has no weights.
+    """
     if not checkpoint_path.exists():
         raise FileNotFoundError(
             f"Checkpoint not found: {checkpoint_path}\n"
@@ -410,14 +422,18 @@ def load_checkpoint(checkpoint_path: Path, device: torch.device) -> tuple[nn.Mod
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     if not isinstance(checkpoint, dict) or "model_state_dict" not in checkpoint:
         raise ValueError(f"Unsupported checkpoint format: {checkpoint_path}")
-    model = ScratchResNet(num_classes=NUM_CLASSES).to(device)
+    recorded = (checkpoint.get("config") or {}).get("stem_stride")
+    if recorded is not None and int(recorded) != int(stem_stride):
+        print(f"Checkpoint records stem_stride={recorded}; using it instead of {stem_stride}.")
+    stride = int(recorded) if recorded is not None else int(stem_stride)
+    model = ScratchResNet(num_classes=NUM_CLASSES, stem_stride=stride).to(device)
     model.load_state_dict(checkpoint["model_state_dict"], strict=True)
     model.eval()
     return model, checkpoint
 
 
 def smoke_test(args: argparse.Namespace, device: torch.device) -> None:
-    model, checkpoint = load_checkpoint(args.checkpoint, device)
+    model, checkpoint = load_checkpoint(args.checkpoint, device, args.stem_stride)
     with torch.no_grad():
         sample = torch.randn(2, 3, IMAGE_SIZE, IMAGE_SIZE, device=device)
         logits = model(sample)
@@ -433,7 +449,9 @@ def smoke_test(args: argparse.Namespace, device: torch.device) -> None:
 
 
 def evaluate_test(args: argparse.Namespace, device: torch.device) -> None:
-    model, checkpoint = load_checkpoint(args.checkpoint, device)
+    model, checkpoint = load_checkpoint(
+        args.checkpoint, device, getattr(args, "stem_stride", EXPERIMENT_9_STEM_STRIDE)
+    )
     test_loader, test_count = build_test_loader(args.split_csv, args.batch_size, device)
     print(f"Checkpoint epoch: {checkpoint.get('epoch', 'unknown')}")
     saved_val = checkpoint.get("best_val_accuracy")
@@ -488,6 +506,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--label-smoothing", type=float, default=0.1)
     parser.add_argument("--cutmix-probability", type=float, default=0.5)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--stem-stride",
+        type=int,
+        choices=(1, 2),
+        default=EXPERIMENT_9_STEM_STRIDE,
+        help="Stride of the first convolution. 2 = Experiment 9 (default); 1 = the recorded "
+        "tuning/final runs. Ignored when loading a checkpoint that records its own stride.",
+    )
     args = parser.parse_args()
     if args.epochs <= 0:
         parser.error("--epochs must be positive")
