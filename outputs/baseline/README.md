@@ -45,26 +45,19 @@ Verification (2026-12-01): `scripts/diagnose_scratch_eval.py --split test` repro
 - `history.csv`: training and validation metrics by epoch
 - `loss_curves.png`: loss plot
 - `accuracy_curves.png`: accuracy plot
-- `training_curves.png`: previously recorded training curves
+- `training_curves.png`: curves of the earlier basic CNN, not of Experiment 9 (see `README_basic_cnn.md`)
 
 ## Notes
-The original basic CNN baseline and its documentation are preserved separately. The results in this README describe Experiment 9.
+The first scratch model, a 3-layer basic CNN (10.01% test accuracy), is documented in `README_basic_cnn.md` as a superseded experiment, including why it failed. The results in this README describe Experiment 9.
 
 The test set should be used for final evaluation, not for selecting hyperparameters.
 
+## Reproducing this run
 
-## Longer-training experiment
-
-To test whether additional training improves the scratch CNN, run up to
-100 epochs and save the experiment separately from this recorded baseline:
-
-```powershell
-python baseline_cnn_complete.py --epochs 100 --output-dir outputs/baseline_extended
+```bash
+python src/training/train_scratch_resnet.py --mode train --epochs 100
+python src/training/train_scratch_resnet.py --mode evaluate --checkpoint outputs/baseline_reproduced/best.pth --output-dir outputs/baseline_reproduced
 ```
 
-The script saves the checkpoint with the highest validation accuracy and
-reports test accuracy once at the end. Compare the new validation and test
-results with the baseline above; do not replace the baseline record. More
-epochs may not improve accuracy, so use the validation-selected checkpoint
-and report the measured results.
+The defaults match the configuration above (stem stride 2, max_lr 0.002, weight decay 0.03, seed 42). Training writes to `outputs/baseline_reproduced/` so this recorded run is never overwritten. It keeps the checkpoint with the highest validation accuracy and does not load the test set; `--mode evaluate` then evaluates that checkpoint on the test set once. For tuned settings of this model, see `outputs/hyperparameter_tuning/README.md`.
 
