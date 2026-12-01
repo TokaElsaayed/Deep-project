@@ -13,6 +13,6 @@ tqdm>=4.65
 datasets>=2.18          # CUB from the Hugging Face Hub
 pyspellchecker>=0.7     # caption cleaning (EDA)
 optuna>=3.5             # hyperparameter tuning
-mlflow-skinny>=2.10     # experiment tracking (logging); `pip install mlflow` adds the `mlflow ui` web viewer
+mlflow>=2.10            # experiment tracking (SQLite store mlflow.db) and the `mlflow ui` viewer
 transformers>=4.40      # CLIP benchmark only
 # Optional: wandb>=0.16 (tracking backend `wandb`)

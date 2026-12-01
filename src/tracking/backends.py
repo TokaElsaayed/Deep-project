@@ -52,12 +52,18 @@ class MemoryTracker(Tracker):
 
 
 class MLflowTracker(Tracker):
-    """Local file store by default (<root>/mlruns); view with `mlflow ui --backend-store-uri <that path>`."""
+    """Default store: SQLite database <root>/mlflow.db with artifacts in <root>/mlartifacts.
+    (MLflow 3 rejects the old ./mlruns folder store.) View with:
+        mlflow ui --backend-store-uri sqlite:///mlflow.db       (from the repository root)
+    """
 
-    def __init__(self, experiment: str, tracking_uri: str):
+    def __init__(self, experiment: str, tracking_uri: str, artifact_root: Path | None = None):
         import mlflow  # optional dependency
         self.mlflow = mlflow
         mlflow.set_tracking_uri(tracking_uri)
+        if mlflow.get_experiment_by_name(experiment) is None:
+            mlflow.create_experiment(experiment, artifact_location=Path(artifact_root).resolve().as_uri()
+                                     if artifact_root else None)
         mlflow.set_experiment(experiment)
 
     def start_run(self, run_name, tags=None):
@@ -123,7 +129,9 @@ def get_tracker(backend: str = "none", experiment: str = "cub200-classification"
     if backend in (None, "", "none"):
         return NoOpTracker()
     if backend == "mlflow":
-        return MLflowTracker(experiment, tracking_uri or (root / "mlruns").resolve().as_uri())
+        if tracking_uri is None:
+            tracking_uri = "sqlite:///" + (root / "mlflow.db").resolve().as_posix()
+        return MLflowTracker(experiment, tracking_uri, artifact_root=root / "mlartifacts")
     if backend == "wandb":
         return WandbTracker(experiment, root)
     raise ValueError(f"Unknown tracking backend {backend!r}; choose from {BACKENDS}.")

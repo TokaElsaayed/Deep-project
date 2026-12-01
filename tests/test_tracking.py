@@ -48,19 +48,26 @@ class TrackerTests(unittest.TestCase):
 
     @unittest.skipUnless(importlib.util.find_spec("mlflow"), "mlflow not installed")
     def test_mlflow_backend_round_trip(self):
+        import shutil
         import mlflow
-        with tempfile.TemporaryDirectory() as folder:
-            uri = Path(folder).resolve().as_uri()
-            tracker = get_tracker("mlflow", "unit-test", tracking_uri=uri)
+        folder = Path(tempfile.mkdtemp())
+        try:
+            artifact = folder / "curve.txt"
+            artifact.write_text("x")
+            tracker = get_tracker("mlflow", "unit-test", root=folder)      # default store: <root>/mlflow.db
             with tracker.run("r", {"origin": "test"}):
                 tracker.log_params({"lr": 0.1})
                 tracker.log_metrics({"acc": 0.5}, step=1)
                 tracker.log_metrics({"acc": 0.7}, step=2)
-            mlflow.set_tracking_uri(uri)
+                tracker.log_artifact(artifact)
+            self.assertTrue((folder / "mlflow.db").is_file())
             runs = mlflow.search_runs(experiment_names=["unit-test"])
             self.assertEqual(len(runs), 1)
             self.assertAlmostEqual(float(runs["metrics.acc"].iloc[0]), 0.7)
             self.assertEqual(runs["params.lr"].iloc[0], "0.1")
+            self.assertTrue(list((folder / "mlartifacts").rglob("curve.txt")))
+        finally:
+            shutil.rmtree(folder, ignore_errors=True)   # Windows may still hold the SQLite file
 
 
 class BackfillTests(unittest.TestCase):

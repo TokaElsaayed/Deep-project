@@ -21,7 +21,8 @@ python -m src.cli evaluate --config configs/cls_efficientnet_b3.yaml          # 
 python -m src.cli predict  --config configs/cls_efficientnet_b3.yaml --smoke  # --smoke on any command = quick check
 python -m src.visualization.gradcam_report --config configs/gradcam.yaml
 python -m src.evaluation.benchmark                                           # CLIP zero-shot + linear probe
-python -m src.tracking.backfill --backend mlflow && mlflow ui                 # experiment tracking
+python -m src.tracking.backfill --backend mlflow                             # experiment tracking (mlflow.db)
+mlflow ui --backend-store-uri sqlite:///mlflow.db                            # view the runs at http://127.0.0.1:5000
 python -m unittest discover -s tests                                         # RUN_SLOW=1 also reproduces 56.04%
 ```
 

@@ -18,6 +18,8 @@ transfer-learning-latest.zip
 outputs/hyperparameter_tuning/*.db
 
 # MLflow tracking store (rebuild with: python -m src.tracking.backfill --backend mlflow)
+mlflow.db
+mlartifacts/
 mlruns/
 wandb/
 # CLI re-runs and smoke checks (never the committed results)

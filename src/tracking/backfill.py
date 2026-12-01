@@ -4,8 +4,8 @@ These runs happened before tracking existed (Kaggle/Colab notebooks). Nothing is
 re-computed: every number is read from the file named in the run's `source` tag, and every run is
 tagged `origin=backfilled` so it can't be mistaken for a live-logged run.
 
-    python -m src.tracking.backfill --backend mlflow            # writes ./mlruns
-    mlflow ui --backend-store-uri ./mlruns                      # then open http://127.0.0.1:5000
+    python -m src.tracking.backfill --backend mlflow            # writes ./mlflow.db (+ ./mlartifacts)
+    mlflow ui --backend-store-uri sqlite:///mlflow.db           # then open http://127.0.0.1:5000
     python -m src.tracking.backfill --dry-run                   # print what would be logged
 """
 from __future__ import annotations
@@ -173,7 +173,7 @@ def main(argv=None) -> None:
     parser.add_argument("--backend", choices=BACKENDS, default="mlflow")
     parser.add_argument("--experiment", default="cub200-classification")
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository root holding the result files.")
-    parser.add_argument("--tracking-uri", help="MLflow tracking URI (default: <root>/mlruns).")
+    parser.add_argument("--tracking-uri", help="MLflow tracking URI (default: sqlite:///<root>/mlflow.db).")
     parser.add_argument("--dry-run", action="store_true", help="Print the runs instead of logging them.")
     args = parser.parse_args(argv)
 

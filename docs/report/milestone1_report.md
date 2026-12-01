@@ -83,7 +83,7 @@ Hyperparameter tuning helped a little. The Optuna setting reached 57.70% test, a
 - **Tracking:** `src/tracking/` exposes a `Tracker` interface with MLflow, W&B and no-op backends.
   - The finished experiments were backfilled from the committed result files with `python -m src.tracking.backfill`, and every one is tagged `origin=backfilled`.
   - New CLI runs log per-epoch metrics live.
-  - To view them: `pip install mlflow`, then `mlflow ui`.
+  - To view them, run `mlflow ui --backend-store-uri sqlite:///mlflow.db` from the repository root.
 - **Tests:** `python -m unittest discover -s tests`. Set `RUN_SLOW=1` to also reproduce the 56.04% test accuracy.
 
 ## 9. Limitations and what was not done
