@@ -9,7 +9,7 @@
 | 4 | Two versions of the transfer results | ✅ | `evaluation_metrics.json` is authoritative; a re-evaluation reproduced it to within 1 image (`docs/report/transfer_results_verification.md`). |
 | 5 | Tuning results only on Kaggle | 🟡 | The final 100-epoch retrains were recovered from the notebook log (`outputs/hyperparameter_tuning/`). The per-method search comparison was lost; re-running it takes about 2.5 GPU hours. |
 | 6 | Basic CNN val == test == 10.01% | ✅ | Documented as a superseded experiment, with the reasons it failed. Both values are arithmetically possible (90/899, 580/5,794) and can't be re-checked. |
-| 7 | Missing components | ✅ | Tracking (`src/tracking`), CLI with predict (`src/cli.py`), benchmark (`src/evaluation/benchmark.py`, `docs/report/benchmark.md`; CLIP numbers pending a GPU run), Grad-CAM for transfer models with written analysis (`outputs/gradcam/`), and report text (`docs/report/milestone1_report.md`). |
+| 7 | Missing components | ✅ | Tracking (`src/tracking`), CLI with predict (`src/cli.py`), benchmark (`src/evaluation/benchmark.py`, `docs/report/benchmark.md`; CLIP ViT-B/16 on our split: 55.32% zero-shot, 80.32% linear probe), Grad-CAM for transfer models with written analysis (`outputs/gradcam/`), and report text (`docs/report/milestone1_report.md`). |
 
 The audit below is kept unchanged as the record of the state on 2026-11-03.
 

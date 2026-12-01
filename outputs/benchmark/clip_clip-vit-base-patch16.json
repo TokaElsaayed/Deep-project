@@ -1,0 +1,39 @@
+{
+  "model": "openai/clip-vit-base-patch16",
+  "smoke": false,
+  "images": {
+    "train": 5092,
+    "validation": 899,
+    "test": 5794
+  },
+  "prompt_template": "a photo of a {}, a type of bird.",
+  "zero_shot": {
+    "validation": {
+      "accuracy": 0.5283648498331479,
+      "macro_f1": 0.5016641915856985
+    },
+    "test": {
+      "accuracy": 0.5531584397652745,
+      "macro_f1": 0.534686049384969
+    }
+  },
+  "linear_probe": {
+    "selected_C": 30.0,
+    "validation_accuracy_per_C": {
+      "0.1": 0.5650723025583982,
+      "0.3": 0.6618464961067854,
+      "1.0": 0.699666295884316,
+      "3.0": 0.7775305895439377,
+      "10.0": 0.7986651835372637,
+      "30.0": 0.8053392658509455,
+      "100.0": 0.7997775305895439
+    },
+    "test": {
+      "accuracy": 0.8032447359337246,
+      "macro_f1": 0.8039008819412765
+    }
+  },
+  "encode_seconds": 118.92834079099998,
+  "device": "cuda",
+  "protocol": "same splits.csv as our models; probe trained on train, C chosen on validation, test scored once"
+}

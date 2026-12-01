@@ -26,7 +26,7 @@
 All of them are also in the MLflow experiment `cub200-classification` (see section 8).
 
 **Verification:**
-- The scratch result was reproduced exactly: 3,247 of 5,794 images correct (`docs/report/bug_postmortem.md`).
+- The scratch result was reproduced exactly: 3,247 of 5,794 images correct (`docs/report/bug_postmortem.md`). It was reproduced again through the new CLI on Colab (`python -m src.cli evaluate --config configs/cls_scratch_resnet.yaml`, 2026-12-01): 56.04% standard, 56.54% with flip TTA. The reported TTA value is 56.56%, so that is 1 image apart, from mixed-precision rounding.
 - The EfficientNet-B3 result was reproduced to within 1 image (`docs/report/transfer_results_verification.md`).
 
 ## 3. Metrics
@@ -49,6 +49,7 @@ All of them are also in the MLflow experiment `cub200-classification` (see secti
 - **Selection rule.** The model with the highest **validation** accuracy is selected. EfficientNet-B3 feature extraction has the highest validation accuracy of all models: 69.30%, compared with 68.85% for its own fine-tuning stage, 64.29% for ResNet-50, and 53.95% for the best scratch model.
 - **Test result.** Its test accuracy of 70.31% was looked at only after the choice was made.
 - **Cost.** It is also the cheapest to train: only the 200-class linear head learns (about 0.3 M parameters on top of 1,536 frozen features). The whole run took 35 minutes on a T4.
+- **Not compared against.** The CLIP linear probe from the benchmark (80.32% test) is higher. It is an external pretrained model evaluated with our protocol, used as a reference rather than as a candidate. It shows the clearest way to improve: better frozen features (section 7).
 
 ## 5. Why the frozen EfficientNet-B3 beats the fine-tuned ResNet-50
 
@@ -70,7 +71,9 @@ Hyperparameter tuning helped a little. The Optuna setting reached 57.70% test, a
 ## 7. Explainability and benchmark
 
 - **Grad-CAM** (`outputs/gradcam/`, `src/visualization/gradcam.py`): the module is our own hook-based implementation, tested against a direct autograd computation. Findings: each model has a typical map style; the best model uses context the most; errors are either (a) right region but look-alike species, or (b) wrong-class evidence taken from the background.
-- **Benchmark** (`docs/report/benchmark.md`): published methods reach 84–92% on the same test images. The main reasons for our gap are 448 px inputs, full fine-tuning, 15% more training data and part-based architectures. CLIP zero-shot and linear-probe results on our split are measured by `python -m src.evaluation.benchmark`.
+- **Benchmark** (`docs/report/benchmark.md`): published methods reach 84–92% on the same test images. The main reasons for our gap are 448 px inputs, full fine-tuning, 15% more training data and part-based architectures.
+
+  On **our** split, CLIP ViT-B/16 reaches **55.32% zero-shot**, with no CUB training: that is level with our scratch ResNet. A **linear probe** on its frozen features reaches **80.32%**, 10 points above our best model with the same frozen-backbone-plus-linear-head recipe. The difference is the pretraining data: web image-text pairs vs ImageNet-1k. This is the strongest evidence that, for 5,092 images, feature quality matters more than anything we tuned. It also makes CLIP the natural backbone for the captioning milestone.
 
 ## 8. Reproducibility
 

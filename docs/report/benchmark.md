@@ -22,12 +22,24 @@ All rows report top-1 accuracy on the official CUB-200-2011 test split (5,794 im
 | Scratch ResNet (Experiment 9) | from scratch | 128 px | 56.04% (56.56% with flip TTA) | 55.80%¹ |
 | ResNet-50 | ImageNet, last stage fine-tuned | 224 px | 66.29% | 66.23% |
 | EfficientNet-B3 | ImageNet, frozen backbone + linear head | 300 px | **70.31%** | **70.33%** |
-| CLIP zero-shot | no training on CUB | 224 px | *pending: run `python -m src.evaluation.benchmark`* | |
-| CLIP linear probe | frozen CLIP + logistic regression (C chosen on validation) | 224 px | *pending* | |
+| CLIP ViT-B/16, zero-shot | no training on CUB, class names only | 224 px | 55.32% | 53.47% |
+| CLIP ViT-B/16, linear probe | frozen CLIP + logistic regression, C = 30 chosen on validation (80.53%) | 224 px | **80.32%** | **80.39%** |
 
 ¹ From the float32 re-evaluation in `outputs/scratch_resnet_visualizations/evaluation_summary.json`, which gives 56.02% accuracy. The reported 56.04% used mixed precision; the difference is 1 image.
 
-The CLIP rows are measured on **our** splits (`outputs/eda/splits.csv`) with the same protocol as our models: train on the 5,092 training images, choose settings on the 899 validation images, and score the test set once. When the run is done, copy the two accuracies from `outputs/benchmark/clip_clip-vit-base-patch16.json` into this table.
+The CLIP rows are measured on **our** splits (`outputs/eda/splits.csv`) with the same protocol as our models: train on the 5,092 training images, choose settings on the 899 validation images, and score the test set once.
+
+- **Run:** `python -m src.evaluation.benchmark` on a Colab T4, 2026-12-01. Encoding all 11,785 images took 2 minutes.
+- **Results:** `outputs/benchmark/clip_clip-vit-base-patch16.json`, with test predictions in the CSV next to it.
+- **Tracking:** logged to MLflow as run `clip_clip-vit-base-patch16`.
+
+Validation accuracy of the linear probe for each regularization strength C:
+
+| C | 0.1 | 0.3 | 1 | 3 | 10 | **30** | 100 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Val acc | 56.5% | 66.2% | 70.0% | 77.8% | 79.9% | **80.5%** | 80.0% |
+
+The selected C lies inside the grid, not at its edge, so a wider grid would not obviously help.
 
 ## 3. Why we are 14–21 points below the published fine-grained results
 
@@ -40,4 +52,15 @@ The most direct comparison is ResNet-50: the published fine-tuned baseline reach
 
 Points 1–3 also explain the order of our own models (EfficientNet-B3 > ResNet-50 > scratch): more pretraining and higher resolution help most. The scratch model saw no pretraining data at all and uses 128 px inputs.
 
-**Expected position of CLIP.** CLIP's zero-shot accuracy depends only on the class names; CUB was never used to train it. A linear probe on CLIP features uses our training set like our models do. It tests whether a model pretrained on hundreds of millions of image-text pairs gives better frozen features than ImageNet. This section will be completed with the measured numbers, with no expectation written in advance.
+## 4. What the CLIP results show
+
+- **Zero-shot (55.32%).** With no bird training data at all, CLIP matches our scratch ResNet (56.04%), which was trained for 100 epochs on 5,092 labelled images. It works only from the class *names*, so it is weakest on large groups of similar species whose names carry little visual information:
+- vireos: 23% over 7 species
+- sparrows: 33% over 21 species
+- gulls: 36%
+- flycatchers: 41%
+
+It does best on distinctive groups: buntings 87%, grosbeaks 82%. (These figures are per-group accuracies, computed from `clip_clip-vit-base-patch16_test_predictions.csv` by the last word of the class name.) Our value is consistent with the 50–55% range reported in the literature.
+- **Linear probe (80.32%).** A single logistic-regression layer on frozen CLIP features beats **all** our models, including the final EfficientNet-B3 (70.31%) by 10 points. The two set-ups are almost the same: a frozen pretrained backbone plus a linear classifier, trained on the same 5,092 images and selected on the same validation set. The input is even smaller (224 vs 300 px). The difference is the **pretraining data**: CLIP's image encoder was trained on hundreds of millions of image-text pairs, whose captions often name the exact species. ImageNet-1k contains only about 60 bird classes among 1,000. Even this probe stays weakest on terns (62%), flycatchers (63%) and gulls (64%). These are the same look-alike groups that dominate EfficientNet-B3's most-confused pairs in the Grad-CAM analysis.
+- **Takeaway.** For a small fine-grained dataset, the quality of the frozen features matters more than anything we tuned. This supports the conclusion of the FE-vs-FT analysis (`milestone1_report.md`, section 5), and it is the strongest candidate backbone for the captioning milestone, which needs image-language features anyway.
+- **Not used as our final model.** The CLIP probe serves as a benchmark: an external pretrained model evaluated with our protocol. The milestone's final model is chosen among the models we trained (EfficientNet-B3). It is still below the published fine-grained methods (84–92%), which use 448 px inputs and full fine-tuning.

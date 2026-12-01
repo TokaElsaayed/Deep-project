@@ -7,6 +7,7 @@
 | Scratch ResNet (Experiment 9) | 56.04% | `outputs/baseline/README.md` |
 | ResNet-50, fine-tuned | 66.29% | `TRANSFER_LEARNING.md` |
 | **EfficientNet-B3, frozen backbone (final model)** | **70.31%** | selected on validation accuracy |
+| *Benchmark:* CLIP ViT-B/16, zero-shot / linear probe | 55.32% / 80.32% | external pretrained model on our split; `docs/report/benchmark.md` |
 
 - **Report text** (metrics, model selection, analysis, limitations): `docs/report/milestone1_report.md`
 - **Benchmark** against published results and CLIP: `docs/report/benchmark.md`
