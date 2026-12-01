@@ -1,0 +1,10 @@
+{
+  "checkpoint_epoch": 89,
+  "best_validation_accuracy": 0.5261,
+  "standard_test_loss": 1.9415,
+  "standard_test_accuracy": 0.5592,
+  "horizontal_flip_tta_test_loss": 1.9252,
+  "horizontal_flip_tta_test_accuracy": 0.5604,
+  "stem_stride": 1,
+  "source": "recovered from the training log in notebook0ce43d1600.ipynb"
+}

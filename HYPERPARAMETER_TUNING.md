@@ -74,6 +74,8 @@ On Kaggle, use `notebooks/kaggle_final_training.ipynb`. Attach the tuning notebo
 
 Finished candidates are skipped if the command is run again. For reference, the recorded Experiment 9 run reached 53.39% validation and 56.04% test accuracy (`outputs/baseline/README.md`).
 
+**Recorded results.** The Kaggle output folders were not kept. The final-retrain results were recovered from the notebook log into `outputs/hyperparameter_tuning/final/` (`scripts/extract_tuning_from_notebook.py`). Optuna's setting was selected (53.95% val, 57.70% test, 58.44% with flip TTA). See `outputs/hyperparameter_tuning/README.md` for the full table, what could not be recovered, and the stem-stride caveat.
+
 ## Tests
 
 ```bash
