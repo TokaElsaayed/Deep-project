@@ -374,6 +374,8 @@ def train(args: argparse.Namespace, device: torch.device) -> None:
             "val_acc": val_acc,
         }
         history.append(record)
+        if getattr(args, "tracker", None) is not None:   # optional experiment tracking (src/tracking)
+            args.tracker.log_metrics({k: v for k, v in record.items() if k != "epoch"}, step=epoch)
         history_df = pd.DataFrame(history)
         history_df.to_csv(history_path, index=False)
 

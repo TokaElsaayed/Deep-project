@@ -16,3 +16,10 @@ transfer-learning.zip
 transfer-learning-latest.zip
 # Optuna study database (resume state for hyperparameter tuning)
 outputs/hyperparameter_tuning/*.db
+
+# MLflow tracking store (rebuild with: python -m src.tracking.backfill --backend mlflow)
+mlruns/
+wandb/
+# CLI re-runs and smoke checks (never the committed results)
+outputs/cli_runs/
+outputs/**/smoke/

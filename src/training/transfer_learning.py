@@ -43,10 +43,19 @@ def _device(requested: str) -> torch.device:
     return device
 
 
-def _load_config(path: Path):
-    path = path.resolve()
+def _load_config(path: Path, overrides: dict | None = None):
+    """Load the YAML config; `overrides` (from src/cli.py) is merged on top, e.g. a different
+    outputs_dir so a re-run never overwrites the committed results."""
+    path = Path(path).resolve()
     config = yaml.safe_load(path.read_text(encoding="utf-8"))
-    return config, path.parent.parent
+    return _merge(config, overrides or {}), path.parent.parent
+
+
+def _merge(base: dict, extra: dict) -> dict:
+    merged = dict(base)
+    for key, value in extra.items():
+        merged[key] = _merge(merged[key], value) if isinstance(value, dict) and isinstance(merged.get(key), dict) else value
+    return merged
 
 
 def _loader(dataset, batch_size: int, workers: int, shuffle: bool):
@@ -134,7 +143,7 @@ def _make_plot(history: pd.DataFrame, path: Path) -> None:
 
 
 def train(args) -> None:
-    config, root = _load_config(args.config)
+    config, root = _load_config(args.config, getattr(args, "overrides", None))
     set_seed(int(config["seed"]))
     device = _device(args.device)
     model, weights = create_transfer_model(args.model, int(config["dataset"]["num_classes"]))
@@ -206,6 +215,8 @@ def train(args) -> None:
         }
         history_rows.append(row)
         pd.DataFrame(history_rows).to_csv(out_dir / "history.csv", index=False)
+        if getattr(args, "tracker", None) is not None:   # optional experiment tracking (src/tracking)
+            args.tracker.log_metrics({k: v for k, v in row.items() if k != "epoch"}, step=epoch)
         print(
             f"{args.model} {args.stage} epoch {epoch}/{epochs}: "
             f"train loss {train_loss:.4f}, val loss {validation['loss']:.4f}, "
@@ -251,7 +262,7 @@ def train(args) -> None:
 
 
 def evaluate(args) -> None:
-    config, root = _load_config(args.config)
+    config, root = _load_config(args.config, getattr(args, "overrides", None))
     device = _device(args.device)
     checkpoint = Path(args.checkpoint)
     if not checkpoint.is_absolute():
