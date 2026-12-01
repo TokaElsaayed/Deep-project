@@ -36,6 +36,7 @@ from training.train_scratch_resnet import (  # noqa: E402
     CACHE_SIZE, DEFAULT_MEAN, DEFAULT_STD, IMAGE_SIZE, NUM_CLASSES,
     load_checkpoint, load_splits, load_hf_split, to_pil,
 )
+from visualization.gradcam import GradCAM  # noqa: E402
 
 
 def arguments() -> argparse.Namespace:
@@ -133,21 +134,9 @@ def save_prediction_examples(images, truths, predictions, probs, ids, names, out
 
 
 def gradcam(model, tensor: torch.Tensor, class_index: int, device: torch.device) -> np.ndarray:
-    activations: list[torch.Tensor] = []
-    gradients: list[torch.Tensor] = []
-    layer = model.layers[-1]
-    forward_hook = layer.register_forward_hook(lambda _m, _i, out: activations.append(out))
-    backward_hook = layer.register_full_backward_hook(lambda _m, _gi, go: gradients.append(go[0]))
-    model.zero_grad(set_to_none=True)
-    logits = model(tensor.unsqueeze(0).to(device))
-    logits[0, class_index].backward()
-    forward_hook.remove()
-    backward_hook.remove()
-    weights = gradients[0].mean(dim=(2, 3), keepdim=True)
-    cam = torch.relu((weights * activations[0]).sum(dim=1, keepdim=True))
-    cam = torch.nn.functional.interpolate(cam, size=(IMAGE_SIZE, IMAGE_SIZE), mode="bilinear", align_corners=False)
-    cam = cam[0, 0].detach().cpu().numpy()
-    return cam / (cam.max() + 1e-8)
+    # Shared implementation (src/visualization/gradcam.py); target = last residual stage.
+    with GradCAM(model, model.layers[-1]) as cam:
+        return cam(tensor.to(device), class_index).heatmap
 
 
 def save_gradcam_grid(model, images, truths, predictions, tensors, names, output: Path, count: int, device, seed: int):
