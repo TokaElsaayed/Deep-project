@@ -1,12 +1,18 @@
-datasets
-matplotlib
-numpy
-pandas
-Pillow
-pyspellchecker
-scipy
-scikit-learn
-PyYAML
-torch
-torchvision
-optuna
+# Lower bounds only: Colab/Kaggle ship a matching torch/torchvision/CUDA build, and an exact
+# pin would replace it. Last full run: Colab T4, Python 3.13, torch 2.11 (2026-12-01).
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+Pillow>=10.0
+PyYAML>=6.0
+tqdm>=4.65
+datasets>=2.18          # CUB from the Hugging Face Hub
+pyspellchecker>=0.7     # caption cleaning (EDA)
+optuna>=3.5             # hyperparameter tuning
+mlflow-skinny>=2.10     # experiment tracking (logging); `pip install mlflow` adds the `mlflow ui` web viewer
+transformers>=4.40      # CLIP benchmark only
+# Optional: wandb>=0.16 (tracking backend `wandb`)

@@ -1,4 +1,35 @@
-# From Pixels to Language — Task 1.1 (EDA)
+# From Pixels to Language
+
+## Milestone 1 at a glance: bird species classification (CUB-200-2011)
+
+| Model | Test accuracy | Details |
+|---|---:|---|
+| Scratch ResNet (Experiment 9) | 56.04% | `outputs/baseline/README.md` |
+| ResNet-50, fine-tuned | 66.29% | `TRANSFER_LEARNING.md` |
+| **EfficientNet-B3, frozen backbone (final model)** | **70.31%** | selected on validation accuracy |
+
+- **Report text** (metrics, model selection, analysis, limitations): `docs/report/milestone1_report.md`
+- **Benchmark** against published results and CLIP: `docs/report/benchmark.md`
+- **Grad-CAM:** `outputs/gradcam/observations.md`
+- **Bug post-mortem** (22.6% vs 56.04%): `docs/report/bug_postmortem.md`
+- **Hyperparameter tuning:** `HYPERPARAMETER_TUNING.md`, `outputs/hyperparameter_tuning/README.md`
+
+Everything runs through the CLI or a module entry point; notebooks only launch them (`notebooks/colab_launcher.ipynb`):
+
+```bash
+python -m src.cli evaluate --config configs/cls_efficientnet_b3.yaml          # also: train, predict --image bird.jpg
+python -m src.cli predict  --config configs/cls_efficientnet_b3.yaml --smoke  # --smoke on any command = quick check
+python -m src.visualization.gradcam_report --config configs/gradcam.yaml
+python -m src.evaluation.benchmark                                           # CLIP zero-shot + linear probe
+python -m src.tracking.backfill --backend mlflow && mlflow ui                 # experiment tracking
+python -m unittest discover -s tests                                         # RUN_SLOW=1 also reproduces 56.04%
+```
+
+The transfer checkpoints are stored with Git LFS. Run `git lfs install && git lfs pull` after cloning. A checkpoint of about 130 bytes is an LFS pointer, not the model.
+
+---
+
+## Task 1.1 (EDA)
 
 This repository's first milestone analyzes the CUB bird images/captions, creates a leakage-aware train/validation/test split, and prepares image transforms for classification. Paths, dataset IDs, split seed, pHash threshold, preprocessing sizes, and augmentation settings are in `configs/eda.yaml`.
 
