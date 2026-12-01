@@ -78,15 +78,24 @@ def scratch_preprocess() -> Callable[[Image.Image], torch.Tensor]:
     return T.Compose([T.Resize(CACHE_SIZE), T.CenterCrop(CACHE_SIZE), eval_transform])
 
 
+def is_lfs_pointer(path: Path) -> bool:
+    """A clone without Git LFS leaves a small text file starting with this line instead of the weights."""
+    with path.open("rb") as handle:
+        return handle.read(40).startswith(b"version https://git-lfs")
+
+
 def load_target(name: str, checkpoint: Path | None, device: torch.device, random_weights: bool = False) -> GradCAMTarget:
     """Load a model for Grad-CAM. random_weights=True skips the checkpoint (only for --smoke and tests)."""
     if name not in SUPPORTED_MODELS:
         raise ValueError(f"Unsupported model {name!r}; choose from {SUPPORTED_MODELS}.")
-    if not random_weights and (checkpoint is None or not Path(checkpoint).is_file()):
-        raise FileNotFoundError(
-            f"Checkpoint for {name} not found: {checkpoint}. "
-            "For Git LFS files run `git lfs pull` (a ~130-byte file is an LFS pointer, not a checkpoint)."
-        )
+    if not random_weights:
+        if checkpoint is None or not Path(checkpoint).is_file():
+            raise FileNotFoundError(f"Checkpoint for {name} not found: {checkpoint}.")
+        if is_lfs_pointer(Path(checkpoint)):
+            raise FileNotFoundError(
+                f"{checkpoint} is a Git LFS pointer ({Path(checkpoint).stat().st_size} bytes), not the checkpoint. "
+                "Run `git lfs install && git lfs pull` in the repository, then check the file size."
+            )
 
     if name == SCRATCH:
         if random_weights:

@@ -133,6 +133,13 @@ class TargetTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             load_target("resnet50", Path("does/not/exist.pth"), torch.device("cpu"))
 
+    def test_lfs_pointer_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            pointer = Path(folder) / "best_checkpoint.pth"
+            pointer.write_text("version https://git-lfs.github.com/spec/v1\noid sha256:abc\nsize 44566819\n")
+            with self.assertRaisesRegex(FileNotFoundError, "git lfs pull"):
+                load_target("efficientnet_b3", pointer, torch.device("cpu"))
+
 
 class SmokeRunTests(unittest.TestCase):
     def test_smoke_run_writes_report(self):
