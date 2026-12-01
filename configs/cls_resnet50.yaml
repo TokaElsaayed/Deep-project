@@ -1,0 +1,22 @@
+# resnet50 transfer learning.  python -m src.cli {train|evaluate|predict} --config configs/cls_resnet50.yaml
+# Relative paths are resolved against --root (default: repository root).
+task: classification
+model: resnet50
+checkpoint: outputs/transfer_learning/resnet50/fine_tuning/best_checkpoint.pth   # fine-tuning, selected on validation: 64.29% val, 66.29% test
+splits: outputs/eda/splits.csv
+output_dir: outputs/cli_runs/resnet50    # never the committed outputs/transfer_learning
+device: auto
+tracking:
+  backend: none            # none | mlflow | wandb  (or --tracker on the command line)
+  experiment: cub200-classification
+train:
+  base_config: configs/transfer_learning.yaml   # epochs, learning rates, patience per stage
+  stages: [feature_extraction, fine_tuning]     # fine-tuning starts from the feature-extraction best; the stage with the higher validation accuracy is selected
+  overrides:
+    training:
+      workers: 2           # DataLoader workers (Colab has 2 CPU cores)
+evaluate:
+  base_config: configs/transfer_learning.yaml
+  overrides:
+    training:
+      workers: 2

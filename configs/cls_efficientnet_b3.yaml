@@ -1,0 +1,22 @@
+# efficientnet_b3 transfer learning.  python -m src.cli {train|evaluate|predict} --config configs/cls_efficientnet_b3.yaml
+# Relative paths are resolved against --root (default: repository root).
+task: classification
+model: efficientnet_b3
+checkpoint: outputs/transfer_learning/efficientnet_b3/feature_extraction/best_checkpoint.pth   # feature extraction, selected on validation: 69.30% val, 70.31% test
+splits: outputs/eda/splits.csv
+output_dir: outputs/cli_runs/efficientnet_b3    # never the committed outputs/transfer_learning
+device: auto
+tracking:
+  backend: none            # none | mlflow | wandb  (or --tracker on the command line)
+  experiment: cub200-classification
+train:
+  base_config: configs/transfer_learning.yaml   # epochs, learning rates, patience per stage
+  stages: [feature_extraction, fine_tuning]     # fine-tuning starts from the feature-extraction best; the stage with the higher validation accuracy is selected
+  overrides:
+    training:
+      workers: 2           # DataLoader workers (Colab has 2 CPU cores)
+evaluate:
+  base_config: configs/transfer_learning.yaml
+  overrides:
+    training:
+      workers: 2

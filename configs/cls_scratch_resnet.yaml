@@ -1,0 +1,20 @@
+# Scratch ResNet (Experiment 9).  python -m src.cli {train|evaluate|predict} --config configs/cls_scratch_resnet.yaml
+# Relative paths are resolved against --root (default: repository root).
+task: classification
+model: scratch_resnet
+checkpoint: outputs/baseline/best.pth          # Experiment 9: 53.39% val, 56.04% test
+splits: outputs/eda/splits.csv
+output_dir: outputs/cli_runs/scratch_resnet    # never the committed outputs/baseline
+device: auto
+tracking:
+  backend: none            # none | mlflow | wandb  (or --tracker on the command line)
+  experiment: cub200-classification
+train:                     # Experiment 9 settings (outputs/baseline/README.md)
+  epochs: 100
+  batch_size: 64
+  max_lr: 0.002
+  weight_decay: 0.03
+  label_smoothing: 0.1
+  cutmix_probability: 0.5
+  seed: 42
+  stem_stride: 2

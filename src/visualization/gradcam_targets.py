@@ -1,10 +1,7 @@
-"""Model adapters for Grad-CAM: load a trained model, pick its target layer, and give the exact
-evaluation preprocessing that produced its reported test accuracy.
+"""Grad-CAM adapters: a loaded classifier (src/models/registry.py) plus the layer Grad-CAM hooks.
 
-Each adapter reuses the project's own loading code, so Grad-CAM sees the same network and the
-same input as evaluation (the 22.6% bug came from a model/evaluation mismatch):
-- scratch_resnet:  load_checkpoint() + Resize(144) -> CenterCrop(144) -> CenterCrop(128) -> training-set normalization
-- efficientnet_b3 / resnet50: create_transfer_model() + the pretrained weights' own evaluation transform
+Loading goes through the same registry as prediction and evaluation, so Grad-CAM sees the same
+network and the same input as the reported test accuracy (the 22.6% bug came from a mismatch).
 """
 from __future__ import annotations
 
@@ -16,30 +13,21 @@ import numpy as np
 import torch
 from PIL import Image
 from torch import nn
-from torchvision import transforms as T
 
-from src.models.transfer_learning import create_transfer_model
-from src.training.train_scratch_resnet import (
-    CACHE_SIZE,
-    DEFAULT_MEAN,
-    DEFAULT_STD,
-    EXPERIMENT_9_STEM_STRIDE,
-    NUM_CLASSES,
-    ScratchResNet,
-    load_checkpoint,
-    make_transforms,
+from src.models.registry import (  # noqa: F401  (re-exported for callers and tests)
+    SCRATCH,
+    SUPPORTED_MODELS,
+    TRANSFER_MODELS,
+    is_lfs_pointer,
+    load_classifier,
 )
-
-SCRATCH = "scratch_resnet"
-TRANSFER_MODELS = ("efficientnet_b3", "resnet50")
-SUPPORTED_MODELS = (SCRATCH, *TRANSFER_MODELS)
 
 # Last convolutional stage of each network: the last layer that still has a spatial map,
 # and the one with the most class-specific features.
 TARGET_LAYERS = {
-    SCRATCH: "layers[-1]",          # 512 x 8 x 8 at 128 px
+    SCRATCH: "layers[-1]",              # 512 x 8 x 8 at 128 px
     "efficientnet_b3": "features[-1]",  # 1536 x 10 x 10 at 300 px
-    "resnet50": "layer4",           # 2048 x 7 x 7 at 224 px
+    "resnet50": "layer4",               # 2048 x 7 x 7 at 224 px
 }
 
 
@@ -49,7 +37,7 @@ class GradCAMTarget:
     model: nn.Module
     target_layer: nn.Module
     layer_name: str
-    preprocess: Callable[[Image.Image], torch.Tensor]   # PIL RGB -> normalized C x H x W tensor
+    preprocess: Callable[[Image.Image], torch.Tensor]
     mean: tuple[float, float, float]
     std: tuple[float, float, float]
 
@@ -72,54 +60,15 @@ def target_layer_for(name: str, model: nn.Module) -> nn.Module:
     raise ValueError(f"Unsupported model {name!r}; choose from {SUPPORTED_MODELS}.")
 
 
-def scratch_preprocess() -> Callable[[Image.Image], torch.Tensor]:
-    # Same steps as build_test_loader(): cache resize to 144, then the evaluation transform.
-    _, eval_transform = make_transforms()
-    return T.Compose([T.Resize(CACHE_SIZE), T.CenterCrop(CACHE_SIZE), eval_transform])
-
-
-def is_lfs_pointer(path: Path) -> bool:
-    """A clone without Git LFS leaves a small text file starting with this line instead of the weights."""
-    with path.open("rb") as handle:
-        return handle.read(40).startswith(b"version https://git-lfs")
-
-
 def load_target(name: str, checkpoint: Path | None, device: torch.device, random_weights: bool = False) -> GradCAMTarget:
     """Load a model for Grad-CAM. random_weights=True skips the checkpoint (only for --smoke and tests)."""
-    if name not in SUPPORTED_MODELS:
-        raise ValueError(f"Unsupported model {name!r}; choose from {SUPPORTED_MODELS}.")
-    if not random_weights:
-        if checkpoint is None or not Path(checkpoint).is_file():
-            raise FileNotFoundError(f"Checkpoint for {name} not found: {checkpoint}.")
-        if is_lfs_pointer(Path(checkpoint)):
-            raise FileNotFoundError(
-                f"{checkpoint} is a Git LFS pointer ({Path(checkpoint).stat().st_size} bytes), not the checkpoint. "
-                "Run `git lfs install && git lfs pull` in the repository, then check the file size."
-            )
-
-    if name == SCRATCH:
-        if random_weights:
-            model = ScratchResNet(num_classes=NUM_CLASSES, stem_stride=EXPERIMENT_9_STEM_STRIDE)
-        else:
-            model, _ = load_checkpoint(Path(checkpoint), torch.device("cpu"))
-        preprocess, mean, std = scratch_preprocess(), tuple(DEFAULT_MEAN), tuple(DEFAULT_STD)
-    else:
-        model, weights = create_transfer_model(name, NUM_CLASSES, pretrained=False)
-        if not random_weights:
-            saved = torch.load(checkpoint, map_location="cpu", weights_only=False)
-            if saved.get("model") != name:
-                raise ValueError(f"{checkpoint} holds a {saved.get('model')!r} model, not {name!r}.")
-            model.load_state_dict(saved["model_state_dict"], strict=True)
-        preprocess = weights.transforms()   # identical to the evaluation transform in load_transfer_splits()
-        mean, std = tuple(preprocess.mean), tuple(preprocess.std)
-
-    model = model.to(device).eval()
+    loaded = load_classifier(name, checkpoint, device, random_weights)
     return GradCAMTarget(
         name=name,
-        model=model,
-        target_layer=target_layer_for(name, model),
+        model=loaded.model,
+        target_layer=target_layer_for(name, loaded.model),
         layer_name=TARGET_LAYERS[name],
-        preprocess=preprocess,
-        mean=mean,
-        std=std,
+        preprocess=loaded.preprocess,
+        mean=loaded.mean,
+        std=loaded.std,
     )
