@@ -1,0 +1,33 @@
+# Grad-CAM report: python -m src.visualization.gradcam_report --config configs/gradcam.yaml
+# Relative paths are resolved against --root (default: the repository root), so checkpoints
+# can live on Google Drive: --root /content/drive/MyDrive/Deep-project
+seed: 42
+splits: outputs/eda/splits.csv
+test_dataset:
+  id: Multimodal-Fatima/CUB_test
+  split: test
+output_dir: outputs/gradcam
+
+examples:
+  per_model: 4          # per-model grid: this many correct and this many wrong predictions
+  side_by_side: 2       # rows per agreement group in the side-by-side figure
+  confused_pairs: 3     # most-confused class pairs of the reference model
+  oversample: 3         # candidates drawn per slot; ones whose live prediction differs from the CSV are skipped
+  max_mismatch_rate: 0.05   # stop if more live predictions than this disagree with the saved CSV
+
+side_by_side_models: [scratch_resnet, efficientnet_b3, resnet50]   # first two define the agreement groups
+reference_model: efficientnet_b3   # best model; its errors define the most-confused pairs
+
+models:
+  scratch_resnet:
+    label: Scratch ResNet
+    checkpoint: outputs/baseline/best.pth
+    predictions: outputs/scratch_resnet_visualizations/test_predictions.csv
+  efficientnet_b3:
+    label: EfficientNet-B3 (frozen)
+    checkpoint: outputs/transfer_learning/efficientnet_b3/feature_extraction/best_checkpoint.pth
+    predictions: outputs/transfer_learning/efficientnet_b3/test_predictions.csv
+  resnet50:
+    label: ResNet-50 (fine-tuned)
+    checkpoint: outputs/transfer_learning/resnet50/fine_tuning/best_checkpoint.pth
+    predictions: outputs/transfer_learning/resnet50/test_predictions.csv
