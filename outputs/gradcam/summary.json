@@ -1,0 +1,60 @@
+{
+  "smoke": false,
+  "seed": 42,
+  "device": "cuda",
+  "models": {
+    "scratch_resnet": {
+      "label": "Scratch ResNet",
+      "checkpoint": "outputs/baseline/best.pth",
+      "predictions": "outputs/scratch_resnet_visualizations/test_predictions.csv",
+      "target_layer": "layers[-1]",
+      "feature_map_size": [
+        8,
+        8
+      ],
+      "live_check": {
+        "checked": 112,
+        "mismatched": 0,
+        "mismatched_ids": []
+      }
+    },
+    "efficientnet_b3": {
+      "label": "EfficientNet-B3 (frozen)",
+      "checkpoint": "outputs/transfer_learning/efficientnet_b3/feature_extraction/best_checkpoint.pth",
+      "predictions": "outputs/transfer_learning/efficientnet_b3/test_predictions.csv",
+      "target_layer": "features[-1]",
+      "feature_map_size": [
+        10,
+        10
+      ],
+      "live_check": {
+        "checked": 112,
+        "mismatched": 0,
+        "mismatched_ids": []
+      }
+    },
+    "resnet50": {
+      "label": "ResNet-50 (fine-tuned)",
+      "checkpoint": "outputs/transfer_learning/resnet50/fine_tuning/best_checkpoint.pth",
+      "predictions": "outputs/transfer_learning/resnet50/test_predictions.csv",
+      "target_layer": "layer4",
+      "feature_map_size": [
+        7,
+        7
+      ],
+      "live_check": {
+        "checked": 112,
+        "mismatched": 0,
+        "mismatched_ids": []
+      }
+    }
+  },
+  "figures": [
+    "gradcam_scratch_resnet.png",
+    "gradcam_efficientnet_b3.png",
+    "gradcam_resnet50.png",
+    "gradcam_side_by_side.png",
+    "gradcam_confused_pairs.png"
+  ],
+  "images_used": 38
+}

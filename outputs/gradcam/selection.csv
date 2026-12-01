@@ -1,0 +1,115 @@
+figure,group,role,rank,needed,sample_id,pair_true,pair_pred,pair_count,used,status,true_label,true_class,pred_scratch_resnet,pred_efficientnet_b3,pred_resnet50
+grid_scratch_resnet,correct,,0,4,5368,,,,True,used,185,Cedar Waxwing,185,185,185
+grid_scratch_resnet,correct,,1,4,1916,,,,True,used,68,Rufous Hummingbird,68,68,68
+grid_scratch_resnet,correct,,2,4,278,,,,True,used,11,Yellow headed Blackbird,11,11,11
+grid_scratch_resnet,correct,,3,4,5574,,,,True,used,192,Bewick Wren,192,90,192
+grid_scratch_resnet,correct,,4,4,1320,,,,False,not needed,47,European Goldfinch,47,47,47
+grid_scratch_resnet,correct,,5,4,163,,,,False,not needed,6,Parakeet Auklet,6,6,6
+grid_scratch_resnet,correct,,6,4,1435,,,,False,not needed,51,Pied billed Grebe,51,51,49
+grid_scratch_resnet,correct,,7,4,3932,,,,False,not needed,136,Cliff Swallow,136,135,135
+grid_scratch_resnet,correct,,8,4,1182,,,,False,not needed,43,Frigatebird,43,43,43
+grid_scratch_resnet,correct,,9,4,3778,,,,False,not needed,131,White crowned Sparrow,131,131,131
+grid_scratch_resnet,correct,,10,4,2882,,,,False,not needed,100,White Pelican,100,100,100
+grid_scratch_resnet,correct,,11,4,2683,,,,False,not needed,93,White breasted Nuthatch,93,141,93
+grid_scratch_resnet,wrong,,0,4,1882,,,,True,used,66,Anna Hummingbird,102,67,67
+grid_scratch_resnet,wrong,,1,4,3016,,,,True,used,105,Horned Puffin,51,7,7
+grid_scratch_resnet,wrong,,2,4,3750,,,,True,used,130,Vesper Sparrow,193,130,103
+grid_scratch_resnet,wrong,,3,4,1651,,,,True,used,58,California Gull,52,63,62
+grid_scratch_resnet,wrong,,4,4,4963,,,,False,not needed,171,Nashville Warbler,179,171,161
+grid_scratch_resnet,wrong,,5,4,1000,,,,False,not needed,36,Acadian Flycatcher,114,42,42
+grid_scratch_resnet,wrong,,6,4,3496,,,,False,not needed,122,Henslow Sparrow,125,112,112
+grid_scratch_resnet,wrong,,7,4,1205,,,,False,not needed,43,Frigatebird,2,43,43
+grid_scratch_resnet,wrong,,8,4,3172,,,,False,not needed,110,Loggerhead Shrike,102,111,111
+grid_scratch_resnet,wrong,,9,4,695,,,,False,not needed,26,Shiny Cowbird,29,26,26
+grid_scratch_resnet,wrong,,10,4,132,,,,False,not needed,5,Least Auklet,57,57,50
+grid_scratch_resnet,wrong,,11,4,3143,,,,False,not needed,110,Loggerhead Shrike,165,185,184
+grid_efficientnet_b3,correct,,0,4,5483,,,,True,used,189,Red cockaded Woodpecker,189,189,189
+grid_efficientnet_b3,correct,,1,4,4643,,,,True,used,160,Blue winged Warbler,160,160,160
+grid_efficientnet_b3,correct,,2,4,2063,,,,True,used,72,Blue Jay,72,72,72
+grid_efficientnet_b3,correct,,3,4,2177,,,,True,used,76,Tropical Kingbird,76,76,76
+grid_efficientnet_b3,correct,,4,4,1540,,,,False,not needed,55,Pine Grosbeak,55,55,55
+grid_efficientnet_b3,correct,,5,4,1095,,,,False,not needed,40,Scissor tailed Flycatcher,68,40,40
+grid_efficientnet_b3,correct,,6,4,43,,,,False,not needed,1,Laysan Albatross,86,1,1
+grid_efficientnet_b3,correct,,7,4,4854,,,,False,not needed,168,Magnolia Warbler,168,168,168
+grid_efficientnet_b3,correct,,8,4,3579,,,,False,not needed,125,Nelson Sharp tailed Sparrow,125,125,125
+grid_efficientnet_b3,correct,,9,4,2993,,,,False,not needed,105,Horned Puffin,105,105,105
+grid_efficientnet_b3,correct,,10,4,5291,,,,False,not needed,182,Northern Waterthrush,182,182,182
+grid_efficientnet_b3,correct,,11,4,4255,,,,False,not needed,147,Green tailed Towhee,170,147,147
+grid_efficientnet_b3,wrong,,0,4,5245,,,,True,used,181,Yellow Warbler,166,179,173
+grid_efficientnet_b3,wrong,,1,4,1912,,,,True,used,67,Ruby throated Hummingbird,68,68,67
+grid_efficientnet_b3,wrong,,2,4,1159,,,,True,used,42,Yellow bellied Flycatcher,39,39,101
+grid_efficientnet_b3,wrong,,3,4,4399,,,,True,used,152,Philadelphia Vireo,156,156,152
+grid_efficientnet_b3,wrong,,4,4,3704,,,,False,not needed,129,Tree Sparrow,132,84,115
+grid_efficientnet_b3,wrong,,5,4,1984,,,,False,not needed,70,Long tailed Jaeger,141,65,58
+grid_efficientnet_b3,wrong,,6,4,2705,,,,False,not needed,94,Baltimore Oriole,174,54,181
+grid_efficientnet_b3,wrong,,7,4,4463,,,,False,not needed,154,Warbling Vireo,152,152,152
+grid_efficientnet_b3,wrong,,8,4,978,,,,False,not needed,36,Acadian Flycatcher,38,154,171
+grid_efficientnet_b3,wrong,,9,4,3665,,,,False,not needed,127,Seaside Sparrow,125,125,127
+grid_efficientnet_b3,wrong,,10,4,459,,,,False,not needed,18,Gray Catbird,18,8,18
+grid_efficientnet_b3,wrong,,11,4,5009,,,,False,not needed,173,Palm Warbler,30,124,37
+grid_resnet50,correct,,0,4,86,,,,True,used,2,Sooty Albatross,0,2,2
+grid_resnet50,correct,,1,4,3683,,,,True,used,128,Song Sparrow,128,128,128
+grid_resnet50,correct,,2,4,1257,,,,True,used,45,Gadwall,45,45,45
+grid_resnet50,correct,,3,4,5624,,,,True,used,194,Carolina Wren,192,196,194
+grid_resnet50,correct,,4,4,3425,,,,False,not needed,119,Fox Sparrow,90,131,119
+grid_resnet50,correct,,5,4,5198,,,,False,not needed,179,Wilson Warbler,179,176,179
+grid_resnet50,correct,,6,4,2452,,,,False,not needed,86,Mallard,86,86,86
+grid_resnet50,correct,,7,4,1007,,,,False,not needed,37,Great Crested Flycatcher,37,37,37
+grid_resnet50,correct,,8,4,5465,,,,False,not needed,189,Red cockaded Woodpecker,189,189,189
+grid_resnet50,correct,,9,4,4024,,,,False,not needed,139,Summer Tanager,139,139,139
+grid_resnet50,correct,,10,4,2664,,,,False,not needed,93,White breasted Nuthatch,93,93,93
+grid_resnet50,correct,,11,4,4824,,,,False,not needed,167,Kentucky Warbler,167,167,167
+grid_resnet50,wrong,,0,4,3300,,,,True,used,115,Chipping Sparrow,114,129,128
+grid_resnet50,wrong,,1,4,3423,,,,True,used,119,Fox Sparrow,197,120,149
+grid_resnet50,wrong,,2,4,5307,,,,True,used,183,Louisiana Waterthrush,32,182,148
+grid_resnet50,wrong,,3,4,3077,,,,True,used,107,White necked Raven,8,105,105
+grid_resnet50,wrong,,4,4,578,,,,False,not needed,22,Brandt Cormorant,22,22,23
+grid_resnet50,wrong,,5,4,2362,,,,False,not needed,83,Red legged Kittiwake,44,83,62
+grid_resnet50,wrong,,6,4,3001,,,,False,not needed,105,Horned Puffin,89,57,22
+grid_resnet50,wrong,,7,4,574,,,,False,not needed,22,Brandt Cormorant,22,22,57
+grid_resnet50,wrong,,8,4,978,,,,False,not needed,36,Acadian Flycatcher,38,154,171
+grid_resnet50,wrong,,9,4,489,,,,False,not needed,19,Yellow breasted Chat,19,176,166
+grid_resnet50,wrong,,10,4,5512,,,,False,not needed,190,Red headed Woodpecker,56,55,79
+grid_resnet50,wrong,,11,4,1827,,,,False,not needed,65,Western Gull,61,59,58
+side_by_side,both_correct,,0,2,4035,,,,True,used,140,Artic Tern,140,140,140
+side_by_side,both_correct,,1,2,4233,,,,True,used,146,Least Tern,146,146,146
+side_by_side,both_correct,,2,2,3740,,,,False,not needed,130,Vesper Sparrow,130,130,130
+side_by_side,both_correct,,3,2,3414,,,,False,not needed,119,Fox Sparrow,119,119,119
+side_by_side,both_correct,,4,2,4023,,,,False,not needed,139,Summer Tanager,139,139,139
+side_by_side,both_correct,,5,2,4601,,,,False,not needed,159,Black throated Blue Warbler,159,159,159
+side_by_side,only_second_correct,,0,2,4116,,,,True,used,142,Caspian Tern,140,142,142
+side_by_side,only_second_correct,,1,2,3558,,,,True,used,124,Lincoln Sparrow,103,124,124
+side_by_side,only_second_correct,,2,2,1612,,,,False,not needed,57,Pigeon Guillemot,105,57,22
+side_by_side,only_second_correct,,3,2,4393,,,,False,not needed,152,Philadelphia Vireo,154,152,154
+side_by_side,only_second_correct,,4,2,2486,,,,False,not needed,87,Western Meadowlark,175,87,87
+side_by_side,only_second_correct,,5,2,513,,,,False,not needed,19,Yellow breasted Chat,176,19,19
+side_by_side,only_first_correct,,0,2,430,,,,True,used,16,Cardinal,16,139,139
+side_by_side,only_first_correct,,1,2,4150,,,,True,used,144,Elegant Tern,144,145,145
+side_by_side,only_first_correct,,2,2,9,,,,False,not needed,0,Black footed Albatross,0,2,2
+side_by_side,only_first_correct,,3,2,3376,,,,False,not needed,118,Field Sparrow,118,115,114
+side_by_side,only_first_correct,,4,2,74,,,,False,not needed,2,Sooty Albatross,2,1,2
+side_by_side,only_first_correct,,5,2,5038,,,,False,not needed,174,Pine Warbler,174,156,156
+side_by_side,both_wrong,,0,2,4321,,,,True,used,149,Sage Thrasher,126,103,149
+side_by_side,both_wrong,,1,2,5225,,,,True,used,180,Worm eating Warbler,175,132,173
+side_by_side,both_wrong,,2,2,3624,,,,False,not needed,126,Savannah Sparrow,109,109,109
+side_by_side,both_wrong,,3,2,3285,,,,False,not needed,115,Chipping Sparrow,109,129,130
+side_by_side,both_wrong,,4,2,5601,,,,False,not needed,193,Cactus Wren,91,198,198
+side_by_side,both_wrong,,5,2,2756,,,,False,not needed,96,Orchard Oriole,149,3,3
+confused_pairs,pair1,confused,0,1,4170,144.0,142.0,11.0,True,used,144,Elegant Tern,142,142,142
+confused_pairs,pair1,confused,1,1,4175,144.0,142.0,11.0,False,not needed,144,Elegant Tern,144,142,145
+confused_pairs,pair1,confused,2,1,4164,144.0,142.0,11.0,False,not needed,144,Elegant Tern,144,142,144
+confused_pairs,pair1,reference,0,1,4105,144.0,142.0,11.0,True,used,142,Caspian Tern,142,142,142
+confused_pairs,pair1,reference,1,1,4095,144.0,142.0,11.0,False,not needed,142,Caspian Tern,142,142,142
+confused_pairs,pair1,reference,2,1,4104,144.0,142.0,11.0,False,not needed,142,Caspian Tern,142,142,142
+confused_pairs,pair2,confused,0,1,1864,66.0,67.0,10.0,True,used,66,Anna Hummingbird,163,67,67
+confused_pairs,pair2,confused,1,1,1863,66.0,67.0,10.0,False,not needed,66,Anna Hummingbird,67,67,68
+confused_pairs,pair2,confused,2,1,1879,66.0,67.0,10.0,False,not needed,66,Anna Hummingbird,66,67,67
+confused_pairs,pair2,reference,0,1,1914,66.0,67.0,10.0,True,used,67,Ruby throated Hummingbird,68,67,67
+confused_pairs,pair2,reference,1,1,1895,66.0,67.0,10.0,False,not needed,67,Ruby throated Hummingbird,67,67,67
+confused_pairs,pair2,reference,2,1,1889,66.0,67.0,10.0,False,not needed,67,Ruby throated Hummingbird,66,67,66
+confused_pairs,pair3,confused,0,1,4146,143.0,140.0,10.0,True,used,143,Common Tern,143,140,143
+confused_pairs,pair3,confused,1,1,4120,143.0,140.0,10.0,False,not needed,143,Common Tern,140,140,140
+confused_pairs,pair3,confused,2,1,4143,143.0,140.0,10.0,False,not needed,143,Common Tern,140,140,145
+confused_pairs,pair3,reference,0,1,4035,143.0,140.0,10.0,True,used,140,Artic Tern,140,140,140
+confused_pairs,pair3,reference,1,1,4049,143.0,140.0,10.0,False,not needed,140,Artic Tern,140,140,143
+confused_pairs,pair3,reference,2,1,4054,143.0,140.0,10.0,False,not needed,140,Artic Tern,140,140,140
