@@ -1,6 +1,6 @@
 """Tests for src/data/color.py. CPU only, a few seconds, no dataset needed.
 
-    python -m unittest tests.test_color -v
+    python -m unittest discover -s tests -p test_color.py -v
 """
 import importlib.util
 import unittest

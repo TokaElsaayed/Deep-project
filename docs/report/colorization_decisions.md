@@ -9,6 +9,11 @@ New entries are added at the end of each step.
 
 **What the file holds.** A dict with three keys: `epoch` = 91, `best_val_accuracy` = 0.5339, and `model_state_dict` (122 tensors). It contains no saved config and no `module.` / `_orig_mod.` prefixes. `fc.weight` has shape 200×512, so it is the scratch ResNet (Experiment 9), not the old basic CNN.
 
+**Confirmed on Colab (2026-12-05, `scripts/inspect_encoder_checkpoint.py`, `outputs/colorization/encoder_check.json`):**
+- `strict=True` load: OK.
+- 11.27 M parameters in total, of which 11.17 M belong to the encoder; the `fc` head is not used for colorization.
+- The stage shapes below were measured, not just calculated.
+
 **D0.1: Input size and normalization come from the training code, not the file.**
 - **Why:** the checkpoint does not store them. They are taken from the script that trained it (`src/training/train_scratch_resnet.py`):
   - 128×128 RGB input (resize to 144, then center crop to 128)
