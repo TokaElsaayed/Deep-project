@@ -1,0 +1,75 @@
+[
+  {
+    "checkpoint": "outputs/baseline/best.pth",
+    "file_bytes": 45158795,
+    "format": "dict with a state_dict inside",
+    "top_level_keys": [
+      "epoch",
+      "model_state_dict",
+      "best_val_accuracy"
+    ],
+    "epoch": 91,
+    "best_val_accuracy": 0.5339265850945495,
+    "state_dict_entries": 122,
+    "prefixes_stripped": [],
+    "fc_weight_shape": [
+      200,
+      512
+    ],
+    "strict_load": "OK",
+    "num_parameters": 11271432,
+    "encoder_parameters_without_fc": 11168832,
+    "training_input": {
+      "size": 128,
+      "resize_then_center_crop_from": 144,
+      "channels": "RGB, 3",
+      "mean": [
+        0.484575231096779,
+        0.4990690590550937,
+        0.4326982401975864
+      ],
+      "std": [
+        0.2320364540940151,
+        0.22752646981271832,
+        0.2660812817755806
+      ],
+      "normalization_source": "train-split RGB statistics (configs/eda.yaml)",
+      "stem_stride": 2
+    },
+    "stage_shapes_CxHxW": {
+      "input 128x128": {
+        "stem": [
+          64,
+          64,
+          64
+        ],
+        "layers[0]": [
+          64,
+          64,
+          64
+        ],
+        "layers[1]": [
+          128,
+          32,
+          32
+        ],
+        "layers[2]": [
+          256,
+          16,
+          16
+        ],
+        "layers[3]": [
+          512,
+          8,
+          8
+        ]
+      }
+    },
+    "output_shape": [
+      2,
+      200
+    ]
+  }
+]
+
+All checkpoints load with strict=True. Report saved to /content/Deep-project/outputs/colorization/encoder_check.json

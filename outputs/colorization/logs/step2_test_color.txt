@@ -1,0 +1,20 @@
+test_kornia_and_skimage_agree (test_color.BackendAgreementTest.test_kornia_and_skimage_agree) ... ok
+test_kornia_missing_message (test_color.BackendSelectionTest.test_kornia_missing_message) ... skipped 'only meaningful without kornia'
+test_unknown_backend (test_color.BackendSelectionTest.test_unknown_backend) ... ok
+test_scaling_constants (test_color.ConstantsTest.test_scaling_constants) ... ok
+test_gradients_flow_through_lab_to_rgb (test_color.ConversionTest.test_gradients_flow_through_lab_to_rgb) ... ok
+test_gray_rgb_has_equal_channels_and_same_lightness (test_color.ConversionTest.test_gray_rgb_has_equal_channels_and_same_lightness) ... ok
+test_half_precision_input (test_color.ConversionTest.test_half_precision_input) ... ok
+test_known_values (test_color.ConversionTest.test_known_values) ... ok
+test_lab_to_rgb_clips_out_of_range_input (test_color.ConversionTest.test_lab_to_rgb_clips_out_of_range_input) ... ok
+test_round_trip_error_below_1e_2 (test_color.ConversionTest.test_round_trip_error_below_1e_2) ... ok
+test_round_trip_on_saturated_corners (test_color.ConversionTest.test_round_trip_on_saturated_corners) ... ok
+test_shape_errors (test_color.ConversionTest.test_shape_errors) ... ok
+test_shapes_and_ranges (test_color.ConversionTest.test_shapes_and_ranges) ... ok
+test_unbatched_input (test_color.ConversionTest.test_unbatched_input) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.348s
+
+OK (skipped=1)
+backend kornia | L (8, 1, 128, 128) | ab (8, 2, 128, 128) | round-trip max error 5.404464900493622e-06
