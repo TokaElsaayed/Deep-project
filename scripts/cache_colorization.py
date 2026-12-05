@@ -54,7 +54,8 @@ def main() -> None:
             a, b = cached[i], raw[i]
             if a["id"] != b["id"] or not (torch.equal(a["L"], b["L"]) and torch.equal(a["ab"], b["ab"])):
                 raise SystemExit(f"Cache and raw differ for {split} item {i} ({a['id']} vs {b['id']}).")
-        print(f"{split}: cache matches raw JPEG pipeline ({len(cached)} images).")
+        print(f"{split}: first {min(4, len(raw))} items identical to the raw JPEG pipeline; "
+              f"all {len(cached)} cached IDs match splits.csv minus excluded.")
 
 
 if __name__ == "__main__":

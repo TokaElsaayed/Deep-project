@@ -1,0 +1,37 @@
+test_cache_matches_raw (test_colorization_dataset.CacheTest.test_cache_matches_raw) ... ok
+test_stale_cache_is_rejected (test_colorization_dataset.CacheTest.test_stale_cache_is_rejected) ... ok
+test_L_and_ab_come_from_the_same_pixels (test_colorization_dataset.DatasetTest.test_L_and_ab_come_from_the_same_pixels) ... ok
+test_augmentation_is_geometric_only (test_colorization_dataset.DatasetTest.test_augmentation_is_geometric_only) ... ok
+test_counts_equal_splits_minus_excluded (test_colorization_dataset.DatasetTest.test_counts_equal_splits_minus_excluded) ... ok
+test_eval_is_deterministic_and_train_is_augmented (test_colorization_dataset.DatasetTest.test_eval_is_deterministic_and_train_is_augmented) ... ok
+test_grayscale_images_are_excluded_and_listed (test_colorization_dataset.DatasetTest.test_grayscale_images_are_excluded_and_listed) ... ok
+test_item_keys_shapes_and_ranges (test_colorization_dataset.DatasetTest.test_item_keys_shapes_and_ranges) ... ok
+test_loader_batches (test_colorization_dataset.DatasetTest.test_loader_batches) ... ok
+test_no_image_id_in_two_splits (test_colorization_dataset.DatasetTest.test_no_image_id_in_two_splits) ... ok
+test_val_alias (test_colorization_dataset.DatasetTest.test_val_alias) ... ok
+test_image_id (test_colorization_dataset.GrayscaleRuleTest.test_image_id) ... ok
+test_rule (test_colorization_dataset.GrayscaleRuleTest.test_rule) ... ok
+test_partition_sizes (test_colorization_dataset.RealSplitTest.test_partition_sizes) ... ok
+test_partitions_are_disjoint (test_colorization_dataset.RealSplitTest.test_partitions_are_disjoint) ... ok
+test_used_counts (test_colorization_dataset.RealSplitTest.test_used_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.781s
+
+OK
+Wrote 2 grayscale image IDs to /tmp/tmpc8asohq1/out/excluded_grayscale.csv
+Cached 4 train images in 0s: /tmp/tmpc8asohq1/work/image_cache/train_36.pt (0 MB)
+Cached 3 validation images in 0s: /tmp/tmpc8asohq1/work/image_cache/validation_36.pt (0 MB)
+Cached 4 test images in 0s: /tmp/tmpc8asohq1/work/image_cache/test_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmp3pvwp_yo/out/excluded_grayscale.csv
+Cached 3 validation images in 0s: /tmp/tmp3pvwp_yo/work/image_cache/validation_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmpapqv5yxw/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp6q3qn4i0/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpn4o3hp7z/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpgg0d68vb/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpjtz15nvd/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp6ziz9fsm/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp87p3_hfj/out/excluded_grayscale.csv
+[colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
+Wrote 2 grayscale image IDs to /tmp/tmplw3nc3_6/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpe4tzon9j/out/excluded_grayscale.csv

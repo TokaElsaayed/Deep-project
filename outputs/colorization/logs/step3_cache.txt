@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+            in_splits_csv  excluded_grayscale  used
+partition                                          
+train                5092                   4  5088
+validation            899                   0   899
+test                 5794                   4  5790 
+
+Cached 5088 train images in 20s: /content/colorization/image_cache/train_144.pt (302 MB)
+Cached 899 validation images in 3s: /content/colorization/image_cache/validation_144.pt (53 MB)
+Cached 5790 test images in 27s: /content/colorization/image_cache/test_144.pt (344 MB)
+train: cache matches raw JPEG pipeline (5088 images).
+validation: cache matches raw JPEG pipeline (899 images).
+test: cache matches raw JPEG pipeline (5790 images).

@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/5994 [00:00<?, ? examples/s]Generating train split:  17%|█▋        | 1000/5994 [00:00<00:03, 1326.78 examples/s]Generating train split:  33%|███▎      | 2000/5994 [00:01<00:02, 1793.44 examples/s]Generating train split:  50%|█████     | 2997/5994 [00:01<00:01, 2850.47 examples/s]Generating train split:  67%|██████▋   | 3997/5994 [00:02<00:01, 1904.43 examples/s]Generating train split:  83%|████████▎ | 4997/5994 [00:02<00:00, 2118.38 examples/s]Generating train split: 100%|██████████| 5994/5994 [00:05<00:00, 702.29 examples/s] Generating train split: 100%|██████████| 5994/5994 [00:05<00:00, 1044.39 examples/s]
+Generating test split:   0%|          | 0/5794 [00:00<?, ? examples/s]Generating test split:  17%|█▋        | 1000/5794 [00:00<00:03, 1202.79 examples/s]Generating test split:  35%|███▍      | 2000/5794 [00:01<00:02, 1743.75 examples/s]Generating test split:  50%|█████     | 2897/5794 [00:01<00:01, 2281.33 examples/s]Generating test split:  67%|██████▋   | 3897/5794 [00:02<00:01, 1628.49 examples/s]Generating test split:  85%|████████▍ | 4897/5794 [00:02<00:00, 1825.60 examples/s]Generating test split: 100%|██████████| 5794/5794 [00:05<00:00, 663.59 examples/s] Generating test split: 100%|██████████| 5794/5794 [00:05<00:00, 972.22 examples/s]
+Wrote 0 grayscale image IDs to /content/Deep-project/outputs/colorization/smoke/excluded_grayscale.csv
+            in_splits_csv  excluded_grayscale  used
+partition                                          
+train                  64                   0    64
+validation             32                   0    32
+test                   32                   0    32 
+
+Cached 64 train images in 1s: /content/colorization/image_cache/smoke/train_144.pt (4 MB)
+Cached 32 validation images in 0s: /content/colorization/image_cache/smoke/validation_144.pt (2 MB)
+Cached 32 test images in 0s: /content/colorization/image_cache/smoke/test_144.pt (2 MB)
+train: cache matches raw JPEG pipeline (64 images).
+validation: cache matches raw JPEG pipeline (32 images).
+test: cache matches raw JPEG pipeline (32 images).
