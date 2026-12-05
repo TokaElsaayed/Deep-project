@@ -81,3 +81,67 @@ New entries are added at the end of each step.
 - Gray RGB has equal channels.
 - Gradients flow through the conversion.
 - kornia and scikit-image agree.
+
+---
+
+## Step 3: dataset (`src/data/colorization_source.py`, `src/data/colorization_dataset.py`, `scripts/cache_colorization.py`, `configs/colorization_data.yaml`)
+
+**Final counts** (splits.csv minus grayscale images):
+
+| Split | In splits.csv | Grayscale excluded | Used |
+|---|---:|---:|---:|
+| train | 5,092 | 4 | **5,088** |
+| validation | 899 | 0 | **899** |
+| test | 5,794 | 4 | **5,790** |
+
+**D3.1: The split comes only from `outputs/eda/splits.csv`.**
+- **Why:** every milestone must use the same train/validation/test images. Re-splitting could move a test image into training (leakage) and would make results incomparable with Milestone 1.
+
+**D3.2: The image ID is the file name without `.jpg`, not the `id` column.**
+- **Why:** `id` in splits.csv is the row number inside each Hugging Face dataset, so it restarts at 0 for the test set. Train id 0 and test id 0 are two different photos. The file name is unique across all 11,785 images.
+- **Exam question:** "How do you know no image is in two splits?" A check (`check_disjoint`) runs in the cache script and in the tests.
+
+**D3.3: Exclude the 8 grayscale photos (4 train, 4 test).**
+- **Why:** a grayscale photo has ab = 0 everywhere.
+  - As a training target, it teaches "predict gray".
+  - As a test target, any color the model adds counts as an error, even if it is correct for the bird.
+- **Rule:** the image is stored in a gray mode, or R == G == B at every pixel. All 8 are stored in mode `L`. This is the same list as the Task 1.1 EDA, found again by our own scan (`excluded_grayscale.csv`).
+- **Is excluding test images allowed?** Yes. This is a data-validity filter decided **before** looking at any result: these images have no color ground truth. It is not a choice made to improve a score.
+- **Borderline case:** `California_Gull_0012_41272` is stored as RGB but its channels differ by at most 4/255 (almost gray). It is **kept**, because the agreed rule is exact R == G == B. It can be excluded with `gray_max_channel_diff` in the config.
+
+**D3.4: 128×128 images, made exactly like the encoder's input.**
+- **Pipeline:** resize the short side to 144, center crop to 144, then crop 128. This is the same pipeline the scratch ResNet was trained and evaluated with, so the encoder sees the image sizes and object scales it knows.
+
+**D3.5: Augmentation is geometric only, and on train only.**
+- **Train:** random resized crop (scale 0.6–1.0) and a 50% horizontal flip. Validation and test: center crop only, so their scores are deterministic.
+- **No color jitter, hue, saturation, brightness or random grayscale:** in colorization the colors ARE the label. Changing them would teach wrong colors.
+- **Scale 0.6, not 0.35 as in Milestone 1:** a strong crop zooms in a lot, which blurs the image and often cuts the bird. Colorization needs the whole scene to choose colors.
+- **Flip is fine:** birds have no left/right color rule.
+
+**D3.6: Crop and flip happen before the split into L and ab.**
+- **Why:** the input (L) and the answer (ab) must describe exactly the same pixels. A test uses a half-blue, half-yellow image and checks, after random crops and flips, that bright pixels are still yellow and dark pixels are still blue.
+
+**D3.7: Cache uint8 RGB at 144×144, not Lab.**
+- **Why cache at all:** decoding 5,088 JPEGs every epoch makes the GPU wait for the CPU. The cache does this once.
+- **Why RGB and not Lab:**
+  - uint8 RGB is exact (no extra rounding).
+  - It is half the size of float16 Lab: about 316 MB for train, about 700 MB in total.
+  - The random crop must happen in RGB before the L/ab split anyway.
+  - Converting a 128×128 image to Lab is cheap.
+- **Safety:**
+  - The cache stores the image IDs and the resize size, and is refused if they no longer match splits.csv minus the exclusions.
+  - The cache script checks that cached items are bit-identical to the raw JPEG pipeline.
+  - The cache lives in `/content/colorization` (the Colab session), is never committed, and is ignored by git.
+
+**D3.8: Lab conversion happens per image in the dataset (CPU workers).**
+- **Why:** it keeps the agreed interface (the dataset returns L and ab) and the model code simple. At 128×128 it costs much less than reading the image.
+
+**Tests (`tests/test_colorization_dataset.py`):**
+- Keys, shapes and ranges.
+- Grayscale images are excluded and listed, and counts equal splits.csv minus the exclusions.
+- No ID appears in two splits.
+- Validation is deterministic and train is augmented.
+- Augmentation is geometric only.
+- L and ab share the same geometry.
+- The cache equals the raw pipeline, and a stale cache is refused.
+- Real split sizes: 5,092 / 899 / 5,794 → used 5,088 / 899 / 5,790.

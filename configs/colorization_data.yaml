@@ -1,0 +1,29 @@
+# Task 2.1 colorization data (Member 1). Read by src/data/colorization_source.py.
+# Paths are relative to the repository unless marked "relative to root".
+
+eda_config: configs/eda.yaml            # Hugging Face dataset ids, reused from Task 1.1
+splits: outputs/eda/splits.csv          # the ONLY source of the split; never re-split
+output_dir: outputs/colorization        # small deliverables that are committed
+excluded_csv: outputs/colorization/excluded_grayscale.csv
+
+root: /content/colorization             # session-local work folder (no Google Drive); --root overrides
+cache_dir: image_cache                  # relative to root; uint8 RGB tensors from scripts/cache_colorization.py
+hf_cache: null                          # null = Hugging Face default cache; otherwise relative to root
+use_cache: true                         # read the cache when it exists, otherwise decode the JPEGs
+
+image_size: 128                         # same as the scratch ResNet encoder
+resize_size: 144                        # short side -> 144, center crop 144 (Milestone 1 pipeline)
+gray_max_channel_diff: 0                # 0 = exclude only exact R == G == B images
+
+augmentation:                           # train split only; geometry only, never color
+  enabled: true
+  hflip_p: 0.5
+  crop_scale: [0.6, 1.0]
+  crop_ratio: [0.75, 1.3333333]
+
+loader:
+  batch_size: 64
+  num_workers: 2
+  pin_memory: true
+
+seed: 42

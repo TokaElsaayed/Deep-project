@@ -1,0 +1,9 @@
+image_id,partition,split,index,label,mode,max_channel_diff
+Western_Gull_0002_54825,train,train,1950,65,L,0
+Clark_Nutcracker_0020_85099,train,train,2764,92,L,0
+Ivory_Gull_0040_49180,train,train,1868,62,L,0
+Pelagic_Cormorant_0022_23802,train,train,726,24,L,0
+Brewer_Blackbird_0028_2682,test,test,193,8,L,0
+Ivory_Gull_0085_49456,test,test,1764,62,L,0
+Mallard_0130_76836,test,test,2472,86,L,0
+White_Necked_Raven_0070_102645,test,test,3082,107,L,0

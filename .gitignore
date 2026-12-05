@@ -25,3 +25,8 @@ wandb/
 # CLI re-runs and smoke checks (never the committed results)
 outputs/cli_runs/
 outputs/**/smoke/
+
+# Colorization caches (normally in /content/colorization, never committed)
+image_cache/
+hf_cache/
+outputs/colorization/**/*.pt
