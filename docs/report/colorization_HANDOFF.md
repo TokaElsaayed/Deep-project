@@ -21,6 +21,29 @@ for batch in train_loader:
 - **Images per split:** train 5,088 · validation 899 · test 5,790. These are `outputs/eda/splits.csv` minus 8 grayscale photos (`outputs/colorization/excluded_grayscale.csv`).
 - **Augmentation:** train only. Random resized crop (scale 0.6–1.0) and horizontal flip. No color augmentation: the colors are the target.
 
+### Data flow: L in, ab out
+
+```
+real photo (RGB)
+      │  dataset (Member 1): rgb_to_lab
+      ▼
+ L  [1×128×128]  ──►  MODEL (Member 2)  ──►  ab  [2×128×128]   (predicted colors)
+ the input                                     the output
+      │                                         │
+      └──────────────┬──────────────────────────┘
+                     ▼  lab_to_rgb(L, ab)   (Member 1, after the model)
+              colored photo (RGB) → metrics (PSNR, SSIM…) and figures
+```
+
+| | What | Shape | Range |
+|---|---|---|---|
+| **Model input** | L = the gray photo | `[B, 1, 128, 128]` | −1 … 1 |
+| **Model output** | ab = the predicted colors | `[B, 2, 128, 128]` | −1 … 1 (a final `tanh` fits) |
+| **Training target** | the real ab from the dataset | `[B, 2, 128, 128]` | −1 … 1 |
+
+- **The model never outputs RGB.** L is already known, so predicting RGB would make it re-create the brightness it was given. RGB is made only **after** the model, by `lab_to_rgb(L, ab)`, for the metrics and the figures.
+- **Inside the model:** the encoder was trained on 3-channel RGB. Turn L into a gray 3-channel image with `l_to_gray_rgb(L)` and apply the encoder's mean/std (section 3). The model's interface stays **L in → ab out**.
+
 ## 2. Scaling (do not change; defined once in `src/data/color.py`)
 
 | Channel | Lab range | Model range | Formula |
@@ -95,3 +118,4 @@ run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, be
 - **Most pixels are near gray:** 41% have chroma below 10, and 66% below 20.
 - **Colors lean warm:** b has mean +9 and std 19; a has mean −3 and std 10. The "safe" average color is **brownish/sepia**, so an L1/L2 model will drift there.
 - **Bird colors are small, rare patches** (orange, red, blue), so a pixel-averaged loss gives them little weight. If outputs look dull, consider **class-rebalanced or classification-style losses** (Zhang et al., ECCV 2016) or a perceptual/GAN term. That is Member 2's choice.
+
