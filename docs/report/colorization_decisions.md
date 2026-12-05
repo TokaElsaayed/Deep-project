@@ -125,7 +125,7 @@ New entries are added at the end of each step.
 - **Why cache at all:** decoding 5,088 JPEGs every epoch makes the GPU wait for the CPU. The cache does this once.
 - **Why RGB and not Lab:**
   - uint8 RGB is exact (no extra rounding).
-  - It is half the size of float16 Lab: about 316 MB for train, about 700 MB in total.
+  - It is half the size of float16 Lab. Measured on Colab: train 302 MB, validation 53 MB, test 344 MB (699 MB in total), built in 50 s.
   - The random crop must happen in RGB before the L/ab split anyway.
   - Converting a 128×128 image to Lab is cheap.
 - **Safety:**
@@ -145,3 +145,25 @@ New entries are added at the end of each step.
 - L and ab share the same geometry.
 - The cache equals the raw pipeline, and a stale cache is refused.
 - Real split sizes: 5,092 / 899 / 5,794 → used 5,088 / 899 / 5,790.
+
+---
+
+## Step 4: colorization EDA (`src/visualization/colorization_eda.py`, `outputs/colorization/eda/`)
+
+**D4.1: Train split only.**
+- **Why:** anything we learn from the EDA can influence choices (loss, color balancing). Looking at validation or test colors would leak information from data that must stay unseen. A test checks that the EDA only ever opens the train split.
+
+**D4.2: The pixels the model actually sees.**
+- **Why:** the EDA uses the same center-cropped 128×128 images the model is trained and evaluated on, with grayscale photos excluded. Statistics on full-size originals would describe different pixels.
+
+**D4.3: A 2D (a, b) histogram on a log scale.**
+- **Why 2D:** a and b together define a color, so the 2D view shows which colors exist (e.g. browns = small positive a and b).
+- **Why log scale:** the peak near gray is orders of magnitude taller than the rest and would hide everything else on a linear scale.
+
+**D4.4: "Most pixels are near gray" explains dull outputs.**
+- **Argument:** an L1/L2 loss is minimized by predicting the median/mean color when the model is unsure. If most pixels are near (0, 0), that prediction is "almost gray", so the outputs look desaturated. This is the argument of Zhang, Isola & Efros (ECCV 2016).
+- **Consequence for evaluation:** the grayscale baseline (ab = 0) will already get a good PSNR. PSNR alone can't show whether a model produces real color, which is why we also report colorfulness (Step 5).
+
+**D4.5: Colorfulness metric (Hasler & Süsstrunk, 2003).**
+- **What it is:** a standard single-number measure of how colorful an image looks, computed from the opponent channels R−G and (R+G)/2−B. It also has named levels ("slightly", "moderately", "quite" colorful), which makes the histogram easy to read.
+- **Reported next to it:** the mean chroma √(a²+b²) per image, in Lab units, the same space the model predicts in.
