@@ -1,13 +1,15 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/5994 [00:00<?, ? examples/s]Generating train split:  17%|█▋        | 1000/5994 [00:00<00:04, 1015.26 examples/s]Generating train split:  33%|███▎      | 2000/5994 [00:01<00:02, 1502.50 examples/s]Generating train split:  67%|██████▋   | 3997/5994 [00:02<00:01, 1928.49 examples/s]Generating train split:  83%|████████▎ | 4997/5994 [00:02<00:00, 2056.79 examples/s]Generating train split: 100%|██████████| 5994/5994 [00:02<00:00, 2160.02 examples/s]
+Generating test split:   0%|          | 0/5794 [00:00<?, ? examples/s]Generating test split:  17%|█▋        | 1000/5794 [00:00<00:04, 1079.91 examples/s]Generating test split:  35%|███▍      | 2000/5794 [00:01<00:02, 1622.34 examples/s]Generating test split:  67%|██████▋   | 3897/5794 [00:02<00:01, 1803.17 examples/s]Generating test split:  85%|████████▍ | 4897/5794 [00:02<00:00, 1985.33 examples/s]Generating test split: 100%|██████████| 5794/5794 [00:02<00:00, 2096.48 examples/s]
             in_splits_csv  excluded_grayscale  used
 partition                                          
 train                5092                   4  5088
 validation            899                   0   899
 test                 5794                   4  5790 
 
-Cached 5088 train images in 20s: /content/colorization/image_cache/train_144.pt (302 MB)
-Cached 899 validation images in 3s: /content/colorization/image_cache/validation_144.pt (53 MB)
-Cached 5790 test images in 27s: /content/colorization/image_cache/test_144.pt (344 MB)
-train: cache matches raw JPEG pipeline (5088 images).
-validation: cache matches raw JPEG pipeline (899 images).
-test: cache matches raw JPEG pipeline (5790 images).
+Cached 5088 train images in 11s: /content/colorization/image_cache/train_144.pt (302 MB)
+Cached 899 validation images in 2s: /content/colorization/image_cache/validation_144.pt (53 MB)
+Cached 5790 test images in 13s: /content/colorization/image_cache/test_144.pt (344 MB)
+train: first 4 items identical to the raw JPEG pipeline; all 5088 cached IDs match splits.csv minus excluded.
+validation: first 4 items identical to the raw JPEG pipeline; all 899 cached IDs match splits.csv minus excluded.
+test: first 4 items identical to the raw JPEG pipeline; all 5790 cached IDs match splits.csv minus excluded.

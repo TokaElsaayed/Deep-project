@@ -1,0 +1,46 @@
+[colorization] train: 5092 in splits.csv, 4 grayscale excluded, 5088 used (cache, augmentation off)
+{
+  "split": "train",
+  "images": 5088,
+  "pixels": 83361792,
+  "a_mean": -2.63,
+  "a_std": 10.08,
+  "b_mean": 9.05,
+  "b_std": 18.95,
+  "pixels_chroma_below_pct": {
+    "5": 22.82,
+    "10": 41.05,
+    "20": 65.51
+  },
+  "pixels_abs_ab_above_100_pct": 0.0,
+  "image_mean_chroma": {
+    "median": 15.67,
+    "p10": 5.38,
+    "p90": 32.44
+  },
+  "colorfulness": {
+    "median": 34.25,
+    "p10": 15.2,
+    "p90": 62.88
+  },
+  "colorfulness_level_pct": {
+    "not": 9.67,
+    "slightly": 37.83,
+    "moderately": 22.96,
+    "averagely": 16.53,
+    "quite": 10.75,
+    "highly": 2.1,
+    "extremely": 0.16
+  },
+  "example_ids": [
+    "Rusty_Blackbird_0023_6752",
+    "Harris_Sparrow_0046_116425",
+    "Eastern_Towhee_0079_22690",
+    "Nelson_Sharp_Tailed_Sparrow_0045_118004",
+    "Belted_Kingfisher_0073_70326",
+    "Hooded_Oriole_0118_90049",
+    "Groove_Billed_Ani_0076_1661",
+    "Rhinoceros_Auklet_0028_2056"
+  ]
+}
+Saved EDA to /content/Deep-project/outputs/colorization/eda

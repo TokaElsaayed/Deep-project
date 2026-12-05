@@ -167,3 +167,17 @@ New entries are added at the end of each step.
 **D4.5: Colorfulness metric (Hasler & Süsstrunk, 2003).**
 - **What it is:** a standard single-number measure of how colorful an image looks, computed from the opponent channels R−G and (R+G)/2−B. It also has named levels ("slightly", "moderately", "quite" colorful), which makes the histogram easy to read.
 - **Reported next to it:** the mean chroma √(a²+b²) per image, in Lab units, the same space the model predicts in.
+
+**Step 4 results** (Colab/Kaggle 2026-12-05; `outputs/colorization/eda/summary.json`). Train only: 5,088 images, 83.4 M pixels.
+
+| Number | Value | Meaning |
+|---|---|---|
+| Pixels with chroma < 10 / < 20 | 41.1% / 65.5% | most pixels are close to gray |
+| a mean ± std | −2.6 ± 10.1 | a slight green lean, narrow spread |
+| b mean ± std | +9.1 ± 18.9 | a clear **warm (yellow-brown) lean**, twice the spread of a |
+| Pixels with \|a\| or \|b\| > 100 | 0.0% | the ab / 110 scaling clips nothing (D2.2 confirmed) |
+| Median colorfulness (p10–p90) | 34.3 (15.2–62.9) | a typical photo is "moderately colorful" |
+| Images below 33 ("not/slightly colorful") | 47.5% | about half the photos are dull |
+| Images at 59 or above ("quite colorful" or more) | 13.0% | few strongly colored photos |
+
+- **Exam point:** the safe guess for a model is not pure gray but **warm brownish (sepia)**, because b leans positive. Strong bird colors (orange, red, blue) are small, rare patches, so a pixel-averaged L1 loss gives them little weight. Expect dull outputs that are good on PSNR and poor on colorfulness.
