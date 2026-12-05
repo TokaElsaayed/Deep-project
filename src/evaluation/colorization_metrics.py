@@ -73,7 +73,10 @@ def psnr_per_image(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 
 
 def ssim_per_image(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-    from torchmetrics.functional import structural_similarity_index_measure
+    try:  # the image submodule avoids torchmetrics' deprecation warning for `torchmetrics.functional`
+        from torchmetrics.functional.image import structural_similarity_index_measure
+    except ImportError:  # pragma: no cover - older torchmetrics
+        from torchmetrics.functional import structural_similarity_index_measure
 
     return structural_similarity_index_measure(
         pred, target, data_range=1.0, kernel_size=SSIM_KERNEL, sigma=SSIM_SIGMA, reduction="none")
@@ -191,7 +194,8 @@ def update_runs_table(path: Path, run: str, split: str, summary: dict, notes: st
     table = table[~((table["run"] == run) & (table["split"] == split))]
     row = {"run": run, "split": split, **{k: summary.get(k) for k in ALL_KEYS},
            "n_images": summary.get("n_images"), "notes": notes}
-    table = pd.concat([table, pd.DataFrame([row])], ignore_index=True)[RUNS_COLUMNS]
+    new = pd.DataFrame([row], columns=RUNS_COLUMNS)
+    table = new if table.empty else pd.concat([table, new], ignore_index=True)[RUNS_COLUMNS]
     path.parent.mkdir(parents=True, exist_ok=True)
     table.to_csv(path, index=False, float_format="%.4f")
     return table

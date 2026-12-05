@@ -72,7 +72,7 @@ class EvaluateTest(unittest.TestCase):
 
     def test_gray_prediction_has_zero_colorfulness(self):
         gray = torch.full((2, 3, 8, 8), 0.4)
-        scores = evaluate(gray, images(2))
+        scores = evaluate(gray, images(2, size=8))
         self.assertAlmostEqual(scores["colorfulness_pred"], 0.0, places=3)
         self.assertGreater(scores["colorfulness_gt"], 10)
 

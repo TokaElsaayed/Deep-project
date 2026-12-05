@@ -229,3 +229,15 @@ New entries are added at the end of each step.
 
 **D6.4: Figures default to validation.**
 - **Why:** test figures are made only once, for the final chosen model.
+
+**Step 5 results: the grayscale lower bound** (Colab 2026-12-05; `outputs/colorization/grayscale_baseline.json`, `runs.csv`)
+
+| Split | n | PSNR | SSIM | MAE (×255) | Colorfulness: pred / ground truth |
+|---|---:|---:|---:|---:|---:|
+| validation | 899 | 22.67 dB | 0.926 | 0.0586 (14.9) | 0.003 / 38.0 |
+| test | 5,790 | 22.68 dB | 0.924 | 0.0582 (14.8) | 0.003 / 37.9 |
+
+**Exam points:**
+- **Doing nothing already scores PSNR 22.7 dB and SSIM 0.92.** SSIM is high because the structure is in L, which is given. A trained model therefore has to beat a strong-looking number. A gain of 1–2 dB is meaningful, and colorfulness is what shows whether real color appeared.
+- **Validation and test agree to within 0.01 dB,** so the validation set is representative for choosing models.
+- **The prediction's colorfulness is 0.003, not exactly 0.** The gray image comes back from `lab_to_rgb` with float rounding (channel differences of about 1e-5). It is effectively zero.

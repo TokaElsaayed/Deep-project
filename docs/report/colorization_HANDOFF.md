@@ -65,7 +65,12 @@ run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, be
 ```
 
 - For a single batch: `evaluate(pred_rgb, target_rgb)`. It returns the keys `psnr`, `ssim`, `mae`, plus `per_image` lists.
-- **Lower bound:** `outputs/colorization/grayscale_baseline.json` holds the gray image (ab = 0) scored on validation and test. A model must beat it on PSNR, SSIM and MAE, **and** have colorfulness above 0.
+- **Lower bound:** the gray image (ab = 0) scored as a prediction (`outputs/colorization/grayscale_baseline.json`, measured on Colab 2026-12-05). A model must beat it on PSNR, SSIM and MAE, **and** show real colorfulness.
+
+| Split | n | PSNR (dB) ↑ | SSIM ↑ | MAE ↓ (×255) | Colorfulness: prediction / ground truth |
+|---|---:|---:|---:|---:|---:|
+| validation | 899 | **22.67** | **0.926** | 0.0586 (14.9) | 0.00 / 38.0 |
+| test | 5,790 | **22.68** | **0.924** | 0.0582 (14.8) | 0.00 / 37.9 |
 - **Report colorfulness next to PSNR.** PSNR rewards safe grayish colors: the gray image already scores well on it.
 - **Tracking:** `get_tracker("mlflow", experiment="cub200-colorization")` from `src/tracking`. The baseline is already logged there when `--tracker mlflow` is used.
 
