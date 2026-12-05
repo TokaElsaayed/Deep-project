@@ -33,6 +33,7 @@ from torch.utils.data import DataLoader  # noqa: E402
 from src.data.color import AB_SCALE, L_CENTER, L_HALF_RANGE, l_to_gray_rgb, lab_to_rgb  # noqa: E402
 from src.data.colorization_dataset import ColorizationDataset, geometric_transform, to_lab_item  # noqa: E402
 from src.data.colorization_source import DEFAULT_CONFIG, load_config  # noqa: E402
+from src.evaluation.colorization_metrics import colorfulness  # noqa: E402  (one definition, shared)
 
 AB_LIMIT = int(AB_SCALE)                 # histogram range: -110 .. 110 in Lab units, 1 unit per bin
 NEUTRAL_CHROMA = (5.0, 10.0, 20.0)       # chroma thresholds reported as "near gray"
@@ -44,20 +45,6 @@ B_CMAP = LinearSegmentedColormap.from_list("b_channel", ["#2c7bb6", "#bdbdbd", "
 
 
 # ----------------------------------------------------------------------------- statistics
-def colorfulness(rgb: torch.Tensor) -> torch.Tensor:
-    """Hasler & Suesstrunk (2003) colorfulness of each image in a batch [B,3,H,W] in [0, 1].
-
-    rg = R - G, yb = (R + G)/2 - B on a 0-255 scale; M = sqrt(sd_rg^2 + sd_yb^2) + 0.3 sqrt(mean_rg^2 + mean_yb^2).
-    0 = gray; about 33 = "moderately colorful"; above 59 = "quite colorful".
-    """
-    rgb = rgb * 255.0
-    rg = rgb[:, 0] - rgb[:, 1]
-    yb = 0.5 * (rgb[:, 0] + rgb[:, 1]) - rgb[:, 2]
-    std = torch.sqrt(rg.flatten(1).var(1, unbiased=False) + yb.flatten(1).var(1, unbiased=False))
-    mean = torch.sqrt(rg.flatten(1).mean(1) ** 2 + yb.flatten(1).mean(1) ** 2)
-    return std + 0.3 * mean
-
-
 class ColorStats:
     """Accumulates the (a, b) histogram, the L histogram and per-image numbers over batches."""
 

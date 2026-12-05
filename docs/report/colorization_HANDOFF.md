@@ -1,0 +1,82 @@
+# Task 2.1 colorization: handoff from Member 1 (data + evaluation) to Member 2 (model + training)
+
+Everything below is merged and tested. Run on Colab or Kaggle with `notebooks/colorization_launcher.ipynb`.
+Reasons behind each choice: `docs/report/colorization_decisions.md`.
+
+## 1. Data in 4 lines
+
+```python
+from src.data.colorization_source import load_config
+from src.data.colorization_dataset import make_loader
+
+cfg = load_config(root="/content/colorization")        # configs/colorization_data.yaml
+train_loader = make_loader("train", cfg)                # shuffled, augmented, batch 64, 2 workers
+val_loader = make_loader("validation", cfg)             # fixed center crop, not shuffled
+for batch in train_loader:
+    L, ab, ids = batch["L"], batch["ab"], batch["id"]   # [B,1,128,128], [B,2,128,128], list of str
+```
+
+- **Build the image cache first (once per session, under 1 minute):**
+  `python scripts/cache_colorization.py --root /content/colorization`. Without it, every epoch decodes JPEGs again.
+- **Images per split:** train 5,088 · validation 899 · test 5,790. These are `outputs/eda/splits.csv` minus 8 grayscale photos (`outputs/colorization/excluded_grayscale.csv`).
+- **Augmentation:** train only. Random resized crop (scale 0.6–1.0) and horizontal flip. No color augmentation: the colors are the target.
+
+## 2. Scaling (do not change; defined once in `src/data/color.py`)
+
+| Channel | Lab range | Model range | Formula |
+|---|---|---|---|
+| L | 0 … 100 | −1 … 1 | `L / 50 − 1` |
+| a, b | about −110 … 110 | −1 … 1 | `ab / 110` |
+
+- **Model interface:** `forward(L [B,1,H,W]) -> ab [B,2,H,W]`, in the same [−1, 1] scale. A final `tanh` fits this range exactly.
+- **Back to RGB:** always `lab_to_rgb(L, ab)`, which returns RGB in [0, 1], clipped. It is the only conversion used by the metrics and the figures. It is differentiable, so it can also be used for a loss in RGB.
+
+## 3. Encoder: the scratch ResNet (`outputs/baseline/best.pth`)
+
+- **Load it** with `load_checkpoint(path, device)` from `src/training/train_scratch_resnet.py`.
+  - It must use **stem stride 2**. A stride-1 model loads without any error but is wrong; this was the 22.6% bug in Milestone 1.
+  - The checkpoint holds epoch 91, val accuracy 53.39%, and 11.17 M encoder parameters. The `fc` head is not needed.
+- **Input:** 3-channel RGB at 128×128, normalized with the **train** statistics:
+  - mean `[0.4846, 0.4991, 0.4327]`
+  - std `[0.2320, 0.2275, 0.2661]`
+  - (`DEFAULT_MEAN`, `DEFAULT_STD` in the same file)
+- **Suggested way to feed L:** `l_to_gray_rgb(L)` (from `src/data/color.py`), then apply that normalization. This is a suggestion; Members 2 and 5 make the final call.
+- **Feature maps for a 128×128 input** (measured on Colab):
+
+| Output of | C×H×W | Natural skip connection |
+|---|---|---|
+| stem | 64×64×64 | 1/2 resolution |
+| layers[0] | 64×64×64 | 1/2 |
+| layers[1] | 128×32×32 | 1/4 |
+| layers[2] | 256×16×16 | 1/8 |
+| layers[3] | 512×8×8 | bottleneck |
+
+- **Decoder size:** the decoder needs **4 upsampling steps** (8 → 16 → 32 → 64 → 128). The stem already halves the resolution, so there is no 128×128 skip connection. L itself can serve as one.
+
+## 4. Evaluate a model
+
+```python
+from src.evaluation.colorization_metrics import evaluate_model, update_runs_table
+from src.visualization.colorization_figures import run_figures
+
+summary, per_image = evaluate_model(model, val_loader, device)   # psnr, ssim, mae, mae_255, colorfulness_pred/_gt
+update_runs_table("outputs/colorization/runs.csv", "unet_l1", "validation", summary, notes="L1, 30 epochs")
+run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, best/worst, metric comparison
+```
+
+- For a single batch: `evaluate(pred_rgb, target_rgb)`. It returns the keys `psnr`, `ssim`, `mae`, plus `per_image` lists.
+- **Lower bound:** `outputs/colorization/grayscale_baseline.json` holds the gray image (ab = 0) scored on validation and test. A model must beat it on PSNR, SSIM and MAE, **and** have colorfulness above 0.
+- **Report colorfulness next to PSNR.** PSNR rewards safe grayish colors: the gray image already scores well on it.
+- **Tracking:** `get_tracker("mlflow", experiment="cub200-colorization")` from `src/tracking`. The baseline is already logged there when `--tracker mlflow` is used.
+
+## 5. Rules we agreed on
+
+- **Choices are made on validation only.** Use **test** only once, for the final chosen model: `evaluate_model` on `make_loader("test", cfg)`, and `run_figures(..., "test", ...)` for the report.
+- **Never re-split.** Never change `splits.csv`, the exclusion list or the scaling.
+- **Every script takes `--smoke`** (a few images, CPU).
+
+## 6. What the data looks like (Step 4 EDA, train only: `outputs/colorization/eda/findings.md`)
+
+- **Most pixels are near gray:** 41% have chroma below 10, and 66% below 20.
+- **Colors lean warm:** b has mean +9 and std 19; a has mean −3 and std 10. The "safe" average color is **brownish/sepia**, so an L1/L2 model will drift there.
+- **Bird colors are small, rare patches** (orange, red, blue), so a pixel-averaged loss gives them little weight. If outputs look dull, consider **class-rebalanced or classification-style losses** (Zhang et al., ECCV 2016) or a perceptual/GAN term. That is Member 2's choice.

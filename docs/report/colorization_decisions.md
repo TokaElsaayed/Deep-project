@@ -181,3 +181,51 @@ New entries are added at the end of each step.
 | Images at 59 or above ("quite colorful" or more) | 13.0% | few strongly colored photos |
 
 - **Exam point:** the safe guess for a model is not pure gray but **warm brownish (sepia)**, because b leans positive. Strong bird colors (orange, red, blue) are small, rare patches, so a pixel-averaged L1 loss gives them little weight. Expect dull outputs that are good on PSNR and poor on colorfulness.
+
+---
+
+## Step 5: metrics and grayscale baseline (`src/evaluation/colorization_metrics.py`)
+
+**D5.1: Three agreed metrics, plus colorfulness.**
+
+| Metric | What it measures | Better | Weakness |
+|---|---|---|---|
+| PSNR = 10·log10(1/MSE), data range 1 | pixel closeness | higher | rewards safe gray/average colors: a wrong saturated color costs much more than a dull guess |
+| SSIM (Wang et al. 2004, 11×11 Gaussian, σ = 1.5) | local structure (mean, contrast, correlation) | higher (max 1) | structure comes mostly from L, which the model gets for free, so even the gray image scores high |
+| MAE on RGB [0, 1] (also ×255) | average color error | lower | like PSNR, favors the median color |
+| Colorfulness (Hasler & Süsstrunk) of prediction vs ground truth | how colorful the output is | closer to ground truth | not a similarity score; it is there to expose the PSNR weakness |
+
+**D5.2: Average per image, then over the dataset.**
+- **Why:** every photo counts equally. One MSE over the whole dataset would let large errors on a few photos dominate.
+- **It also gives per-image scores,** which are needed to find the best and worst cases.
+
+**D5.3: Perfect prediction = 100 dB, not infinity.**
+- **Why:** MSE is clamped at 1e-10, so PSNR stays finite and dataset averages remain defined. A test checks that identical images give 100 dB.
+
+**D5.4: Both prediction and ground truth go through `lab_to_rgb` with the same L.**
+- **Why:** only the predicted colors differ, so the metric measures color, not conversion noise.
+
+**D5.5: Grayscale baseline = the input itself scored as a prediction (ab = 0).**
+- **Why:** it is the score of doing nothing, the **lower bound**. It is computed on validation (for development) and test (for the report).
+- **Test-set use:** this is one of the two places where test is used: `evaluate()` and `grayscale_baseline()`. No choice is made from it.
+
+**D5.6: SSIM from torchmetrics** (pinned `torchmetrics>=1.0`).
+- **Why:** it is batched, runs on the GPU and returns one value per image. A test checks it agrees with scikit-image's SSIM to within 0.02 (they handle image borders slightly differently).
+
+**D5.7: A runs table, `outputs/colorization/runs.csv`.**
+- **What:** one row per (run, split).
+- **How it is filled:** the baseline fills its rows, Member 2 adds one row per model with `update_runs_table`, and the comparison bar chart reads it.
+
+## Step 6: figures (`src/visualization/colorization_figures.py`, stub `src/models/colorization_stub.py`)
+
+**D6.1: Built and tested with a STUB model (`GrayscaleStub`, always ab = 0).**
+- **Why:** the figures and metrics must work before Member 2's U-Net exists. The stub follows the agreed interface `forward(L) -> ab`, so the real model replaces it without any code change.
+
+**D6.2: Triplets in the order gray input | prediction | ground truth, with PSNR in each title, images chosen with a fixed seed.**
+- **Why:** reproducible figures. The same images appear every time, so models can be compared visually.
+
+**D6.3: Best and worst images by PSNR.**
+- **Expected result with the stub:** the best images are the least colorful photos, and the worst are the most colorful. This shows directly that PSNR measures closeness to gray as much as color quality.
+
+**D6.4: Figures default to validation.**
+- **Why:** test figures are made only once, for the final chosen model.

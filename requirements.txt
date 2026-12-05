@@ -17,4 +17,5 @@ mlflow>=2.10            # experiment tracking (SQLite store mlflow.db) and the `
 transformers>=4.40      # CLIP benchmark only
 kornia>=0.7             # colorization: batched RGB <-> Lab on the GPU (src/data/color.py)
 scikit-image>=0.19      # colorization: Lab fallback when kornia is missing (channel_axis needs 0.19)
+torchmetrics>=1.0       # colorization: SSIM per image (src/evaluation/colorization_metrics.py)
 # Optional: wandb>=0.16 (tracking backend `wandb`)
