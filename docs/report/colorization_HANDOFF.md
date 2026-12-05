@@ -1,6 +1,6 @@
 # Task 2.1 colorization: handoff from Member 1 (data + evaluation) to Member 2 (model + training)
 
-Everything below is merged and tested. Run on Colab or Kaggle with `notebooks/colorization_launcher.ipynb`.
+Everything below is on `main` and was tested on Colab/Kaggle (53 unit tests, all passing; 1 skipped on purpose). Run it with `notebooks/colorization_launcher.ipynb`.
 Reasons behind each choice: `docs/report/colorization_decisions.md`.
 
 ## 1. Data in 4 lines
@@ -29,12 +29,19 @@ for batch in train_loader:
 | a, b | about −110 … 110 | −1 … 1 | `ab / 110` |
 
 - **Model interface:** `forward(L [B,1,H,W]) -> ab [B,2,H,W]`, in the same [−1, 1] scale. A final `tanh` fits this range exactly.
-- **Back to RGB:** always `lab_to_rgb(L, ab)`, which returns RGB in [0, 1], clipped. It is the only conversion used by the metrics and the figures. It is differentiable, so it can also be used for a loss in RGB.
+- **Back to RGB:** always `lab_to_rgb(L, ab)`, which returns RGB in [0, 1], clipped. It is the only conversion used by the metrics and the figures.
+  - With the default kornia backend it is differentiable, so it can also be used for a loss in RGB. The scikit-image fallback is not differentiable.
 
 ## 3. Encoder: the scratch ResNet (`outputs/baseline/best.pth`)
 
-- **Load it** with `load_checkpoint(path, device)` from `src/training/train_scratch_resnet.py`.
-  - It must use **stem stride 2**. A stride-1 model loads without any error but is wrong; this was the 22.6% bug in Milestone 1.
+- **Load it** with `load_checkpoint` from `src/training/train_scratch_resnet.py`:
+  ```python
+  from pathlib import Path
+  from src.training.train_scratch_resnet import load_checkpoint
+  classifier, saved = load_checkpoint(Path("outputs/baseline/best.pth"), device)   # a Path, not a str
+  encoder_parts = classifier.stem, classifier.layers   # use these; drop classifier.pool / .dropout / .fc
+  ```
+  - It must use **stem stride 2** (which `load_checkpoint` does). A stride-1 model loads without any error but is wrong; this was the 22.6% bug in Milestone 1.
   - The checkpoint holds epoch 91, val accuracy 53.39%, and 11.17 M encoder parameters. The `fc` head is not needed.
 - **Input:** 3-channel RGB at 128×128, normalized with the **train** statistics:
   - mean `[0.4846, 0.4991, 0.4327]`
@@ -59,8 +66,8 @@ for batch in train_loader:
 from src.evaluation.colorization_metrics import evaluate_model, update_runs_table
 from src.visualization.colorization_figures import run_figures
 
-summary, per_image = evaluate_model(model, val_loader, device)   # psnr, ssim, mae, mae_255, colorfulness_pred/_gt
-update_runs_table("outputs/colorization/runs.csv", "unet_l1", "validation", summary, notes="L1, 30 epochs")
+summary, per_image = evaluate_model(model, val_loader, device)   # dict of means + per-image DataFrame
+update_runs_table(cfg["output_dir"] / "runs.csv", "unet_l1", "validation", summary, notes="L1, 30 epochs")
 run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, best/worst, metric comparison
 ```
 
@@ -71,8 +78,11 @@ run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, be
 |---|---:|---:|---:|---:|---:|
 | validation | 899 | **22.67** | **0.926** | 0.0586 (14.9) | 0.00 / 38.0 |
 | test | 5,790 | **22.68** | **0.924** | 0.0582 (14.8) | 0.00 / 37.9 |
-- **Report colorfulness next to PSNR.** PSNR rewards safe grayish colors: the gray image already scores well on it.
-- **Tracking:** `get_tracker("mlflow", experiment="cub200-colorization")` from `src/tracking`. The baseline is already logged there when `--tracker mlflow` is used.
+
+- **Report colorfulness next to PSNR.** PSNR rewards safe grayish colors: the gray image already scores 22.7 dB.
+  - Per image, the baseline's PSNR correlates **−0.94** (Spearman) with how colorful the real photo is. PSNR therefore mostly measures the photo, not the colorization.
+  - Always look at `best_worst_*.png` as well.
+- **Tracking:** use `get_tracker("mlflow", experiment="cub200-colorization")` from `src/tracking`. The baseline run above was **not** logged to MLflow. To add it, run `python -m src.evaluation.colorization_metrics --root /content/colorization --tracker mlflow`.
 
 ## 5. Rules we agreed on
 
