@@ -1,0 +1,20 @@
+test_accumulator_equals_one_shot (test_colorization_metrics.EvaluateTest.test_accumulator_equals_one_shot) ... ok
+test_average_per_image_then_over_dataset (test_colorization_metrics.EvaluateTest.test_average_per_image_then_over_dataset) ... ok
+test_blur_lowers_ssim (test_colorization_metrics.EvaluateTest.test_blur_lowers_ssim) ... ok
+test_constant_offset_has_exact_psnr_and_mae (test_colorization_metrics.EvaluateTest.test_constant_offset_has_exact_psnr_and_mae) ... ok
+test_gaussian_noise_gives_expected_psnr (test_colorization_metrics.EvaluateTest.test_gaussian_noise_gives_expected_psnr) ... ok
+test_gray_prediction_has_zero_colorfulness (test_colorization_metrics.EvaluateTest.test_gray_prediction_has_zero_colorfulness) ... ok
+test_identical_images (test_colorization_metrics.EvaluateTest.test_identical_images) ... ok
+test_rejects_bad_input (test_colorization_metrics.EvaluateTest.test_rejects_bad_input) ... ok
+test_ssim_agrees_with_scikit_image (test_colorization_metrics.EvaluateTest.test_ssim_agrees_with_scikit_image) ... ok
+test_grayscale_baseline_and_runs_table (test_colorization_metrics.PipelineTest.test_grayscale_baseline_and_runs_table) ... ok
+test_perfect_model_scores_perfectly (test_colorization_metrics.PipelineTest.test_perfect_model_scores_perfectly) ... ok
+test_stub_follows_the_model_interface (test_colorization_metrics.StubTest.test_stub_follows_the_model_interface) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.972s
+
+OK
+Wrote 2 grayscale image IDs to /tmp/tmpoz0261hw/out/excluded_grayscale.csv
+[colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
+Wrote 2 grayscale image IDs to /tmp/tmpwbr77h7j/out/excluded_grayscale.csv

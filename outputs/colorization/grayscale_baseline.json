@@ -1,0 +1,25 @@
+{
+  "model": "grayscale baseline (ab = 0)",
+  "image_size": 128,
+  "note": "Lower bound: the input gray image scored as a prediction. Per-image mean.",
+  "splits": {
+    "validation": {
+      "psnr": 22.67456263774494,
+      "ssim": 0.9255268178606723,
+      "mae": 0.05861272744601852,
+      "mae_255": 14.946245503803514,
+      "colorfulness_pred": 0.003076728901362774,
+      "colorfulness_gt": 38.026992555189715,
+      "n_images": 899
+    },
+    "test": {
+      "psnr": 22.683468454324725,
+      "ssim": 0.923837906379568,
+      "mae": 0.058172508291735286,
+      "mae_255": 14.833989610006977,
+      "colorfulness_pred": 0.00304540435510924,
+      "colorfulness_gt": 37.88988839254066,
+      "n_images": 5790
+    }
+  }
+}

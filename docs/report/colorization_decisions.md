@@ -241,3 +241,10 @@ New entries are added at the end of each step.
 - **Doing nothing already scores PSNR 22.7 dB and SSIM 0.92.** SSIM is high because the structure is in L, which is given. A trained model therefore has to beat a strong-looking number. A gain of 1–2 dB is meaningful, and colorfulness is what shows whether real color appeared.
 - **Validation and test agree to within 0.01 dB,** so the validation set is representative for choosing models.
 - **The prediction's colorfulness is 0.003, not exactly 0.** The gray image comes back from `lab_to_rgb` with float rounding (channel differences of about 1e-5). It is effectively zero.
+
+**Step 6 results: figures with the grayscale stub** (Colab 2026-12-05; `outputs/colorization/figures/`)
+
+- **PSNR spread per image** (baseline, validation): min 8.5, median 21.9, max 44.8 dB. 35% of images score below 20 dB. Test gives the same picture: 8.8 / 21.9 / 46.5 dB.
+- **Best images (39–45 dB):** seabirds on gray water or asphalt (Northern Fulmar, Forster's Tern, White Pelican, Glaucous-winged Gull). The whole scene is almost colorless.
+- **Worst images (8.5–12.3 dB):** birds in **green foliage**, often yellow birds (Bobolink, Common Yellowthroat, Cape May and Blue-winged Warblers, Marsh Wren on an olive background). The error comes mostly from the **background**, not the bird.
+- **Key exam point:** the Chipping Sparrow scores 41.9 dB even though its red cap is lost completely. Small bird colors hardly change PSNR. For the gray baseline, PSNR and ground-truth colorfulness have a Spearman correlation of **−0.94** (validation and test). So PSNR here mostly measures **how colorful the photo is**, not how good the colorization is. That is why we also report colorfulness and look at the figures.

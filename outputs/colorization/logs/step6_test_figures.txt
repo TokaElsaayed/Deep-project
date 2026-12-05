@@ -1,0 +1,12 @@
+test_best_worst_selection_and_plot (test_colorization_figures.FigureTest.test_best_worst_selection_and_plot) ... ok
+test_metric_comparison_from_csv_and_frame (test_colorization_figures.FigureTest.test_metric_comparison_from_csv_and_frame) ... ok
+test_plot_triplets (test_colorization_figures.FigureTest.test_plot_triplets) ... ok
+test_selection_is_reproducible (test_colorization_figures.FigureTest.test_selection_is_reproducible) ... ok
+test_stub_end_to_end (test_colorization_figures.RunFiguresTest.test_stub_end_to_end) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.630s
+
+OK
+Wrote 2 grayscale image IDs to /tmp/tmpe3k9iyv8/out/excluded_grayscale.csv
+[colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)

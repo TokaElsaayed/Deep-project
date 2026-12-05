@@ -16,22 +16,22 @@ test_partitions_are_disjoint (test_colorization_dataset.RealSplitTest.test_parti
 test_used_counts (test_colorization_dataset.RealSplitTest.test_used_counts) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 0.969s
+Ran 16 tests in 0.761s
 
 OK
-Wrote 2 grayscale image IDs to /tmp/tmpwz4jcfbn/out/excluded_grayscale.csv
-Cached 4 train images in 0s: /tmp/tmpwz4jcfbn/work/image_cache/train_36.pt (0 MB)
-Cached 3 validation images in 0s: /tmp/tmpwz4jcfbn/work/image_cache/validation_36.pt (0 MB)
-Cached 4 test images in 0s: /tmp/tmpwz4jcfbn/work/image_cache/test_36.pt (0 MB)
-Wrote 2 grayscale image IDs to /tmp/tmpq7iieve_/out/excluded_grayscale.csv
-Cached 3 validation images in 0s: /tmp/tmpq7iieve_/work/image_cache/validation_36.pt (0 MB)
-Wrote 2 grayscale image IDs to /tmp/tmpthmouw3s/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmp6e2wn9a2/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmphw2wxe3m/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmphit9b8_8/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpvpg2sz9w/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpo3jsr311/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpmz6ogegn/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpdnktzqik/out/excluded_grayscale.csv
+Cached 4 train images in 0s: /tmp/tmpdnktzqik/work/image_cache/train_36.pt (0 MB)
+Cached 3 validation images in 0s: /tmp/tmpdnktzqik/work/image_cache/validation_36.pt (0 MB)
+Cached 4 test images in 0s: /tmp/tmpdnktzqik/work/image_cache/test_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmptaqih9cj/out/excluded_grayscale.csv
+Cached 3 validation images in 0s: /tmp/tmptaqih9cj/work/image_cache/validation_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmpnqo5zupe/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpkja9tvyp/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp37muxwmr/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp8ce5zapx/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpxy7m7t1d/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpx4dd9fcl/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp8su7u1_x/out/excluded_grayscale.csv
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
-Wrote 2 grayscale image IDs to /tmp/tmpmhuuq8xm/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpz2j9v8v8/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpp1qs5bu_/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp_1bw0naw/out/excluded_grayscale.csv

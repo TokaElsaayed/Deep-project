@@ -1,0 +1,3 @@
+run,split,psnr,ssim,mae,mae_255,colorfulness_pred,colorfulness_gt,n_images,notes
+grayscale_baseline,validation,22.6746,0.9255,0.0586,14.9462,0.0031,38.0270,899,ab = 0; lower bound
+grayscale_baseline,test,22.6835,0.9238,0.0582,14.8340,0.0030,37.8899,5790,ab = 0; lower bound
