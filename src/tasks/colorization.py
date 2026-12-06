@@ -7,6 +7,7 @@ Registering it takes 2 lines there:
 Until then, use the temporary entry points:
     python -m src.training.train_colorization --config configs/colorization.yaml          # train
     python -m src.tasks.colorization --config configs/colorization.yaml --image bird.jpg  # predict
+    python -m src.evaluation.colorization_benchmark --config configs/<final>.yaml ...    # test + Zhang
 
 Nothing here re-implements training: ColorizationTrainer lives in src/training/train_colorization.py.
 """
@@ -86,9 +87,12 @@ class ColorizationTask(Task):
             epochs=getattr(options, "epochs", None))
 
     def evaluate(self, config, options):
-        # The final test evaluation (once, for the chosen model) is a later step of Member 2's plan.
-        raise NotImplementedError("Colorization test evaluation is not implemented yet; validation scores "
-                                  "are logged every epoch by the training run.")
+        # The final TEST evaluation (once, for the model chosen on validation) + the Zhang benchmark.
+        from src.evaluation.colorization_benchmark import run_test_evaluation
+        run_test_evaluation(options.config, checkpoint=getattr(options, "checkpoint", None),
+                            data_root=getattr(options, "data_root", None),
+                            zhang_repo=getattr(options, "zhang_repo", None), smoke=options.smoke,
+                            device=options.device, tracker_backend=options.tracker)
 
     def predict(self, config, options):
         device = options.device or ("cuda" if torch.cuda.is_available() else "cpu")
