@@ -265,6 +265,8 @@ def run(config_path: Path, data_root: str | None = None, smoke: bool = False, re
     overrides = dict(config["data"].get("overrides") or {})
     if smoke:   # no worker processes: faster to start for 2 batches, and safe on Windows
         overrides["loader"] = {**overrides.get("loader", {}), "num_workers": 0}
+        if config["smoke"].get("batch_size"):   # optional: a smaller batch so --smoke fits in a laptop's RAM
+            overrides["loader"]["batch_size"] = config["smoke"]["batch_size"]
     data_cfg = load_data_config(repo_path(config["data"]["config"]), overrides=overrides, root=data_root,
                                 smoke=smoke)
     train_loader = training_loader("train", data_cfg)
@@ -275,7 +277,7 @@ def run(config_path: Path, data_root: str | None = None, smoke: bool = False, re
     encoder_ckpt, encoder_hash = encoder_identity(model_cfg)
     model = build_colorization_model(model_cfg["encoder"], encoder_ckpt, model_cfg["freeze_encoder"],
                                      model_cfg["decoder_last_channels"], device)
-    loss_fn = build_loss(config["loss"])
+    loss_fn = build_loss(config["loss"]).to(device)   # .to: a perceptual loss holds a (frozen) VGG
     epochs = epochs or (config["smoke"]["epochs"] if smoke else train_cfg["epochs"])
     optimizer = build_optimizer(model, train_cfg)
     scheduler = build_scheduler(optimizer, train_cfg, epochs)

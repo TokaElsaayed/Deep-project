@@ -39,6 +39,38 @@ class LossTest(unittest.TestCase):
             build_loss({"name": "does_not_exist"})
 
 
+class PerceptualLossTest(unittest.TestCase):
+    """L1 + VGG perceptual loss (random VGG weights here: no 528 MB download in tests)."""
+
+    def setUp(self):
+        torch.manual_seed(0)
+        self.loss = build_loss({"name": "l1_perceptual", "perceptual_weight": 0.3, "pretrained": False})
+        self.L = torch.rand(2, 1, 32, 32) * 2 - 1
+        self.ab = (torch.rand(2, 2, 32, 32) * 2 - 1) * 0.5
+
+    def test_perfect_prediction_has_zero_loss(self):
+        self.assertAlmostEqual(self.loss(self.ab, self.ab, self.L).item(), 0.0, places=5)
+
+    def test_it_is_l1_plus_the_weighted_perceptual_term(self):
+        pred = torch.zeros_like(self.ab)
+        l1 = (pred - self.ab).abs().mean()
+        expected = l1 + 0.3 * self.loss.perceptual(pred, self.ab, self.L)
+        self.assertAlmostEqual(self.loss(pred, self.ab, self.L).item(), expected.item(), places=5)
+        self.assertGreater(self.loss.perceptual(pred, self.ab, self.L).item(), 0.0)
+
+    def test_gradients_reach_the_prediction_but_not_vgg(self):
+        pred = torch.zeros_like(self.ab, requires_grad=True)
+        self.loss(pred, self.ab, self.L).backward()
+        self.assertGreater(pred.grad.abs().sum().item(), 0.0)
+        self.assertFalse(any(p.requires_grad for p in self.loss.parameters()))
+        self.loss.train()
+        self.assertFalse(self.loss.features.vgg.training)   # VGG stays in eval mode
+
+    def test_needs_L(self):
+        with self.assertRaises(ValueError):
+            self.loss(self.ab, self.ab, None)
+
+
 class TrainerTest(unittest.TestCase):
     """A real (tiny) training run on the fake images: 5 train, 3 validation images of 32x32."""
 
