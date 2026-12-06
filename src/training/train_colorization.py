@@ -79,6 +79,21 @@ def training_loader(split: str, data_cfg: dict):
     return make_loader(split, data_cfg)
 
 
+def encoder_identity(model_cfg: dict) -> tuple[Path | None, str]:
+    """(checkpoint path or None, fingerprint) of the encoder, logged with every run.
+    scratch_resnet: the SHA-256 of the Task 1 checkpoint file.
+    resnet50:       torchvision's weights file name, which contains the start of its own hash."""
+    if model_cfg["encoder"] == "resnet50":
+        from src.models.colorization_unet import RESNET50_WEIGHTS
+        fingerprint = f"torchvision {RESNET50_WEIGHTS} ({RESNET50_WEIGHTS.url.rsplit('/', 1)[-1]})"
+        print(f"Encoder: ImageNet ResNet-50, PRETRAINED COMPARISON: {fingerprint}")
+        return None, fingerprint
+    checkpoint = repo_path(model_cfg["encoder_checkpoint"])
+    fingerprint = sha256(checkpoint)
+    print(f"Encoder checkpoint: {checkpoint}\n  SHA-256 {fingerprint}")
+    return checkpoint, fingerprint
+
+
 def count_parameters(module: nn.Module, trainable_only: bool = False) -> int:
     return sum(p.numel() for p in module.parameters() if p.requires_grad or not trainable_only)
 
@@ -257,9 +272,7 @@ def run(config_path: Path, data_root: str | None = None, smoke: bool = False, re
 
     # ---- model, loss, optimizer
     model_cfg, train_cfg = config["model"], config["train"]
-    encoder_ckpt = repo_path(model_cfg["encoder_checkpoint"])
-    encoder_hash = sha256(encoder_ckpt)
-    print(f"Encoder checkpoint: {encoder_ckpt}\n  SHA-256 {encoder_hash}")
+    encoder_ckpt, encoder_hash = encoder_identity(model_cfg)
     model = build_colorization_model(model_cfg["encoder"], encoder_ckpt, model_cfg["freeze_encoder"],
                                      model_cfg["decoder_last_channels"], device)
     loss_fn = build_loss(config["loss"])

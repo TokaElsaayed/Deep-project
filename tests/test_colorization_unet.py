@@ -116,6 +116,45 @@ class FreezeTest(unittest.TestCase):
         self.assertTrue(changed)
 
 
+class ResNet50EncoderTest(unittest.TestCase):
+    """The pretrained-comparison encoder (random weights here: no download in tests)."""
+
+    def setUp(self):
+        torch.manual_seed(0)
+        self.model = build_colorization_model("resnet50", freeze_encoder=True, pretrained=False)
+
+    def test_feature_shapes_and_output(self):
+        shapes = [tuple(f.shape[1:]) for f in self.model.encoder.eval()(fake_L())]
+        self.assertEqual(shapes, [(64, 64, 64), (256, 32, 32), (512, 16, 16), (1024, 8, 8)])
+        with torch.no_grad():
+            self.assertEqual(tuple(self.model.eval()(fake_L()).shape), (2, 2, 128, 128))
+
+    def test_layer4_and_head_are_dropped(self):
+        names = {name.split(".")[0] for name, _ in self.model.encoder.named_parameters()}
+        self.assertEqual(names, {"stem", "layers"})
+        self.assertEqual(len(self.model.encoder.layers), 3)   # layer1..layer3, no layer4
+
+    def test_same_decoder_widths_as_the_scratch_model(self):
+        scratch = build_colorization_model()
+        for name in ("up1", "up2", "up3", "up4"):
+            self.assertEqual(getattr(self.model.decoder, name).up.out_channels,
+                             getattr(scratch.decoder, name).up.out_channels, name)
+
+    def test_frozen_resnet50_does_not_change(self):
+        before = snapshot(self.model.encoder)
+        train_one_step(self.model, fake_L())
+        for name, value in snapshot(self.model.encoder).items():
+            self.assertTrue(torch.equal(value, before[name]), f"encoder.{name} changed")
+
+    def test_checkpoint_file_is_rejected(self):
+        with self.assertRaises(ValueError):
+            build_colorization_model("resnet50", checkpoint="outputs/baseline/best.pth", pretrained=False)
+
+    def test_unknown_encoder_is_rejected(self):
+        with self.assertRaises(ValueError):
+            build_colorization_model("vgg")
+
+
 @unittest.skipUnless(CHECKPOINT.is_file(), "outputs/baseline/best.pth not found")
 class CheckpointTest(unittest.TestCase):
     def test_encoder_weights_come_from_the_checkpoint(self):

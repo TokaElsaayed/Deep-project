@@ -53,7 +53,7 @@ class ColorizationPredictor:
         state = torch.load(checkpoint, map_location=device, weights_only=False)
         model_cfg = state["config"]["model"]
         model = build_colorization_model(model_cfg["encoder"], None, model_cfg["freeze_encoder"],
-                                         model_cfg["decoder_last_channels"], device)
+                                         model_cfg["decoder_last_channels"], device, pretrained=False)
         model.load_state_dict(state["model_state_dict"])
         return cls(model, device)
 

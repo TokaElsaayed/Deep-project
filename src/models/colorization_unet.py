@@ -20,7 +20,8 @@ Shapes for a 128x128 input:
         head: 1x1 conv + tanh -> ab 2x128x128
 
 The three parts are separate classes so each can be swapped on its own (requirements, Spec 5.2):
-    ScratchResNetEncoder  L -> list of feature maps   (could be replaced by a ResNet-50 encoder)
+    ScratchResNetEncoder  L -> list of feature maps   (our Task 1 encoder: the main model)
+    ResNet50Encoder       L -> list of feature maps   (ImageNet ResNet-50: the PRETRAINED COMPARISON only)
     UNetDecoder           feature maps + L -> ab      (only needs the encoder's channel counts)
     ColorizationUNet      joins any encoder with any decoder
 The loss is not in this file: see src/training/colorization_losses.py.
@@ -32,12 +33,30 @@ from pathlib import Path
 import torch
 from torch import nn
 
+from torchvision.models import ResNet50_Weights, resnet50
+
 from src.data.color import l_to_gray_rgb
 from src.models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE, ScratchResNet
 from src.training.train_scratch_resnet import DEFAULT_MEAN, DEFAULT_STD, load_checkpoint
 
 # Channels of s1, s2, s3 and the bottleneck (the handoff table, section 3).
 SCRATCH_RESNET_CHANNELS = (64, 128, 256, 512)
+# The same four maps taken from torchvision's ResNet-50 (see ResNet50Encoder).
+RESNET50_CHANNELS = (64, 256, 512, 1024)
+# The ImageNet weights Task 1's transfer learning used (src/models/transfer_learning.py), with
+# the mean/std they were trained with. Taken from the weights object, not typed by hand.
+RESNET50_WEIGHTS = ResNet50_Weights.DEFAULT
+IMAGENET_MEAN = RESNET50_WEIGHTS.transforms().mean
+IMAGENET_STD = RESNET50_WEIGHTS.transforms().std
+
+
+def _gray_input(L: torch.Tensor, mean: torch.Tensor, std: torch.Tensor) -> torch.Tensor:
+    """L [B,1,H,W] in [-1,1] -> gray RGB (R = G = B) normalized with the encoder's own mean/std."""
+    # Lab -> RGB loses precision in float16, so this step always runs in float32, even when
+    # training uses mixed precision (autocast).
+    with torch.autocast(device_type=L.device.type, enabled=False):
+        gray_rgb = l_to_gray_rgb(L.float())  # [B,3,H,W] in [0,1]
+    return (gray_rgb - mean) / std
 
 
 # ----------------------------------------------------------------------------- encoder
@@ -68,11 +87,7 @@ class ScratchResNetEncoder(nn.Module):
 
     def preprocess(self, L: torch.Tensor) -> torch.Tensor:
         """L [B,1,H,W] in [-1,1] -> the normalized 3-channel image the encoder was trained on."""
-        # Lab -> RGB loses precision in float16, so this step always runs in float32, even when
-        # training uses mixed precision (autocast).
-        with torch.autocast(device_type=L.device.type, enabled=False):
-            gray_rgb = l_to_gray_rgb(L.float())  # [B,3,H,W] in [0,1], with R = G = B
-        return (gray_rgb - self.mean) / self.std
+        return _gray_input(L, self.mean, self.std)
 
     def forward(self, L: torch.Tensor) -> list[torch.Tensor]:
         x = self.stem(self.preprocess(L))  # 64 x H/2 x W/2
@@ -81,6 +96,46 @@ class ScratchResNetEncoder(nn.Module):
             x = stage(x)
             features.append(x)
         return features  # [s1 (64, H/2), s2 (128, H/4), s3 (256, H/8), bottleneck (512, H/16)]
+
+
+class ResNet50Encoder(nn.Module):
+    """ImageNet ResNet-50 without its head: L -> [s1, s2, s3, bottleneck]. PRETRAINED COMPARISON ONLY.
+
+    The team plan (section 7) says: our main encoder is the scratch ResNet; a ResNet-50 run is
+    labelled as the pretrained comparison and never mixed into the main results.
+
+    Shapes for a 128x128 input:
+        conv1 + bn1 + relu   -> 64   x 64 x 64     s1
+        maxpool + layer1     -> 256  x 32 x 32     s2
+        layer2               -> 512  x 16 x 16     s3
+        layer3               -> 1024 x 8  x 8      bottleneck
+        layer4, avgpool, fc  -> dropped
+    layer4 is dropped so the bottleneck is 8x8, exactly like the scratch ResNet's: the decoder then
+    has the same 4 upsampling steps and only its channel counts change. (layer4 would give 4x4.)
+    """
+
+    channels = RESNET50_CHANNELS
+
+    def __init__(self, backbone: nn.Module):
+        super().__init__()
+        self.stem = nn.Sequential(backbone.conv1, backbone.bn1, backbone.relu)   # 128 -> 64
+        self.pool = backbone.maxpool                                             # 64 -> 32
+        self.layers = nn.ModuleList([backbone.layer1, backbone.layer2, backbone.layer3])
+        self.register_buffer("mean", torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1), persistent=False)
+        self.register_buffer("std", torch.tensor(IMAGENET_STD).view(1, 3, 1, 1), persistent=False)
+
+    def preprocess(self, L: torch.Tensor) -> torch.Tensor:
+        """Same gray image as the scratch encoder, normalized with ImageNet's mean/std instead."""
+        return _gray_input(L, self.mean, self.std)
+
+    def forward(self, L: torch.Tensor) -> list[torch.Tensor]:
+        s1 = self.stem(self.preprocess(L))      # 64 x H/2
+        x = self.pool(s1)                       # 64 x H/4
+        features = [s1]
+        for stage in self.layers:
+            x = stage(x)
+            features.append(x)
+        return features  # [s1 (64, H/2), s2 (256, H/4), s3 (512, H/8), bottleneck (1024, H/16)]
 
 
 # ----------------------------------------------------------------------------- decoder
@@ -109,18 +164,25 @@ class UpBlock(nn.Module):
         return self.conv(x)
 
 
+# Output channels of up1, up2, up3. Fixed, whatever the encoder: then a ResNet-50 run changes only
+# the encoder, not the size of the decoder (for the scratch ResNet they equal its channel counts).
+DECODER_WIDTHS = (256, 128, 64)
+
+
 class UNetDecoder(nn.Module):
     """[s1, s2, s3, bottleneck] + L -> ab in [-1, 1]. Only needs the encoder's channel counts."""
 
-    def __init__(self, encoder_channels=SCRATCH_RESNET_CHANNELS, last_channels: int = 32):
+    def __init__(self, encoder_channels=SCRATCH_RESNET_CHANNELS, last_channels: int = 32,
+                 widths=DECODER_WIDTHS):
         super().__init__()
         c1, c2, c3, c4 = encoder_channels  # 64, 128, 256, 512 for the scratch ResNet
-        self.up1 = UpBlock(c4, c3, c3)                 # 8   -> 16,  joins s3
-        self.up2 = UpBlock(c3, c2, c2)                 # 16  -> 32,  joins s2
-        self.up3 = UpBlock(c2, c1, c1)                 # 32  -> 64,  joins s1
+        w3, w2, w1 = widths                # 256, 128, 64
+        self.up1 = UpBlock(c4, c3, w3)                 # 8   -> 16,  joins s3
+        self.up2 = UpBlock(w3, c2, w2)                 # 16  -> 32,  joins s2
+        self.up3 = UpBlock(w2, c1, w1)                 # 32  -> 64,  joins s1
         # The stem already halved the size, so no encoder map exists at 128x128.
         # L itself (1 channel) is the full-resolution skip: it carries the sharp edges.
-        self.up4 = UpBlock(c1, 1, last_channels)       # 64  -> 128, joins L
+        self.up4 = UpBlock(w1, 1, last_channels)       # 64  -> 128, joins L
         # 1x1 convolution: 32 features per pixel -> the 2 color channels a and b.
         self.head = nn.Conv2d(last_channels, 2, kernel_size=1)
 
@@ -179,26 +241,40 @@ class ColorizationUNet(nn.Module):
         return self.decoder(features, L)
 
 
+ENCODERS = ("scratch_resnet", "resnet50")
+
+
+def build_encoder(encoder: str = "scratch_resnet", checkpoint: Path | str | None = None,
+                  pretrained: bool = True, device: torch.device | str = "cpu") -> nn.Module:
+    """The encoder named in the config.
+
+    scratch_resnet: checkpoint = the Task 1 encoder (outputs/baseline/best.pth).
+    resnet50:       no checkpoint file; pretrained=True downloads torchvision's ImageNet weights.
+    checkpoint=None (scratch) or pretrained=False (resnet50) give RANDOM weights: only for unit tests,
+    --smoke checks, and rebuilding a model whose trained weights are loaded right after.
+    """
+    if encoder == "scratch_resnet":
+        if checkpoint is not None:
+            # load_checkpoint builds the model with stem stride 2 and loads it with strict=True.
+            classifier, _ = load_checkpoint(Path(checkpoint), torch.device(device))
+        else:
+            classifier = ScratchResNet(stem_stride=EXPERIMENT_9_STEM_STRIDE)
+        return ScratchResNetEncoder(classifier)
+    if encoder == "resnet50":
+        if checkpoint is not None:
+            raise ValueError("encoder resnet50 uses torchvision's ImageNet weights; set encoder_checkpoint: null")
+        return ResNet50Encoder(resnet50(weights=RESNET50_WEIGHTS if pretrained else None))
+    raise ValueError(f"Unknown encoder {encoder!r}; available: {ENCODERS}")
+
+
 def build_colorization_model(encoder: str = "scratch_resnet", checkpoint: Path | str | None = None,
                              freeze_encoder: bool = False, decoder_last_channels: int = 32,
-                             device: torch.device | str = "cpu") -> ColorizationUNet:
-    """Build the model from config values.
-
-    checkpoint: the Task 1 encoder (outputs/baseline/best.pth). None = random weights, which is
-    only for unit tests and --smoke checks, never for real results.
-    """
-    device = torch.device(device)
-    if encoder != "scratch_resnet":
-        # The ResNet-50 comparison (a later experiment) will be added here as another branch.
-        raise ValueError(f"Unknown encoder {encoder!r}; available: 'scratch_resnet'")
-    if checkpoint is not None:
-        # load_checkpoint builds the model with stem stride 2 and loads it with strict=True.
-        classifier, _ = load_checkpoint(Path(checkpoint), device)
-    else:
-        classifier = ScratchResNet(stem_stride=EXPERIMENT_9_STEM_STRIDE)
+                             device: torch.device | str = "cpu", pretrained: bool = True) -> ColorizationUNet:
+    """Build the model from config values (see build_encoder for checkpoint and pretrained)."""
+    encoder_module = build_encoder(encoder, checkpoint, pretrained, device)
     model = ColorizationUNet(
-        ScratchResNetEncoder(classifier),
-        UNetDecoder(ScratchResNetEncoder.channels, last_channels=decoder_last_channels),
+        encoder_module,
+        UNetDecoder(encoder_module.channels, last_channels=decoder_last_channels),
         freeze_encoder=freeze_encoder,
     )
     return model.to(device)
