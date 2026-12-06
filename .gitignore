@@ -30,3 +30,5 @@ outputs/**/smoke/
 image_cache/
 hf_cache/
 outputs/colorization/**/*.pt
+# Colorization training runs (Member 2): checkpoints live on Google Drive, never in git
+outputs/colorization/checkpoints/
