@@ -8,13 +8,13 @@ TEMPORARY entry point until Member 5 registers colorization in the CLI (python -
 What one run does:
     1. Read the config, set the seed (42), build the loaders (train augmented, validation not).
     2. Build the model, the loss and the optimizer from the config.
-    3. Every epoch: train, then validate (L1 loss + PSNR/SSIM/MAE + colorfulness, Member 1's metrics),
+    3. Every epoch: train, then validate (loss + PSNR/SSIM/MAE + colorfulness, Member 1's metrics),
        log to the tracker, save last.pt (for --resume) and best.pt (lowest validation loss).
-    4. At the end: write the best epoch's validation scores to outputs/colorization/runs.csv and
-       save the figures (triplets, best/worst) for the best checkpoint.
+    4. At the end: draw the training curves (curves.png), write the best epoch's validation scores
+       to outputs/colorization/runs.csv and save the figures (triplets, best/worst) for best.pt.
 The test split is never loaded here (team plan, section 7): it is used once, for the final model only.
 
-Run folder: <checkpoint_root>/<run_name>/ with last.pt, best.pt, history.csv and config.yaml.
+Run folder: <checkpoint_root>/<run_name>/ with last.pt, best.pt, history.csv, curves.png and config.yaml.
 """
 from __future__ import annotations
 
@@ -324,6 +324,9 @@ def run(config_path: Path, data_root: str | None = None, smoke: bool = False, re
         best = trainer.fit(train_loader, val_loader, epochs)
         tracker.log_metrics({"best_epoch": best["epoch"], **{f"best_{k}": v for k, v in best["metrics"].items()}})
         tracker.log_artifact(run_dir / "history.csv")
+        # training vs validation curves (Spec 5.9 "Training"), saved next to the checkpoints
+        from src.visualization.colorization_curves import plot_training_curves
+        tracker.log_artifact(plot_training_curves(run_dir / "history.csv", run_dir / "curves.png", title=run_name))
 
         # ---- the best epoch's validation scores go into the shared comparison table (runs.csv)
         summary = {key.removeprefix("val_"): value for key, value in best["metrics"].items()}
