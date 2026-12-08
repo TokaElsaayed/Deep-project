@@ -190,12 +190,25 @@ Test split, 5,790 images, 2026-12-08 (MLflow runs `colorization/m2/unet-l1-finet
 - **Resolution:** their networks run at 256 on our upsampled 128 images, not on real 256 photos. This may cost
   them some detail, and it is the one way their input differs from ours.
 
-**Process note:**
-- **The first attempt crashed:** it ran out of GPU memory in SIGGRAPH17, after scoring ours and ECCV16.
-- **The rerun:** Zhang's networks are now evaluated in chunks of 8 images (commit 5d0f8c4). Our model's test
-  scores were identical in both attempts (23.92 dB), as they must be: the model and the images did not change,
-  and nothing was chosen from the test scores.
-- **MLflow:** the first attempt's runs are kept (team plan: don't delete failed runs).
+**What the examples show** (`examples_test.png`, 6 test images picked with seed 42):
+- **ECCV16 commits to vivid colors**, which is often right: the Eastern Towhee's orange flank, the
+  Red-breasted Merganser's brown head and blue water, green foliage, a yellow-green Orange-crowned Warbler.
+  Sometimes it is wrong: the Hooded Merganser's water turns red, and the White-throated Sparrow gets a yellow cast.
+- **Ours stays beige or olive everywhere**, so it is never badly wrong but misses every bright bird color.
+- **SIGGRAPH17 is in between:** green foliage and blue water, but mostly brownish birds.
+
+**Process note (the test split was scored three times, always for the same final model):**
+1. **Colab, 8 Dec:** the first attempt ran out of GPU memory in SIGGRAPH17, after scoring ours and ECCV16.
+   Zhang's networks are now evaluated in chunks of 8 images (commit 5d0f8c4).
+2. **Colab, 8 Dec:** the second attempt completed, but the session was disconnected before the results were
+   copied to Drive, so the files were lost (the numbers had been recorded).
+3. **Kaggle, 8 Dec:** the evaluation was repeated with `--again` to recreate the files (commit 94797ac; T4 GPU;
+   the same `best.pt`, copied from Drive). Every score was identical to 4 decimals (ours 23.9156 dB, ECCV16
+   22.0012, SIGGRAPH17 23.7269). The evaluation is reproducible on a different machine.
+- **Why this is allowed:** the model and the images never changed, and nothing was chosen from the test scores,
+  so the test set was not used for selection.
+- **MLflow:** the runs of attempts 1–2 were lost with the Colab session. Attempt 3's runs are in the log saved
+  from Kaggle (`colorization/m2/*-test`).
 
 Figures: `comparison_test.png` (bars), `examples_test.png` (fixed-seed test images: gray | ours | ECCV16 |
 SIGGRAPH17 | ground truth).
