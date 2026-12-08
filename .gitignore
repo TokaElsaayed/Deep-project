@@ -32,3 +32,8 @@ hf_cache/
 outputs/colorization/**/*.pt
 # Colorization training runs (Member 2): checkpoints live on Google Drive, never in git
 outputs/colorization/checkpoints/
+
+# Captioning (Member 3): caption table, token IDs and encoder features are rebuilt by
+# python -m src.data.caption_prepare (on Colab they live on Drive), never committed
+outputs/captioning/cache/
+outputs/captioning/**/*.pt
