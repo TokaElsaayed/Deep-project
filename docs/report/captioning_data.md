@@ -57,10 +57,10 @@ The caption table is rebuilt from the Hugging Face `description` column without 
   - validation 53.39%, exactly the checkpoint's stored `best_val_accuracy`;
   - test 56.02%, 3,246 of 5,794 correct.
 
-  This equals Task 1's float32 result for this checkpoint (`docs/report/bug_postmortem.md`: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) used mixed precision. A float32 re-extraction gives the same 3,246, so float16 storage changes no prediction. The extractor refuses features that miss 56.04% by more than 0.2 points: this is the guard against the Milestone 1 stride bug.
+  This equals Task 1's float32 result for this checkpoint (`docs/report/bug_postmortem.md`: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) used mixed precision. A float32 re-extraction gives the same 3,246, so float16 storage changes no prediction. The extractor refuses features that miss 56.04% by more than 0.1 points (`encoder.accuracy_tolerance: 0.001` in `configs/caption_data.yaml`; about 6 of 5,794 images) and writes the measured value to `features_report.json` either way: this is the guard against the Milestone 1 stride bug.
 - **No augmentation:** a cached feature corresponds to one fixed view of the image. Random crops would need the encoder in every epoch, which is exactly what caching avoids.
 - **Comparisons** (decoder retrained on cached features, so cheap):
-  - the scratch ResNet at 224 (512 × 14 × 14; the encoder was trained at 128, so objects appear at a scale it never saw);
+  - the scratch ResNet at 224 (512 × 14 × 14; the encoder was trained at 128, so objects appear at a scale it never saw). Its own head drops to validation 35.71% and test 35.61%, so the 14 × 14 grid is finer but its features are much weaker;
   - the ImageNet ResNet-50 at 224 (2048 × 7 × 7), labelled **pretrained comparison only**.
 
 ### 1.5 Training pairs
@@ -137,7 +137,7 @@ Consequences for how we report captioning:
 - **Validation references are cleaned while test references are raw.** Validation scores are therefore slightly optimistic relative to test. The baselines show a difference of at most 0.01.
 - **Human agreement uses 9 references instead of 10**, so it is slightly pessimistic.
 - **Caption 1 for the nearest-train-image baseline is an arbitrary choice.** Another caption of the same image would give slightly different scores.
-- **Features are one center crop at 128.** Birds that fill little of the photo are small on the 8 × 8 grid. The 224 comparison tests this.
+- **Features are one center crop at 128.** Birds that fill little of the photo are small on the 8 × 8 grid. The 224 comparison tests this, but the encoder's own head loses about 20 points at 224 (test 35.61% vs 56.02%), so a better 224 caption score would be despite weaker features, not because of them.
 
 ## 5. Team contribution (Member 3)
 

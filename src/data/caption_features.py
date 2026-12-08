@@ -44,7 +44,7 @@ from src.models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE
 from src.training.train_scratch_resnet import CACHE_SIZE, DEFAULT_MEAN, DEFAULT_STD, IMAGE_SIZE, load_checkpoint
 
 ENCODERS = ("scratch_resnet", "resnet50")
-ACCURACY_TOLERANCE = 0.002   # float16 storage may flip a handful of near-tied predictions
+ACCURACY_TOLERANCE = 0.001   # default if the config has no encoder.accuracy_tolerance (0.1 points)
 
 
 # ----------------------------------------------------------------------------- hashes
@@ -246,23 +246,39 @@ def ensure_features(cfg: dict, splits=PARTITIONS, encoder_name: str | None = Non
         print(f"{split:<10s} {tuple(payload['features'].shape)} -> {path}"
               + (f"  head accuracy {entry['head_accuracy']:.4f}" if "head_accuracy" in entry else ""))
         paths[split] = path
-    check_reference_accuracy(cfg, report, input_size)
+    check = check_reference_accuracy(cfg, report, input_size)
+    # Written BEFORE failing, so the measured accuracy is on record either way.
     (out_dir / "features_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    if check is not None and not check["passed"]:
+        raise RuntimeError(f"Cached test features give {check['measured']:.4f} accuracy through the encoder's head, "
+                           f"expected {check['expected']:.4f} +/- {check['tolerance']:.4f} (see {out_dir}/"
+                           "features_report.json). Wrong preprocessing or stem stride: do not use these features.")
     return paths
 
 
-def check_reference_accuracy(cfg: dict, report: dict, input_size: int) -> None:
-    """Fail loudly if the 128-pixel scratch features do not reproduce Task 1's 56.04% test accuracy."""
+def check_reference_accuracy(cfg: dict, report: dict, input_size: int) -> dict | None:
+    """Compare the 128-pixel scratch features' test accuracy with Task 1's 56.04%. Records the result in `report`.
+
+    Tolerance = encoder.accuracy_tolerance in the config (0.001 = 0.1 percentage points, about 6 of 5,794
+    test images). It absorbs float32 vs mixed precision and GPU/CPU differences (56.02% vs 56.04% is 1 image),
+    while a wrong stride (22.6%) or wrong preprocessing is far outside it. Not run for other sizes or encoders:
+    their accuracy is expected to differ and is only reported.
+    """
     test = report["splits"].get("test", {})
     expected = cfg["encoder"].get("expected_test_accuracy")
     if (report["encoder"] != "scratch_resnet" or input_size != IMAGE_SIZE or cfg.get("smoke")
             or expected is None or "head_accuracy" not in test):
-        return
-    if abs(test["head_accuracy"] - expected) > ACCURACY_TOLERANCE:
-        raise RuntimeError(f"Cached test features give {test['head_accuracy']:.4f} accuracy through the encoder's "
-                           f"head, expected {expected:.4f}. Wrong preprocessing or stem stride: do not use them.")
-    report["reference_check"] = f"OK: test accuracy {test['head_accuracy']:.4f} vs expected {expected:.4f}"
-    print(report["reference_check"])
+        return None
+    tolerance = float(cfg["encoder"].get("accuracy_tolerance", ACCURACY_TOLERANCE))
+    measured = float(test["head_accuracy"])
+    difference = measured - expected
+    passed = abs(difference) <= tolerance + 1e-12          # inclusive boundary, robust to float rounding
+    check = {"passed": passed, "measured": measured, "expected": expected, "difference": difference,
+             "tolerance": tolerance}
+    report["reference_check"] = check
+    print(f"Reference check {'OK' if passed else 'FAILED'}: test accuracy {measured:.4f} vs expected {expected:.4f} "
+          f"(difference {difference * 100:+.2f} points, tolerance +/-{tolerance * 100:.2f} points)")
+    return check
 
 
 def main() -> None:

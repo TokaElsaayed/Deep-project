@@ -64,7 +64,7 @@ For teacher forcing: `inputs = caption[:, :-1]`, `targets = caption[:, 1:]`, and
 | Folder under `<root>/features/` | Encoder | Input | Map | Use |
 |---|---|---|---|---|
 | `c9f97ff032a5_128/` | scratch ResNet (`outputs/baseline/best.pth`, SHA-256 `c9f97ff032a5…`) | 128 | 512×8×8 | **main** |
-| `c9f97ff032a5_224/` | scratch ResNet | 224 | 512×14×14 | 128 vs 224 comparison (launcher section 7) |
+| `c9f97ff032a5_224/` | scratch ResNet | 224 | 512×14×14 | 128 vs 224 comparison (launcher section 7); own head: val 35.71%, test 35.61% |
 | `resnet50-11ad3fa6_224/` (name from the torchvision weights file) | ImageNet ResNet-50 | 224 | 2048×7×7 | **pretrained comparison only** (team plan section 7; launcher section 7) |
 
 - The grid is **8×8 at 128, not 4×4** as the requirements guessed. The stem has stride 2 and 3 more stages each halve it: 128/16 = 8.
@@ -75,7 +75,7 @@ For teacher forcing: `inputs = caption[:, :-1]`, `targets = caption[:, 1:]`, and
 
   56.02% is exactly Task 1's float32 result for this checkpoint (`docs/report/bug_postmortem.md`: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) was measured with mixed precision on.
   - Re-extracting in float32 also gives 3,246, so the float16 storage changes no prediction.
-  - The extractor stops with an error if test is more than 0.2 points away from 56.04%.
+  - The extractor stops with an error if test is more than 0.1 points away from 56.04% (`encoder.accuracy_tolerance: 0.001` in the config). The measured value is written to `features_report.json` before it stops, and printed as `Reference check OK/FAILED`.
 - **Preprocessing:** `get_encoder_transform(size)` in `src/data/caption_features.py` is Task 1's evaluation pipeline. For 128 it is: short side → 144, center crop 144, center crop 128, train mean/std. A unit test checks it is identical to `make_transforms()`.
 - **Frozen:** `FrozenEncoder` sets `requires_grad=False`, and its `train()` always keeps BatchNorm in eval mode.
   - `weights_fingerprint(encoder)` gives a hash of all weights. Compare it before and after training (team plan section 7).

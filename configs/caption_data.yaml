@@ -28,5 +28,6 @@ encoder:
   batch_size: 64
   dtype: float16                        # storage type of the cached features (halves the disk size)
   expected_test_accuracy: 0.5604        # the cached features must reproduce this through the encoder's own head
+  accuracy_tolerance: 0.001             # +/- 0.1 points (~6 of 5,794 images): absorbs fp32 vs AMP / GPU differences
 
 seed: 42

@@ -12,8 +12,8 @@ import pandas as pd
 import torch
 
 from src.data.caption_dataset import CaptionDataset, encode_split, make_caption_loader
-from src.data.caption_features import (FrozenEncoder, freeze, get_encoder_transform, head_accuracy, load_scratch_encoder,
-                                       weights_fingerprint)
+from src.data.caption_features import (FrozenEncoder, check_reference_accuracy, freeze, get_encoder_transform,
+                                       head_accuracy, load_scratch_encoder, weights_fingerprint)
 from src.data.caption_source import build_caption_table, captions_by_image, clean_for_partition, image_id, table_summary
 from src.data.caption_vocab import SPECIALS, Vocabulary, cutoff_table, tokenize
 from src.models.scratch_resnet import ScratchResNet
@@ -195,6 +195,29 @@ class FeatureTest(unittest.TestCase):
         layer = freeze(torch.nn.BatchNorm2d(3).train())
         self.assertFalse(layer.training)
         self.assertTrue(isinstance(self.encoder, FrozenEncoder))
+
+
+class ReferenceCheckTest(unittest.TestCase):
+    """The 56.04% check: tolerance from the config, measured value always recorded."""
+    CFG = {"encoder": {"expected_test_accuracy": 0.5604, "accuracy_tolerance": 0.001}, "smoke": False}
+
+    def check(self, correct, encoder="scratch_resnet", size=128, n=5794):
+        report = {"encoder": encoder, "splits": {"test": {"head_accuracy": correct / n}}}
+        return check_reference_accuracy(self.CFG, report, size), report
+
+    def test_one_image_off_passes_and_is_recorded(self):
+        result, report = self.check(3246)                      # 56.02%: float32 vs AMP, 1 image
+        self.assertTrue(result["passed"])
+        self.assertAlmostEqual(report["reference_check"]["measured"], 3246 / 5794)
+
+    def test_boundary_and_beyond(self):
+        self.assertTrue(self.check(5594, n=10000)[0]["passed"])     # exactly 0.1 points below
+        self.assertFalse(self.check(5593, n=10000)[0]["passed"])    # 0.11 points below
+        self.assertFalse(self.check(1311)[0]["passed"])             # the 22.6% stride bug
+
+    def test_not_applied_to_other_sizes_or_encoders(self):
+        self.assertIsNone(self.check(2063, size=224)[0])            # 35.61% at 224 is expected, only reported
+        self.assertIsNone(self.check(100, encoder="resnet50")[0])
 
 
 if __name__ == "__main__":
