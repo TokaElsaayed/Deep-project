@@ -47,9 +47,14 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
+import re
 import shutil
+import subprocess
+import threading
 import warnings
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 from typing import Mapping, Sequence
 
@@ -63,6 +68,7 @@ DIAGNOSTIC_KEYS = ("unique_captions", "unique_ratio", "avg_length", "vocab_used"
 SPELLING = {"grey": "gray", "greyish": "grayish"}   # tokens, after tokenize()
 EMPTY = "unk"            # stands in for an empty prediction (pycocoevalcap cannot score "")
 RUNS_COLUMNS = ["run", "split", *METRIC_KEYS, "n_images", "unique_ratio", "avg_length", "notes"]
+METEOR_TIMEOUT = 900     # seconds; all metrics on the full test split (5,794 images) take ~90 s, so this only catches hangs
 
 
 def normalize(text: str) -> str:
@@ -74,15 +80,100 @@ def java_available() -> bool:
     return shutil.which("java") is not None
 
 
+@lru_cache(maxsize=1)
+def _java_major_version() -> int | None:
+    """Major version of the `java` on PATH (8 for "1.8.0_x", 21 for "21.0.1"), None if it cannot be read."""
+    try:
+        out = subprocess.run(["java", "-version"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    match = re.search(r'version "(\d+)(?:\.(\d+))?', out.stderr + out.stdout)
+    if not match:
+        return None
+    major = int(match.group(1))
+    return int(match.group(2) or 0) if major == 1 else major
+
+
+def _silence_jvm_logging() -> None:
+    """Turn off JVM unified logging for the METEOR subprocess, keeping any JAVA_TOOL_OPTIONS the user set.
+
+    pycocoevalcap talks to METEOR line by line over stdout and parses each line as a number. On Colab, OpenJDK 21
+    prints "[warning][os,container] Cgroup cpu controller path ... seems to have moved" to STDOUT, so the wrapper
+    reads that warning instead of a score (ValueError, then a hang). -Xlog:disable stops such JVM log lines. It
+    only exists from Java 9 on (Java 8 refuses to start with an unknown option), so it is added only there.
+    "Picked up JAVA_TOOL_OPTIONS" goes to stderr, which the wrapper does not parse.
+    """
+    major = _java_major_version()
+    if major is None or major < 9:
+        return
+    options = os.environ.get("JAVA_TOOL_OPTIONS", "")
+    if "-Xlog:disable" not in options.split():
+        os.environ["JAVA_TOOL_OPTIONS"] = f"{options} -Xlog:disable".strip()
+
+
 def _close_meteor(scorer) -> None:
-    """Stop METEOR's Java subprocess and close its pipes (pycocoevalcap only does part of this in __del__)."""
+    """Stop METEOR's Java subprocess and close its pipes (pycocoevalcap only does part of this in __del__).
+
+    Does not wait for scorer.lock: pycocoevalcap does not release it when compute_score raises, so waiting
+    for it there would deadlock. Killing the process first also unblocks a thread stuck reading its stdout.
+    """
     process = scorer.meteor_p
-    with scorer.lock:
-        for pipe in (process.stdin, process.stdout, process.stderr):
-            if pipe is not None:
+    process.kill()
+    for pipe in (process.stdin, process.stdout, process.stderr):
+        if pipe is not None:
+            try:
                 pipe.close()
-        process.kill()
-        process.wait()
+            except OSError:
+                pass
+    process.wait()
+    # pycocoevalcap's __del__ acquires scorer.lock, which a failed compute_score still holds: without a fresh lock
+    # the interpreter would hang at exit. The stand-in process gives __del__ nothing left to close.
+    scorer.lock = threading.Lock()
+    scorer.meteor_p = _ClosedProcess()
+
+
+class _ClosedProcess:
+    """Stands in for the killed METEOR process so pycocoevalcap's __del__ has nothing left to do."""
+    class _Pipe:
+        def close(self):
+            pass
+    stdin = stdout = stderr = _Pipe()
+
+    def kill(self):
+        pass
+
+    def wait(self):
+        return 0
+
+
+def _meteor_score(gts: dict, res: dict, timeout: float = METEOR_TIMEOUT) -> tuple[float, list[float]]:
+    """METEOR via pycocoevalcap, with a timeout: a broken Java subprocess raises a clear error instead of hanging."""
+    from pycocoevalcap.meteor.meteor import Meteor
+
+    _silence_jvm_logging()
+    scorer = Meteor()
+    result: dict = {}
+
+    def run():
+        try:
+            result["value"] = scorer.compute_score(gts, res)
+        except BaseException as error:          # noqa: BLE001 - re-raised in the caller's thread below
+            result["error"] = error
+
+    worker = threading.Thread(target=run, name="meteor", daemon=True)
+    worker.start()
+    worker.join(timeout)
+    hung = worker.is_alive()
+    _close_meteor(scorer)                       # also unblocks the worker if it is stuck on stdout
+    worker.join(5)
+    hint = (" Check that `java -jar` runs METEOR and prints nothing but scores on stdout "
+                   "(JVM warnings break pycocoevalcap's parser); or pass --no-meteor to skip it.")
+    if hung:
+        raise RuntimeError(f"METEOR did not finish within {timeout:.0f} s for {len(res)} captions." + hint)
+    if "error" in result:
+        raise RuntimeError(f"METEOR failed: {result['error']!r}." + hint) from result["error"]
+    value, per_image = result["value"]
+    return float(value), list(per_image)
 
 
 # ----------------------------------------------------------------------------- scores
@@ -105,7 +196,7 @@ def _prepare(predictions: Mapping[str, str], references: Mapping[str, Sequence[s
 
 
 def evaluate(predictions: Mapping[str, str], references: Mapping[str, Sequence[str]], meteor: bool = True,
-             per_image: bool = False):
+             per_image: bool = False, meteor_timeout: float = METEOR_TIMEOUT):
     """Score one caption per image against all of its references. Returns {key: float} (+ per-image table)."""
     from pycocoevalcap.bleu.bleu import Bleu
     from pycocoevalcap.cider.cider import Cider
@@ -119,13 +210,7 @@ def evaluate(predictions: Mapping[str, str], references: Mapping[str, Sequence[s
     scores.update(rouge_l=float(rouge), cider=float(cider), meteor=float("nan"))
     meteor_per_image = [float("nan")] * len(ids)
     if meteor and java_available():
-        from pycocoevalcap.meteor.meteor import Meteor
-        scorer = Meteor()
-        try:
-            value, meteor_per_image = scorer.compute_score(gts, res)
-            scores["meteor"] = float(value)
-        finally:
-            _close_meteor(scorer)
+        scores["meteor"], meteor_per_image = _meteor_score(gts, res, meteor_timeout)
     elif meteor:
         warnings.warn("Java was not found: METEOR is reported as NaN. Install Java (Colab has it) to compute it.")
     scores = {key: scores[key] for key in METRIC_KEYS}
