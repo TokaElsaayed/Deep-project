@@ -99,9 +99,9 @@ Each experiment changes ONE setting compared with the baseline.
 |---|---|---:|---:|---:|---:|---:|
 | grayscale lower bound (Member 1) | ab = 0 | 22.67 | 0.926 | 14.9 | 0.0 | - |
 | `colorization/m2/unet-l1-frozen` (baseline) | - | 23.93 | 0.924 | 12.3 | 19.5 | 28 / 30 |
-| `colorization/m2/unet-l1-finetuned` | encoder fine-tuned | [fill] | [fill] | [fill] | [fill] | [fill] |
-| `colorization/m2/unet-l1-perceptual-frozen` | L1 + perceptual | [fill] | [fill] | [fill] | [fill] | [fill] |
-| `colorization/m2/unet-l1-resnet50-frozen` (pretrained comparison) | ImageNet ResNet-50 | [fill] | [fill] | [fill] | [fill] | [fill] |
+| `colorization/m2/unet-l1-finetuned` (**final**) | encoder fine-tuned | 24.06 | 0.926 | 12.2 | 18.8 | 25 / 30 |
+| `colorization/m2/unet-l1-perceptual-frozen` | L1 + perceptual | 24.12 | 0.930 | 12.2 | 16.9 | 28 / 30 |
+| `colorization/m2/unet-l1-resnet50-frozen` (pretrained comparison) | ImageNet ResNet-50 | 24.47 | 0.927 | 11.4 | 21.3 | 19 / 30 |
 
 Figures: `comparison_validation.png` (bars), `comparison_curves_validation.png` (all runs per epoch),
 `curves_<run>.png` (train vs validation curves per run), `figures/<run>/triplets_validation.png`.
@@ -117,14 +117,31 @@ Figures: `comparison_validation.png` (bars), `comparison_curves_validation.png` 
 - **Healthy training:** validation loss flattens after ~22 epochs, and the train/validation gap is small
   (0.077 vs 0.081), so there is no overfitting.
 
-**[fill] For each experiment:** the question, the result, and why (what worked and what didn't, Spec 7.3/7.4).
-- **Exp. 1 (fine-tuning):** does adapting the Task 1 encoder (trained to tell species apart) to colorization
-  help? Watch the train/validation gap: more trainable parameters can overfit 5,088 images.
-- **Exp. 2 (ResNet-50):** how much does an encoder pretrained on 1.3M ImageNet photos help? If it is much better,
-  our scratch encoder (trained on 5,088 images) is the bottleneck.
-- **Exp. 3 (perceptual):** does a loss that compares what a network "sees" give more vivid colors? Expect higher
-  colorfulness, possibly with a lower PSNR, because PSNR rewards safe, dull colors (Member 1's finding: per image,
-  PSNR correlates -0.94 with how colorful the real photo is).
+**Experiment findings (8 Dec; validation, best epoch of each run, one seed each):**
+- **Exp. 1, fine-tuning the encoder: a small gain.**
+  - **Question:** does adapting the Task 1 encoder (trained to tell species apart) to colorization help?
+  - **Result:** +0.13 dB PSNR and slightly lower MAE (12.2 vs 12.3), with slightly lower colorfulness
+    (18.8 vs 19.5). Its validation curve is noisier in the first epochs, because the encoder's features change too.
+  - **Why:** the features were learned for classification. Letting them adapt helps a little, but 5,088
+    training images limit how much they can learn about color.
+- **Exp. 2, ImageNet ResNet-50 (pretrained comparison): the best run on every metric.**
+  - **Result:** 24.47 dB, MAE 11.4, and the most colorful (21.3). It reaches 23.9 dB after 2 epochs, a level our
+    encoder needs ~15 epochs for.
+  - **Why:** features learned from 1.3M varied photos carry more knowledge of what color objects usually are.
+    This shows our scratch encoder, trained on 5,088 bird images, is the main bottleneck.
+  - **Not eligible as the final model:** it is the pretrained comparison (team plan, section 7).
+- **Exp. 3, L1 + perceptual loss: better fidelity, but duller colors. What didn't work.**
+  - **Question:** does a loss that compares what a network "sees" give more vivid colors?
+  - **Result:** the best PSNR (24.12) and SSIM (0.930) of our encoder's runs. It is the only run to beat the gray
+    image on SSIM (0.926). But colorfulness went **down** from 19.5 to 16.9: the opposite of the hope.
+  - **Why (our reading):** early VGG layers mostly respond to edges and textures. The prediction already gets
+    those right, because L is given. The extra term therefore rewards matching structure, which SSIM measures,
+    not vivid colors.
+  - **What to try next:** a loss aimed at rare colors, i.e. class rebalancing over color bins (Zhang et al.) or
+    an adversarial (PatchGAN) term.
+- **Noise:** the runs on our encoder differ by 0.06–0.19 dB. A single run's validation PSNR moves by about
+  ±0.1 dB from epoch to epoch, so these differences are close to noise. Repeat runs with other seeds would be
+  needed to call them significant.
 
 ## 5. Benchmark: Zhang et al. (test split)
 
@@ -157,22 +174,31 @@ SIGGRAPH17 | ground truth).
 
 ## 6. Final selection
 
-**[fill]** The final model and why, chosen on **validation** only:
-- **Rule (decide BEFORE looking at the test set and record it in `DECISIONS.md`):** for example, "the main-encoder
-  run (not ResNet-50) with the highest validation PSNR; if two are within 0.1 dB, the more colorful one".
-- **Then:** the test split is used once, for that model only (notebook section 10). Its test scores are the ones
-  in the benchmark table.
-- **Deliverable:** the model's `best.pt` on the shared Drive: `dl_project/checkpoints/colorization/m2/<run>/best.pt`.
+**Final model: `colorization/m2/unet-l1-finetuned`** (scratch ResNet encoder fine-tuned at lr 3e-5, L1 loss,
+best epoch 25 of 30). Recorded in `DECISIONS.md` on 2026-12-08.
+- **Rule:** written on 2026-12-06, before the experiments ran (this file, commit 822ab0a). Among the
+  main-encoder runs (the ResNet-50 run excluded), the highest validation PSNR; if two are within 0.1 dB, the
+  more colorful one.
+- **Applied:** the perceptual run (24.12 dB, colorfulness 16.9) and the fine-tuned run (24.06 dB, 18.8) are
+  0.06 dB apart, within the epoch-to-epoch noise, so the more colorful fine-tuned run is chosen.
+  - It keeps the simpler L1 loss.
+  - It loses less color than the perceptual run.
+- **Test:** the test split is used once, for this model only (notebook section 10). Its test scores are the ones
+  in the benchmark table (section 5).
+- **Deliverable:** `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` on the shared Drive.
 
 ## 7. Failures and limitations (Member 2's entries)
 
-- **Dull colors with L1:** see section 4. [fill] whether the perceptual loss fixed it, partly or not.
+- **Dull colors with L1:** see section 4. The perceptual loss did **not** fix it: colors got duller (16.9 vs 19.5).
 - **PSNR rewards dull predictions:** a gray image already scores 22.7 dB, and our colorful mistakes cost more
   than gray ones. This is why colorfulness and the figures are reported next to PSNR.
 - **Ambiguous colors cannot be known from brightness:** the model guessed a blue sky behind the Hooded Oriole
   (really beige) and a dark background behind the White-crowned Sparrow (really green).
 - **Small, classification-trained encoder:** our encoder learned from 5,088 images to tell species apart, not
-  to colorize. [fill] what experiments 1 and 2 showed about this.
+  to colorize.
+  - Fine-tuning it helped only a little (+0.13 dB).
+  - The ImageNet ResNet-50 was clearly better (+0.54 dB vs the baseline, more colorful), so the encoder is the
+    main limit.
 - **One seed per run:** no repeat runs, so differences of ~0.05 dB between runs are within noise.
 - **No hyperparameter tuning** (optional in Milestone 2): learning rates and the perceptual weight are
   reasoned defaults.
