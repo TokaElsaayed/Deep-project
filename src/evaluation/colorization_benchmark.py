@@ -65,13 +65,19 @@ class ZhangColorizer(nn.Module):
     their own normalization inside (base_color.py: l_cent 50, l_norm 100, ab_norm 110).
     """
 
-    def __init__(self, net: nn.Module, input_size: int = ZHANG_INPUT_SIZE):
+    def __init__(self, net: nn.Module, input_size: int = ZHANG_INPUT_SIZE, chunk_size: int = 8):
         super().__init__()
         self.net = net.eval()
         self.input_size = input_size
+        # Their networks at 256x256 are big: SIGGRAPH17 on 64 images at once needs more than a T4's
+        # 15 GB. So each batch goes through in chunks of 8 images. The result is the same, only slower.
+        self.chunk_size = chunk_size
 
     @torch.no_grad()
     def forward(self, L: torch.Tensor) -> torch.Tensor:
+        return torch.cat([self._colorize(chunk) for chunk in L.split(self.chunk_size)])
+
+    def _colorize(self, L: torch.Tensor) -> torch.Tensor:
         L_raw = L.float() * L_HALF_RANGE + L_CENTER                                    # [-1,1] -> 0..100
         L_big = F.interpolate(L_raw, size=(self.input_size, self.input_size), mode="bicubic",
                               align_corners=False).clamp(0, 100)                      # 128 -> 256
@@ -197,6 +203,8 @@ def run_test_evaluation(config_path: Path, checkpoint: Path | None = None, data_
     summaries = {}
     for name, model in models.items():
         start = time.time()
+        if device.type == "cuda":
+            torch.cuda.empty_cache()   # give the next model the memory the previous one left cached
         summary, per_image = evaluate_model(model, loader, device, max_batches=max_batches)
         summaries[name] = summary
         safe = name.replace(" ", "_").replace("(", "").replace(")", "")

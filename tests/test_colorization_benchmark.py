@@ -43,6 +43,15 @@ class ZhangWrapperTest(unittest.TestCase):
         self.assertEqual(tuple(ab.shape), (1, 2, 128, 128))                # back to our size
         self.assertTrue(torch.allclose(ab, torch.full_like(ab, 0.5)))      # 55 / 110
 
+    def test_chunks_give_the_same_result(self):
+        class PixelNet(nn.Module):   # output depends on each image's own pixels only
+            def forward(self, L_raw):
+                return torch.cat([L_raw - 50, 50 - L_raw], dim=1)
+        L = torch.rand(5, 1, 128, 128) * 2 - 1
+        whole = ZhangColorizer(PixelNet(), chunk_size=64)(L)
+        chunked = ZhangColorizer(PixelNet(), chunk_size=2)(L)    # 2 + 2 + 1 images
+        self.assertTrue(torch.allclose(whole, chunked, atol=1e-6))
+
     def test_L_conversion(self):
         net = FakeZhangNet()
         ZhangColorizer(net, input_size=128)(torch.zeros(1, 1, 128, 128))   # L = 0 is mid gray
