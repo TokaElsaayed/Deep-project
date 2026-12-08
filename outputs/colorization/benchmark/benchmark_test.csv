@@ -1,0 +1,5 @@
+run,psnr,ssim,mae,mae_255,colorfulness_pred,colorfulness_gt,n_images,input_size,trained_on,params,notes
+grayscale_baseline,22.68347,0.92384,0.05817,14.83399,0.00305,37.88989,5790,128,-,0,ab = 0; lower bound (Member 1)
+unet-l1-finetuned,23.91564,0.92362,0.04778,12.18265,19.26396,37.88989,5790,128,"CUB train split (5,088 images)",14208770,best epoch 25 on validation; /kaggle/working/final/best.pt
+zhang-eccv16,22.0012,0.91516,0.05813,14.82411,38.11558,37.88989,5790,128 upsampled to 256,ImageNet (1.3M images),32236011,pretrained weights from https://github.com/richzhang/colorization (ECCV16 / SIGGRAPH17)
+zhang-siggraph17,23.72693,0.92477,0.04816,12.28148,27.52996,37.88989,5790,128 upsampled to 256,ImageNet (1.3M images),34187027,pretrained weights from https://github.com/richzhang/colorization (ECCV16 / SIGGRAPH17)

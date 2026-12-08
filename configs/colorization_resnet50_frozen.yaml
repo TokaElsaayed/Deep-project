@@ -1,0 +1,48 @@
+# Task 2.1 colorization, EXPERIMENT 2 (Member 2): same as configs/colorization.yaml (the baseline)
+# except ONE change: the encoder is an ImageNet ResNet-50 (frozen) instead of our scratch ResNet.
+# PRETRAINED COMPARISON ONLY (team plan section 7): never mixed into the main results.
+# Question: how much does a big encoder pretrained on 1.3M ImageNet photos help, compared to ours?
+#   python -m src.training.train_colorization --config configs/colorization_resnet50_frozen.yaml --smoke
+#   python -m src.training.train_colorization --config configs/colorization_resnet50_frozen.yaml --data-root /content/colorization
+# Paths are relative to the repository root unless they are absolute.
+
+task: colorization
+run_name: colorization/m2/unet-l1-resnet50-frozen  # team plan format: <task>/<member>/<short-description>
+run_type: experiment                       # tracker tag: baseline | experiment | final | failed
+seed: 42
+
+data:
+  config: configs/colorization_data.yaml   # Member 1's file: split, image size, augmentation, loader
+  overrides: {}                            # e.g. {loader: {batch_size: 32}}; empty = Member 1's settings
+
+model:
+  encoder: resnet50                        # THE CHANGE: torchvision ImageNet weights (Task 1 used the same)
+  encoder_checkpoint: null                 # resnet50: no file, torchvision downloads its weights
+  freeze_encoder: true                     # frozen, like the baseline
+  decoder_last_channels: 32                # channels of the last up block (128x128)
+
+loss:
+  name: l1                                 # see src/training/colorization_losses.py
+
+train:
+  epochs: 30
+  optimizer: adam
+  lr: 0.0003                               # decoder learning rate
+  encoder_lr: 0.00003                      # only used when the encoder is NOT frozen (10x smaller,
+                                           # so fine-tuning does not destroy the Task 1 features)
+  weight_decay: 0.0
+  scheduler: cosine                        # cosine | none; lr goes smoothly to 0 over the epochs
+  amp: true                                # mixed precision on the GPU (faster on a T4); ignored on CPU
+  select_by: val_loss                      # best.pth = lowest validation L1 loss
+
+smoke:                                     # --smoke: a pipeline check, never a result
+  epochs: 1
+  max_batches: 2                           # per epoch, for train and validation
+
+output:
+  checkpoint_root: outputs/colorization/checkpoints   # run folder = <checkpoint_root>/<run_name>/
+                                                      # on Colab: --checkpoint-root on Google Drive
+tracking:
+  backend: mlflow                          # none | mlflow | wandb (--tracker overrides)
+  experiment: cub200-colorization          # see DECISIONS.md, 2026-12-05
+  root: null                               # where mlflow.db lives; null = repository root

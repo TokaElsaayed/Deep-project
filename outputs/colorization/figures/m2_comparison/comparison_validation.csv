@@ -1,0 +1,6 @@
+run,split,psnr,ssim,mae,mae_255,colorfulness_pred,colorfulness_gt,n_images,notes
+grayscale_baseline,validation,22.67456,0.92553,0.05861,14.94625,0.00308,38.02699,899,ab = 0; lower bound (Member 1)
+colorization/m2/unet-l1-finetuned,validation,24.05863,0.92568,0.0477,12.16382,18.83335,38.027,899,"scratch_resnet, fine-tuned, l1; best epoch 25 of 30; tag experiment"
+colorization/m2/unet-l1-frozen,validation,23.92957,0.92407,0.04822,12.29717,19.54154,38.027,899,"scratch_resnet, frozen, l1; best epoch 28 of 30; tag baseline"
+colorization/m2/unet-l1-perceptual-frozen,validation,24.12139,0.93035,0.04773,12.17155,16.8566,38.027,899,"scratch_resnet, frozen, l1_perceptual (w=0.3); best epoch 28 of 30; tag experiment"
+colorization/m2/unet-l1-resnet50-frozen,validation,24.46793,0.92729,0.04472,11.40439,21.27965,38.027,899,"resnet50, frozen, l1; best epoch 19 of 30; tag experiment"

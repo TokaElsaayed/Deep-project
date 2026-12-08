@@ -1,0 +1,47 @@
+# Task 2.1 colorization, BASELINE run: U-Net on the scratch ResNet, frozen encoder, L1 loss (Member 2).
+#   python -m src.training.train_colorization --config configs/colorization.yaml --smoke
+#   python -m src.training.train_colorization --config configs/colorization.yaml --data-root /content/colorization
+# Later experiments are copies of this file that change only a few lines, e.g.
+#   colorization_l1_finetuned.yaml: model.freeze_encoder: false, run_name: .../unet-l1-finetuned
+# Paths are relative to the repository root unless they are absolute.
+
+task: colorization
+run_name: colorization/m2/unet-l1-frozen   # team plan format: <task>/<member>/<short-description>
+run_type: baseline                         # tracker tag: baseline | experiment | final | failed
+seed: 42
+
+data:
+  config: configs/colorization_data.yaml   # Member 1's file: split, image size, augmentation, loader
+  overrides: {}                            # e.g. {loader: {batch_size: 32}}; empty = Member 1's settings
+
+model:
+  encoder: scratch_resnet
+  encoder_checkpoint: outputs/baseline/best.pth   # Task 1 encoder, epoch 91 (never modified)
+  freeze_encoder: true                     # true = only the decoder learns (baseline); false = fine-tune
+  decoder_last_channels: 32                # channels of the last up block (128x128)
+
+loss:
+  name: l1                                 # see src/training/colorization_losses.py
+
+train:
+  epochs: 30
+  optimizer: adam
+  lr: 0.0003                               # decoder learning rate
+  encoder_lr: 0.00003                      # only used when the encoder is NOT frozen (10x smaller,
+                                           # so fine-tuning does not destroy the Task 1 features)
+  weight_decay: 0.0
+  scheduler: cosine                        # cosine | none; lr goes smoothly to 0 over the epochs
+  amp: true                                # mixed precision on the GPU (faster on a T4); ignored on CPU
+  select_by: val_loss                      # best.pth = lowest validation L1 loss
+
+smoke:                                     # --smoke: a pipeline check, never a result
+  epochs: 1
+  max_batches: 2                           # per epoch, for train and validation
+
+output:
+  checkpoint_root: outputs/colorization/checkpoints   # run folder = <checkpoint_root>/<run_name>/
+                                                      # on Colab: --checkpoint-root on Google Drive
+tracking:
+  backend: mlflow                          # none | mlflow | wandb (--tracker overrides)
+  experiment: cub200-colorization          # see DECISIONS.md, 2026-12-05
+  root: null                               # where mlflow.db lives; null = repository root
