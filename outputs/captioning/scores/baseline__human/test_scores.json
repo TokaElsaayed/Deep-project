@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.7380647365274496,
+    "bleu2": 0.532178553105843,
+    "bleu3": 0.36070569443626005,
+    "bleu4": 0.23554677933501364,
+    "rouge_l": 0.48370078695467156,
+    "meteor": 0.2714168697379776,
+    "cider": 0.2328142199758779,
+    "n_images": 5794
+  },
+  "diagnostics": {
+    "n_captions": 5794,
+    "unique_captions": 5746,
+    "unique_ratio": 0.9917155678287884,
+    "avg_length": 16.167069382119433,
+    "vocab_used": 1672,
+    "most_common": "this bird is completely black",
+    "most_common_share": 0.0006903693476009665,
+    "copied_from_train": 0.01794960303762513
+  }
+}

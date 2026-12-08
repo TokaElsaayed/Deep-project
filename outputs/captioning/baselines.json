@@ -1,0 +1,141 @@
+{
+  "note": "Reference points without a captioning model. Same normalization and metrics as the models.",
+  "splits": {
+    "validation": {
+      "baseline/constant": {
+        "scores": {
+          "bleu1": 0.875695216907594,
+          "bleu2": 0.7704905263158485,
+          "bleu3": 0.6700199981057805,
+          "bleu4": 0.5694231571704161,
+          "rouge_l": 0.7003927912761119,
+          "meteor": 0.337360103169846,
+          "cider": 0.39301830335790977,
+          "n_images": 899
+        },
+        "diagnostics": {
+          "n_captions": 899,
+          "unique_captions": 1,
+          "unique_ratio": 0.0011123470522803114,
+          "avg_length": 12.0,
+          "vocab_used": 11,
+          "most_common": "this bird has wings that are brown and has a white belly",
+          "most_common_share": 1.0,
+          "copied_from_train": 1.0
+        }
+      },
+      "baseline/human": {
+        "scores": {
+          "bleu1": 0.7358967354186083,
+          "bleu2": 0.5308653138125419,
+          "bleu3": 0.36277924390528554,
+          "bleu4": 0.2386845412909197,
+          "rouge_l": 0.48434003563137823,
+          "meteor": 0.27126230205517066,
+          "cider": 0.23400921648100947,
+          "n_images": 899
+        },
+        "diagnostics": {
+          "n_captions": 899,
+          "unique_captions": 899,
+          "unique_ratio": 1.0,
+          "avg_length": 16.28698553948832,
+          "vocab_used": 722,
+          "most_common": "the bird has a tiny throat and a breast that is white",
+          "most_common_share": 0.0011123470522803114,
+          "copied_from_train": 0.013348164627363738
+        }
+      },
+      "baseline/nearest-train-image": {
+        "scores": {
+          "bleu1": 0.7067014198504213,
+          "bleu2": 0.49635064943831514,
+          "bleu3": 0.3254317759020044,
+          "bleu4": 0.20433426412686387,
+          "rouge_l": 0.4623184583742953,
+          "meteor": 0.2514164373468745,
+          "cider": 0.1713253120558788,
+          "n_images": 899
+        },
+        "diagnostics": {
+          "n_captions": 899,
+          "unique_captions": 795,
+          "unique_ratio": 0.8843159065628476,
+          "avg_length": 16.216907675194662,
+          "vocab_used": 635,
+          "most_common": "the bird is black with a thick belly and the eye is red",
+          "most_common_share": 0.004449388209121246,
+          "copied_from_train": 1.0
+        }
+      }
+    },
+    "test": {
+      "baseline/constant": {
+        "scores": {
+          "bleu1": 0.874280865262903,
+          "bleu2": 0.7711421635717411,
+          "bleu3": 0.6732047379234877,
+          "bleu4": 0.5755824502402175,
+          "rouge_l": 0.705948506300639,
+          "meteor": 0.34394599146084887,
+          "cider": 0.4049232031563878,
+          "n_images": 5794
+        },
+        "diagnostics": {
+          "n_captions": 5794,
+          "unique_captions": 1,
+          "unique_ratio": 0.00017259233690024162,
+          "avg_length": 12.0,
+          "vocab_used": 11,
+          "most_common": "this bird has wings that are brown and has a white belly",
+          "most_common_share": 1.0,
+          "copied_from_train": 1.0
+        }
+      },
+      "baseline/human": {
+        "scores": {
+          "bleu1": 0.7380647365274496,
+          "bleu2": 0.532178553105843,
+          "bleu3": 0.36070569443626005,
+          "bleu4": 0.23554677933501364,
+          "rouge_l": 0.48370078695467156,
+          "meteor": 0.2714168697379776,
+          "cider": 0.2328142199758779,
+          "n_images": 5794
+        },
+        "diagnostics": {
+          "n_captions": 5794,
+          "unique_captions": 5746,
+          "unique_ratio": 0.9917155678287884,
+          "avg_length": 16.167069382119433,
+          "vocab_used": 1672,
+          "most_common": "this bird is completely black",
+          "most_common_share": 0.0006903693476009665,
+          "copied_from_train": 0.01794960303762513
+        }
+      },
+      "baseline/nearest-train-image": {
+        "scores": {
+          "bleu1": 0.7139075392547131,
+          "bleu2": 0.5004348294440092,
+          "bleu3": 0.3301913712884479,
+          "bleu4": 0.20868836942247007,
+          "rouge_l": 0.46536378173814547,
+          "meteor": 0.25311892467474184,
+          "cider": 0.173008566091457,
+          "n_images": 5794
+        },
+        "diagnostics": {
+          "n_captions": 5794,
+          "unique_captions": 3056,
+          "unique_ratio": 0.5274421815671384,
+          "avg_length": 16.168967897825336,
+          "vocab_used": 1248,
+          "most_common": "small brown bird with black spots across the back of its feathers but has a white body and orange feet",
+          "most_common_share": 0.0015533310321021747,
+          "copied_from_train": 1.0
+        }
+      }
+    }
+  }
+}

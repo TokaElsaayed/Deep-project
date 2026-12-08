@@ -1,0 +1,7 @@
+run,split,bleu1,bleu2,bleu3,bleu4,rouge_l,meteor,cider,n_images,unique_ratio,avg_length,notes
+baseline/constant,validation,0.8757,0.7705,0.6700,0.5694,0.7004,0.3374,0.3930,899,0.0011,12.0000,most frequent train caption: 'this bird has wings that are brown and has a white belly'
+baseline/human,validation,0.7359,0.5309,0.3628,0.2387,0.4843,0.2713,0.2340,899,1.0000,16.2870,caption 1 vs the other 9 (human agreement)
+baseline/nearest-train-image,validation,0.7067,0.4964,0.3254,0.2043,0.4623,0.2514,0.1713,899,0.8843,16.2169,"caption 1 of the nearest train image (cosine, pooled frozen encoder features)"
+baseline/constant,test,0.8743,0.7711,0.6732,0.5756,0.7059,0.3439,0.4049,5794,0.0002,12.0000,most frequent train caption: 'this bird has wings that are brown and has a white belly'
+baseline/human,test,0.7381,0.5322,0.3607,0.2355,0.4837,0.2714,0.2328,5794,0.9917,16.1671,caption 1 vs the other 9 (human agreement)
+baseline/nearest-train-image,test,0.7139,0.5004,0.3302,0.2087,0.4654,0.2531,0.1730,5794,0.5274,16.1690,"caption 1 of the nearest train image (cosine, pooled frozen encoder features)"

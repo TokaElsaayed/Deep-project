@@ -24,17 +24,20 @@ BLEU-n (Papineni et al. 2002), 0..1
     captions shorter than the references. Corpus-level (counts summed over all images, as in COCO).
     BLEU-1 ~ "right words", BLEU-4 ~ "right 4-word phrases". Rewards fluent, common phrasing.
 ROUGE-L (Lin 2004), 0..1
-    F-score (beta = 1.2) of the Longest Common Subsequence with the best-matching reference, per image,
-    then averaged. Recall-oriented: rewards covering the reference's word order, gaps allowed.
+    Longest Common Subsequence (LCS) between the caption and each reference: precision = LCS / caption
+    length, recall = LCS / reference length, each taken as its maximum over the references, combined
+    into an F-score with beta = 1.2 (recall weighted more). Per image, then averaged. Rewards the
+    reference's word order, gaps allowed.
 METEOR (Banerjee & Lavie 2005), 0..1
     Aligns words with the references using exact, stem, synonym and paraphrase matches, combines
     precision and recall (recall-weighted) and penalizes fragmented matches. Correlates with human
     judgement better than BLEU at the sentence level.
-CIDEr (Vedantam et al. 2015), 0..10 in practice
-    TF-IDF weighted n-gram (1..4) cosine similarity with the references, x10. N-grams that every
-    image's references use ("this bird has") get a low IDF weight, so CIDEr rewards the DISTINCTIVE
-    words of an image (colors, parts) and punishes generic captions most. IDF is computed from the
-    references of the evaluated split (the standard COCO practice).
+CIDEr (Vedantam et al. 2015), 0..10 in practice; the pycocoevalcap version is CIDEr-D
+    TF-IDF weighted n-gram (1..4) cosine similarity with each reference, averaged over references and
+    n, x10. CIDEr-D adds clipping (an n-gram is not rewarded more often than the reference has it) and
+    a Gaussian penalty (sigma 6) on the length difference. N-grams that most images' references use
+    ("this bird has") get a low IDF weight, so CIDEr rewards the DISTINCTIVE words of an image (colors,
+    parts). IDF is computed from the references of the evaluated split (the standard COCO practice).
 Diagnostics (not similarity): unique captions / share, average length, words used, share of captions
 that copy a training caption verbatim. A model that says the same sentence for every bird can still
 get a fair BLEU; the unique share exposes it.
@@ -217,6 +220,8 @@ def score_and_record(cfg: dict, run: str, split: str, predictions: Mapping[str, 
     run_dir = out / "scores" / run.replace("/", "__")
     run_dir.mkdir(parents=True, exist_ok=True)
     per_image.round(5).to_csv(run_dir / f"{split}_per_image.csv", index=False)
+    (run_dir / f"{split}_predictions.json").write_text(json.dumps(dict(predictions), indent=0) + "\n",
+                                                       encoding="utf-8")
     (run_dir / f"{split}_scores.json").write_text(json.dumps({"scores": scores, "diagnostics": diag}, indent=2) + "\n",
                                                   encoding="utf-8")
     update_runs_table(out / "runs.csv", run, split, scores, diag, notes)
@@ -260,6 +265,8 @@ def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str = "none
                                                 tracker, meteor)
         report["splits"][split] = entries
     out = Path(cfg["output_dir"]) / "baselines.json"
+    if out.is_file():   # keep the splits that were not re-run
+        report["splits"] = {**json.loads(out.read_text(encoding="utf-8")).get("splits", {}), **report["splits"]}
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {out} and {Path(cfg['output_dir']) / 'runs.csv'}")
     return report
