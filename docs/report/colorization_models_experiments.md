@@ -1,8 +1,8 @@
 # Task 2.1 colorization: models, experiments, benchmark, final selection (Member 2)
 
-Draft of Member 2's report sections (team plan, section 1). Numbers marked **[fill]** come from the Colab
-runs; copy them from the files named next to them, and write each number's MLflow run name next to its table
-(team plan, section 6). Data, metrics and their explanations are Member 1's sections
+Member 2's report sections (team plan, section 1), for Member 5 to combine into the report. Every number comes
+from the MLflow run named next to its table (team plan, section 6) and from the files named next to it
+(`outputs/colorization/figures/`, `outputs/colorization/benchmark/`). Data, metrics and their explanations are Member 1's sections
 (`docs/report/colorization_HANDOFF.md`, `colorization_decisions.md`).
 
 ## 1. Models
@@ -87,8 +87,21 @@ tracker (`src/tracking`). Run names follow `colorization/m2/<description>`. Ever
 - the best epoch's metrics, plus `config.yaml`, `history.csv`, `curves.png` and the validation figures
 Tags: `baseline`, `experiment`, `final`, `smoke-test`, plus `benchmark=zhang`.
 
-**[fill]** Screenshots: the MLflow run list, and one run's metric curves (`mlflow ui --backend-store-uri sqlite:///mlflow.db`
-in the tracking folder saved on Drive).
+**Screenshots** (`docs/report/figures/colorization_m2/`, taken on 2026-12-08 with `mlflow ui` from the MLflow logs
+saved on Drive and on Kaggle):
+
+| File | Shows |
+|---|---|
+| `mlflow_runs.png` | every training run with its `type` tag, best validation PSNR and colorfulness |
+| `mlflow_params_diff_1.png`, `_2.png` | MLflow's "show diff only" comparison of the 4 runs: exactly one setting differs from the baseline in each experiment, the encoder fingerprint (`c9f97ff0...` vs torchvision ResNet-50) and the code version (`f2e4115` for the baseline, `822ab0a` for the experiments) |
+| `mlflow_metrics.png` | best epoch and best validation metrics of the 4 runs |
+| `mlflow_val_psnr_curves.png` | validation PSNR per epoch of the 4 runs on one chart |
+| `mlflow_test_runs.png` | the 3 test runs: ours (`type=final`) and Zhang's two (`benchmark=zhang`) |
+
+Each run selects its best epoch by validation **loss** (`select_by: val_loss`), not by PSNR, so the best epoch is
+not always the epoch with the highest PSNR. Example: the perceptual run has its best loss at epoch 28 (24.12 dB),
+but its highest PSNR is at epoch 27 (24.14 dB). Training time per epoch on a T4: ~20 s for the frozen runs,
+~24 s fine-tuned, ~37 s with the perceptual loss (VGG runs in float32).
 
 ## 4. Experiments (validation, best epoch of each run)
 
