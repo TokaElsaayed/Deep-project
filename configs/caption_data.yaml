@@ -1,0 +1,32 @@
+# Task 2.2 captioning data (Member 3). Read by src/data/caption_source.py.
+# Paths are relative to the repository unless marked "relative to root".
+#
+#   python -m src.data.caption_prepare                      # table -> vocab -> tokens -> features (+ checks)
+#   python -m src.data.caption_prepare --root /content/drive/MyDrive/dl_project --smoke
+
+eda_config: configs/eda.yaml            # Hugging Face dataset ids, reused from Task 1.1
+splits: outputs/eda/splits.csv          # the ONLY source of the split; never re-split
+output_dir: outputs/captioning          # small deliverables that are committed (vocab.json, EDA, tables)
+vocab_file: outputs/captioning/vocab.json   # the single vocabulary file (team plan, section 2)
+
+root: outputs/captioning/cache          # big generated files (git-ignored); on Colab: --root <Drive>/dl_project
+hf_cache: null                          # null = Hugging Face default cache; otherwise relative to root
+# relative to root:
+captions_table: captions.csv            # one row per (image, caption); rebuilt from the HF descriptions
+features_dir: features                  # features/<encoder_hash>_<input_size>/{train,validation,test}.pt
+tokens_dir: tokens                      # tokens/<vocab_hash>/{train,validation,test}.pt
+
+vocab:
+  min_freq: 5                           # keep words seen >= 5 times in TRAIN captions (coverage plot justifies it)
+  max_len_percentile: 95                # max caption length in words = this percentile of train lengths
+  # max_len in vocab.json = that word count + 2 (<start> and <end>): the length of every token row
+
+encoder:
+  name: scratch_resnet                  # scratch_resnet (main) | resnet50 (pretrained comparison only)
+  checkpoint: outputs/baseline/best.pth # Task 1 encoder, epoch 91, never modified
+  input_size: 128                       # the size the encoder was trained at; 224 is the comparison
+  batch_size: 64
+  dtype: float16                        # storage type of the cached features (halves the disk size)
+  expected_test_accuracy: 0.5604        # the cached features must reproduce this through the encoder's own head
+
+seed: 42
