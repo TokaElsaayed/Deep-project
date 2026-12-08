@@ -156,18 +156,46 @@ Source: `outputs/colorization/benchmark/benchmark_test.md` (notebook section 10)
   is resized back to 128 (bilinear). This is stated next to their scores.
 - **SIGGRAPH17:** used without user hints, i.e. fully automatic.
 
-| Model | Trained on | Input | PSNR ↑ | SSIM ↑ | MAE ↓ (x255) | Colorfulness (real 37.9) |
-|---|---|---|---:|---:|---:|---:|
-| grayscale lower bound | - | 128 | 22.68 | 0.924 | 14.8 | 0.0 |
-| ours: [fill final run] | CUB train (5,088 images) | 128 | [fill] | [fill] | [fill] | [fill] |
-| Zhang ECCV16 | ImageNet (1.3M images) | 128 → 256 | [fill] | [fill] | [fill] | [fill] |
-| Zhang SIGGRAPH17 (no hints) | ImageNet (1.3M images) | 128 → 256 | [fill] | [fill] | [fill] | [fill] |
+Test split, 5,790 images, 2026-12-08 (MLflow runs `colorization/m2/unet-l1-finetuned-test`,
+`colorization/m2/zhang-eccv16-test`, `colorization/m2/zhang-siggraph17-test`):
 
-**[fill] Where the differences come from** (scoring lower is acceptable, requirements section 7):
-- **Training data:** they trained on ~250x more images and on all kinds of scenes; ours trained on birds only.
-- **Loss:** ECCV16 predicts a distribution over 313 color bins with class rebalancing, which makes rare, vivid
-  colors more likely. That gives higher colorfulness, but a wrong vivid color costs more PSNR than a dull one.
-- **Resolution:** their networks run at 256 on our upsampled 128 images, which is not their native setting.
+| Model | Trained on | Parameters | Input | PSNR ↑ | SSIM ↑ | MAE ↓ (x255) | Colorfulness (real 37.9) |
+|---|---|---:|---|---:|---:|---:|---:|
+| grayscale lower bound | - | 0 | 128 | 22.68 | 0.924 | 14.8 | 0.0 |
+| **ours: `unet-l1-finetuned`** | CUB train (5,088 images) | 14.2 M | 128 | **23.92** | 0.924 | **12.2** | 19.3 |
+| Zhang ECCV16 | ImageNet (1.3M images) | 32.2 M | 128 → 256 | 22.00 | 0.915 | 14.8 | **38.1** |
+| Zhang SIGGRAPH17 (no hints) | ImageNet (1.3M images) | 34.2 M | 128 → 256 | 23.73 | **0.925** | 12.3 | 27.5 |
+
+**Reading the table:**
+- **Ours has the best PSNR and MAE**, though SIGGRAPH17 is close (−0.19 dB). SSIM is about equal for every model
+  except ECCV16.
+- **Ours is the least colorful model:** about half as colorful as the real photos.
+- **ECCV16 is the most colorful:** as colorful as real photos (38.1 vs 37.9). But it has the worst PSNR, even below
+  the gray image.
+- **SIGGRAPH17 is the best balance:** almost our PSNR, with 40% more colorfulness.
+- **No overfitting to the validation set:** our test PSNR (23.92) is close to our validation PSNR (24.06),
+  so choosing the model on validation did not overfit it.
+
+**Where the differences come from** (scoring lower is acceptable, requirements section 7):
+- **The metrics reward safe colors.** PSNR and MAE punish a wrong vivid color much more than a dull one. A model
+  that predicts dull colors (ours, trained with L1) wins on PSNR. A model that dares to predict vivid colors
+  (ECCV16) loses PSNR even when it is often right: in `examples_test.png` it gives the Eastern Towhee its orange
+  flank (ours leaves it gray), but it also tints the whole Hooded Merganser scene red. This is the PSNR versus
+  colorfulness trade-off Member 1 measured (per image, PSNR correlates −0.94 with the photo's colorfulness).
+- **Loss and output:** ECCV16 classifies each pixel into 313 color bins and was trained with class rebalancing,
+  which favors rare, vivid colors (its code: softmax over 313 bins, then a 1x1 conv to ab). SIGGRAPH17's
+  automatic output is a regression (its code: `out_reg`, a tanh). Ours is a regression trained with L1.
+- **Training data:** they saw ~250x more images, of all kinds of scenes. We saw only birds, but the same kind of
+  bird photos as the test set. That helps our PSNR on CUB and would hurt us on other photos.
+- **Resolution:** their networks run at 256 on our upsampled 128 images, not on real 256 photos. This may cost
+  them some detail, and it is the one way their input differs from ours.
+
+**Process note:**
+- **The first attempt crashed:** it ran out of GPU memory in SIGGRAPH17, after scoring ours and ECCV16.
+- **The rerun:** Zhang's networks are now evaluated in chunks of 8 images (commit 5d0f8c4). Our model's test
+  scores were identical in both attempts (23.92 dB), as they must be: the model and the images did not change,
+  and nothing was chosen from the test scores.
+- **MLflow:** the first attempt's runs are kept (team plan: don't delete failed runs).
 
 Figures: `comparison_test.png` (bars), `examples_test.png` (fixed-seed test images: gray | ours | ECCV16 |
 SIGGRAPH17 | ground truth).
@@ -190,6 +218,8 @@ best epoch 25 of 30). Recorded in `DECISIONS.md` on 2026-12-08.
 ## 7. Failures and limitations (Member 2's entries)
 
 - **Dull colors with L1:** see section 4. The perceptual loss did **not** fix it: colors got duller (16.9 vs 19.5).
+  On test, our final model is the least colorful model in the benchmark (19.3, against 27.5 for SIGGRAPH17 and
+  38.1 for ECCV16).
 - **PSNR rewards dull predictions:** a gray image already scores 22.7 dB, and our colorful mistakes cost more
   than gray ones. This is why colorfulness and the figures are reported next to PSNR.
 - **Ambiguous colors cannot be known from brightness:** the model guessed a blue sky behind the Hooded Oriole
