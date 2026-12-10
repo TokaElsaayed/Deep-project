@@ -144,14 +144,18 @@ What it does, in this order:
 3. **Scores** every image with the same metrics, normalization and references as the baselines and BLIP, and computes the diagnostics.
 4. **Writes** `outputs/captioning/runs.csv` and `outputs/captioning/scores/<run>/`.
 5. **Logs through the shared tracker** (`src/tracking`, experiment `cub200-captioning`; never MLflow directly):
-   - **params:** decoding, `k`, `max_len`, loader, checkpoint path and SHA, vocabulary fingerprint and whether it was checked, features folder, encoder SHA, trainable parameters, `model.*` and `train.*` from the loader's `info`;
+   - **store:** `<ROOT>/tracking/mlflow.db` on Drive (config `tracking.root`), so runs survive the Colab session;
+   - **tag** `type` from the plan's set: `experiment` on validation, `final` with `--final`, `smoke-test` with `--smoke`. A run that crashes is marked FAILED by the tracker;
+   - **params on every run:** config file, git commit (`-dirty` if tracked code or configs changed; `outputs/` is ignored), encoder SHA-256, `splits.csv` SHA-256, vocabulary fingerprint, input size, seed, features folder;
+   - **params for the decoder:** decoding, `k`, `max_len`, loader, checkpoint path and SHA, whether the vocabulary was checked, trainable parameters, `model.*` and `train.*` from the loader's `info`;
    - **metrics:** `<split>_bleu1` to `<split>_cider`, unique share, average length, words used, copied-from-train share;
    - **artifacts:** predictions, scores, per-image table and figures.
-6. **Makes the figures:** 8 random examples (seed 42), the best and worst 4 by CIDEr, and the comparison chart.
+6. **Makes the figures:** 8 random examples (seed 42), the best and worst 4 by CIDEr, and the comparison chart (counts from `figures:` in the config).
 
 **Rules and options:**
 - The test split is refused without `--final`.
-- Defaults for decoding, `k`, batch size, loader and tracker come from `evaluation:` in `configs/caption_data.yaml`; the flags override them.
+- Defaults for decoding, `k`, batch size and loader come from `evaluation:` in `configs/caption_data.yaml`, the tracker backend, experiment and store from `tracking:`, and BLIP's settings from `benchmark:`; the flags override them.
+- Run names: `caption/m4/<description>` for your runs (mine are `caption/m3/...`).
 - `--no-figures` and `--no-meteor` skip those steps.
 
 **A predictions file from anywhere** goes through exactly the same scoring and logging:

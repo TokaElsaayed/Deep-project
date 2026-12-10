@@ -36,8 +36,11 @@ evaluation:                             # src/evaluation/caption_evaluate.py (Me
   batch_size: 64
   loader: null                          # "module.path:function" for Member 4's checkpoint format; null = the
                                         # optional save_decoder_checkpoint format; --loader overrides
-  tracker: none                         # none | mlflow | wandb; --tracker overrides
-  tracking_experiment: cub200-captioning
+
+tracking:                               # src/evaluation/caption_tracking.py, through the shared src/tracking
+  backend: none                         # none | mlflow | wandb; --tracker overrides
+  experiment: cub200-captioning         # DECISIONS.md (same scheme as cub200-classification / -colorization)
+  root: tracking                        # relative to root: <Drive>/dl_project/tracking on Colab (team plan section 2)
 
 benchmark:                              # src/evaluation/caption_benchmark.py (BLIP zero-shot); CLI flags override
   model: Salesforce/blip-image-captioning-base   # --model

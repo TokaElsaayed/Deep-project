@@ -112,11 +112,15 @@ class EvaluateCommandTest(unittest.TestCase):
         self.assertIn("caption/m4/toy,validation", runs)
         run = tracker.runs[0]
         self.assertEqual(run["name"], "caption/m4/toy/validation")
-        self.assertEqual(run["tags"]["type"], "model")
+        self.assertEqual(run["tags"], {"type": "experiment"})            # team plan section 6 tag set
         params = run["params"]
         self.assertEqual(params["vocab_fingerprint"], self.vocab.fingerprint())
-        self.assertEqual(params["features"], f"{ENCODER_SHA[:12]}_128")
+        self.assertEqual(params["features_folder"], f"{ENCODER_SHA[:12]}_128")
         self.assertEqual(params["vocab_checked"], True)
+        self.assertEqual((params["encoder_sha256"], params["input_size"]), (ENCODER_SHA, 128))
+        self.assertEqual((params["member"], params["split"], params["final"]), ("m4", "validation", False))
+        self.assertIn("git_commit", params)
+        self.assertIn("splits_sha256", params)
         self.assertEqual(params["decode"], "greedy")
         self.assertEqual(params["model.channels"], 3)
         self.assertEqual(params["train.epoch"], 7)
@@ -153,7 +157,7 @@ class EvaluateCommandTest(unittest.TestCase):
         self.assertAlmostEqual(result["scores"]["bleu1"], 1.0, places=5)
         params = tracker.runs[0]["params"]
         self.assertEqual(params["vocab_checked"], False)                 # the hook gave no fingerprint
-        self.assertEqual(params["features"], f"{ENCODER_SHA[:12]}_128")  # from the config's encoder
+        self.assertEqual(params["features_folder"], f"{ENCODER_SHA[:12]}_128")  # from the config's encoder
 
     def test_beam_size_signature_tensor_output_and_max_len(self):
         model = BeamSizeDecoder(3, self.vocab)
@@ -165,8 +169,9 @@ class EvaluateCommandTest(unittest.TestCase):
     def test_test_split_needs_final(self):
         with self.assertRaises(PermissionError):
             self.run_eval(split="test")
-        result, _ = self.run_eval(split="test", final=True)
+        result, tracker = self.run_eval(split="test", final=True)
         self.assertEqual(result["scores"]["n_images"], 4)
+        self.assertEqual(tracker.runs[0]["tags"], {"type": "final"})
 
     def test_wrong_vocabulary_is_refused(self):
         other = Vocabulary(["<pad>", "<start>", "<end>", "<unk>", "green"], max_len=8)
@@ -196,14 +201,15 @@ class EvaluateCommandTest(unittest.TestCase):
         path.write_text(json.dumps({i: "a red bird" for i in self.ids}), encoding="utf-8")
         tracker = MemoryTracker()
         with mock.patch("src.data.caption_source.load_config", return_value=self.cfg), \
-                mock.patch("src.tracking.get_tracker", return_value=tracker), \
+                mock.patch("src.evaluation.caption_tracking.get_tracker", return_value=tracker), \
                 mock.patch("src.data.caption_dataset.references", return_value=self.refs), \
                 mock.patch("src.data.caption_source.ensure_caption_table", return_value=None), \
                 mock.patch("src.data.caption_source.captions_by_image", return_value={"t": self.train}):
             caption_metrics.main(["score", "--predictions", str(path), "--split", "val", "--run", "caption/m4/file",
                                   "--no-meteor"])
         self.assertEqual(tracker.runs[0]["name"], "caption/m4/file/validation")
-        self.assertEqual(tracker.runs[0]["tags"]["source"], "predictions")
+        self.assertEqual(tracker.runs[0]["params"]["source"], "predictions")
+        self.assertEqual(tracker.runs[0]["tags"], {"type": "experiment"})
 
 
 if __name__ == "__main__":

@@ -15,7 +15,8 @@
 What it does, in order: load the decoder (loader hook) and check it against vocab.json and the cached
 features -> generate one caption per image from the cached features -> score with caption_metrics.evaluate
 (same normalization and references as every other system) + diagnostics -> runs.csv, scores/<run>/ ->
-the shared tracker (src/tracking: params, metrics, artifacts) -> example / best / worst figures, comparison chart.
+the shared tracker (src/tracking via caption_tracking: params, metrics, artifacts; tag type experiment or
+final) -> example / best / worst figures, comparison chart.
 
 WHAT IT NEEDS FROM THE DECODER (team plan's interface):
     model.generate(features, method="greedy" | "beam", k=...) -> list of token-id lists, one per image
@@ -202,7 +203,7 @@ def generate_captions(model, payload: Mapping, vocab: Vocabulary, method: str = 
 
 # ----------------------------------------------------------------------------- one evaluation
 def record_run(cfg: dict, run: str, split: str, predictions: Mapping[str, str], tracker=None, params: Mapping | None = None,
-               tags: Mapping | None = None, notes: str = "", refs: Mapping[str, Sequence[str]] | None = None,
+               extra_params: Mapping | None = None, notes: str = "", refs: Mapping[str, Sequence[str]] | None = None,
                train_captions: Sequence[str] | None = None, figures: bool = True, meteor: bool = True,
                final: bool = False) -> dict:
     """Score predictions and record them everywhere: runs.csv, scores/<run>/, the tracker, figures.
@@ -212,6 +213,7 @@ def record_run(cfg: dict, run: str, split: str, predictions: Mapping[str, str], 
     from src.data.caption_dataset import references
     from src.data.caption_source import captions_by_image, ensure_caption_table
     from src.evaluation.caption_metrics import score_and_record
+    from src.evaluation.caption_tracking import log_config, member_of, run_context, run_tags
     from src.tracking import NoOpTracker, flatten
 
     split = partition_name(split)
@@ -230,10 +232,13 @@ def record_run(cfg: dict, run: str, split: str, predictions: Mapping[str, str], 
         raise ValueError(f"Predictions do not cover the {split} split: {len(missing)} images without a caption "
                          f"(e.g. {missing[:3]}), {len(extra)} captions for images not in it (e.g. {extra[:3]}).")
     tracker = tracker or NoOpTracker()
-    run_tags = {"task": "captioning", "type": "model", "split": split, "final": str(final),
-                "smoke": str(cfg.get("smoke", False)), **(tags or {})}
-    with tracker.run(f"{run}/{split}", tags=run_tags):
-        tracker.log_params(flatten({"run": run, "split": split, "notes": notes, **(params or {})}))
+    params = dict(params or {})
+    context = run_context(cfg, **{k: params.pop(k) for k in ("encoder_sha256", "features_folder", "input_size",
+                                                              "vocab_fingerprint") if k in params})
+    extra = {"task": "caption", "member": member_of(run), "split": split, "final": final, **(extra_params or {})}
+    with tracker.run(f"{run}/{split}", tags=run_tags(cfg, "final" if final else "experiment")):
+        tracker.log_params(flatten({"run": run, "notes": notes, **extra, **context, **params}))
+        log_config(tracker, cfg)
         result = score_and_record(cfg, run, split, predictions, {i: refs[i] for i in predictions}, train_captions,
                                   notes, tracker, meteor)
         run_dir = Path(cfg["output_dir"]) / "scores" / run.replace("/", "__")
@@ -277,8 +282,8 @@ def evaluate_checkpoint(cfg: dict, checkpoint_path: Path | str, split: str, run:
     params = {"decode": method, "k": k if method == "beam" else None, "max_len": vocab.max_len, "loader": loader,
               "checkpoint": str(checkpoint_path), "checkpoint_sha256": file_sha256(checkpoint_path)[:12],
               "decoder": name, "vocab_fingerprint": vocab.fingerprint(),
-              "vocab_checked": info.get("vocab_fingerprint") is not None, "features": folder.name,
-              "encoder_sha256": payload["encoder_sha256"],
+              "vocab_checked": info.get("vocab_fingerprint") is not None, "features_folder": folder.name,
+              "encoder_sha256": payload["encoder_sha256"], "input_size": payload.get("input_size"),
               "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)
               if isinstance(model, torch.nn.Module) else None,
               "model": info.get("model", {}), "train": {key: v for key, v in info.items() if key not in known}}
@@ -306,17 +311,15 @@ def main(argv=None) -> None:
     parser.add_argument("--notes", default="")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--root", default=None, help="folder with features/, tokens/, captions.csv (Drive on Colab)")
-    parser.add_argument("--tracker", default=None, help="none | mlflow | wandb (default: evaluation.tracker)")
+    parser.add_argument("--tracker", default=None, help="none | mlflow | wandb (default: tracking.backend)")
     parser.add_argument("--no-figures", action="store_true")
     parser.add_argument("--no-meteor", action="store_true", help="skip METEOR (no Java)")
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args(argv)
 
-    from src.tracking import get_tracker
+    from src.evaluation.caption_tracking import caption_tracker
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
-    settings = cfg.get("evaluation", {})
-    from src.evaluation.caption_metrics import tracking_experiment
-    tracker = get_tracker(args.tracker or settings.get("tracker", "none"), experiment=tracking_experiment(cfg))
+    tracker = caption_tracker(cfg, args.tracker)
     common = dict(tracker=tracker, final=args.final, figures=not args.no_figures, meteor=not args.no_meteor)
     if args.checkpoint is not None:
         evaluate_checkpoint(cfg, args.checkpoint, args.split, args.run, args.decode, args.k, args.batch_size,
@@ -324,7 +327,7 @@ def main(argv=None) -> None:
     else:
         predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
         record_run(cfg, args.run, args.split, predictions, params={"predictions": str(args.predictions)},
-                   tags={"source": "predictions"}, notes=args.notes, **common)
+                   extra_params={"source": "predictions"}, notes=args.notes, **common)
 
 
 if __name__ == "__main__":

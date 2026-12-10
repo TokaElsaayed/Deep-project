@@ -292,11 +292,6 @@ def update_runs_table(path: Path, run: str, split: str, scores: Mapping, diag: M
     return table
 
 
-def tracking_experiment(cfg: dict) -> str:
-    """The tracker experiment for every captioning run (config evaluation.tracking_experiment)."""
-    return cfg.get("evaluation", {}).get("tracking_experiment", "cub200-captioning")
-
-
 def format_scores(scores: Mapping) -> str:
     return "  ".join(f"{k} {scores[k]:.4f}" if not math.isnan(scores[k]) else f"{k} nan" for k in METRIC_KEYS)
 
@@ -323,17 +318,17 @@ def score_and_record(cfg: dict, run: str, split: str, predictions: Mapping[str, 
 
 
 # ----------------------------------------------------------------------------- CLI
-def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str = "none", meteor: bool = True) -> dict:
+def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str | None = None, meteor: bool = True) -> dict:
     from src.data.caption_dataset import references
     from src.data.caption_source import captions_by_image, ensure_caption_table
-    from src.tracking import get_tracker
+    from src.evaluation.caption_tracking import caption_tracker, log_config, run_context, run_tags
 
     table = ensure_caption_table(cfg)
     train_by_image = captions_by_image(table, "train")
     train_captions = [c for caps in train_by_image.values() for c in caps]
     report = {"note": "Reference points without a captioning model. Same normalization and metrics as the models.",
               "splits": {}}
-    tracker = get_tracker(tracker_backend, experiment=tracking_experiment(cfg))
+    tracker = caption_tracker(cfg, tracker_backend)
     features = _retrieval_inputs(cfg)
     for split in splits:
         refs = references(cfg, split, table)
@@ -348,11 +343,16 @@ def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str = "none
             runs["baseline/nearest-train-image"] = (nn_preds, refs, "caption 1 of the nearest train image "
                                                                      "(cosine, pooled frozen encoder features)")
         for run, (predictions, run_refs, notes) in runs.items():
-            with tracker.run(f"caption/m3/{run}/{split}", tags={"task": "captioning", "type": "baseline",
-                                                                    "smoke": str(cfg.get("smoke"))}):
-                tracker.log_params({"run": run, "split": split, "notes": notes})
+            uses_features = run == "baseline/nearest-train-image"
+            context = run_context(cfg, features_folder=features["folder"] if uses_features else None,
+                                  input_size=cfg["encoder"]["input_size"] if uses_features else None)
+            with tracker.run(f"caption/m3/{run}/{split}", tags=run_tags(cfg, "baseline")):
+                tracker.log_params({"run": run, "split": split, "task": "caption", "member": "m3", "notes": notes,
+                                    **context})
+                log_config(tracker, cfg)
                 entries[run] = score_and_record(cfg, run, split, predictions, run_refs, train_captions, notes,
                                                 tracker, meteor)
+                _log_scores_files(tracker, cfg, run, split)
         report["splits"][split] = entries
     out = Path(cfg["output_dir"]) / "baselines.json"
     if out.is_file():   # keep the splits that were not re-run
@@ -377,7 +377,14 @@ def _retrieval_inputs(cfg: dict):
         return None
     folder = candidates[0].parent
     queries = {s: load_features(folder / f"{s}.pt") for s in ("validation", "test") if (folder / f"{s}.pt").is_file()}
-    return {"train": load_features(folder / "train.pt"), "queries": queries}
+    return {"train": load_features(folder / "train.pt"), "queries": queries, "folder": folder.name}
+
+
+def _log_scores_files(tracker, cfg: dict, run: str, split: str) -> None:
+    """The files score_and_record wrote for this run, as tracker artifacts."""
+    run_dir = Path(cfg["output_dir"]) / "scores" / run.replace("/", "__")
+    for name in ("predictions.json", "scores.json", "per_image.csv"):
+        tracker.log_artifact(run_dir / f"{split}_{name}")
 
 
 def main(argv=None) -> None:
@@ -389,7 +396,7 @@ def main(argv=None) -> None:
         sub = commands.add_parser(name)
         sub.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
         sub.add_argument("--root", default=None)
-        sub.add_argument("--tracker", default="none", help="none | mlflow | wandb")
+        sub.add_argument("--tracker", default=None, help="none | mlflow | wandb (default: tracking.backend)")
         sub.add_argument("--no-meteor", action="store_true", help="skip METEOR (no Java)")
         sub.add_argument("--smoke", action="store_true")
     commands.choices["baselines"].add_argument("--splits", nargs="+", default=["validation", "test"])
@@ -406,11 +413,11 @@ def main(argv=None) -> None:
         run_baselines(cfg, args.splits, args.tracker, meteor=not args.no_meteor)
         return
     from src.evaluation.caption_evaluate import record_run   # same path as a checkpoint: tracker, test guard
-    from src.tracking import get_tracker
+    from src.evaluation.caption_tracking import caption_tracker
     predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
-    tracker = get_tracker(args.tracker, experiment=tracking_experiment(cfg))
+    tracker = caption_tracker(cfg, args.tracker)
     record_run(cfg, args.run, args.split, predictions, tracker, params={"predictions": str(args.predictions)},
-               tags={"source": "predictions"}, notes=args.notes, figures=False, meteor=not args.no_meteor,
+               extra_params={"source": "predictions"}, notes=args.notes, figures=False, meteor=not args.no_meteor,
                final=args.final)
 
 

@@ -135,13 +135,13 @@ def main(argv=None) -> None:
     parser.add_argument("--max-new-tokens", type=int, default=None, help="default: benchmark.max_new_tokens")
     parser.add_argument("--prompt", default=None, help='optional text prefix, e.g. "a picture of a bird"')
     parser.add_argument("--device", default=None)
-    parser.add_argument("--tracker", default="none", help="none | mlflow | wandb")
+    parser.add_argument("--tracker", default=None, help="none | mlflow | wandb (default: tracking.backend)")
     parser.add_argument("--no-meteor", action="store_true")
     parser.add_argument("--smoke", action="store_true", help="8 images of the smoke split")
     args = parser.parse_args(argv)
 
-    from src.evaluation.caption_metrics import score_and_record, tracking_experiment
-    from src.tracking import get_tracker
+    from src.evaluation.caption_metrics import score_and_record
+    from src.evaluation.caption_tracking import caption_tracker, log_config, run_context, run_tags
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
     limit = 8 if args.smoke else args.limit
     settings = benchmark_settings(cfg, args.model, args.batch_size, args.beams, args.max_new_tokens)
@@ -155,16 +155,29 @@ def main(argv=None) -> None:
     train_captions = [c for caps in captions_by_image(table, "train").values() for c in caps]
     split = partition_name(args.split)
     run = f"benchmark/{model_tag(args.model)}-zeroshot" + (f"-n{len(predictions)}" if limit else "")
-    notes = (f"zero-shot, beams {args.beams}, BLIP processor 384x384 full image (ours: 128x128 crop)"
+    # The settings that PRODUCED the predictions: from the meta file when it exists (scoring a saved file),
+    # otherwise the ones just used.
+    meta_path = path.with_name(path.stem.replace("_predictions", "_meta") + ".json")
+    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
+    used = {"model": meta.get("model", args.model), "revision": meta.get("revision") or model_revision(args.model),
+            "transformers": meta.get("transformers"), "num_beams": meta.get("num_beams", args.beams),
+            "max_new_tokens": meta.get("max_new_tokens", args.max_new_tokens), "prompt": meta.get("prompt", args.prompt),
+            "device": meta.get("device"), "parameters": meta.get("parameters")}
+    notes = (f"zero-shot, beams {used['num_beams']}, BLIP processor 384x384 full image (ours: 128x128 crop)"
              + (f", random subset of {len(predictions)} (seed {cfg['seed']})" if limit else ""))
-    tracker = get_tracker(args.tracker, experiment=tracking_experiment(cfg))
-    with tracker.run(f"caption/m3/{run}/{split}", tags={"task": "captioning", "type": "benchmark",
-                                                           "smoke": str(args.smoke)}):
-        tracker.log_params({"model": args.model, "split": split, "num_beams": args.beams, "limit": limit,
-                            "max_new_tokens": args.max_new_tokens, "prompt": args.prompt})
+    context = run_context(cfg, encoder_sha256=None, input_size=384,
+                          features_folder=None)   # BLIP: its own vision encoder and processor, not our features
+    tracker = caption_tracker(cfg, args.tracker)
+    with tracker.run(f"caption/m3/{run}/{split}", tags=run_tags(cfg, "baseline")):
+        tracker.log_params({"run": run, "split": split, "task": "caption", "member": "m3", "benchmark": True,
+                            "limit": limit, "predictions": str(path), "notes": notes, **context,
+                            **{f"blip_{k}": v for k, v in used.items()},
+                            "encoder": "BLIP's own vision encoder (not the scratch ResNet)"})
+        log_config(tracker, cfg)
         score_and_record(cfg, run, split, predictions, {i: refs[i] for i in predictions}, train_captions, notes,
                          tracker, meteor=not args.no_meteor)
         tracker.log_artifact(path)
+        tracker.log_artifact(meta_path)
 
 
 if __name__ == "__main__":

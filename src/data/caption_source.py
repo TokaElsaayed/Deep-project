@@ -74,6 +74,9 @@ def load_config(path: Path | str = DEFAULT_CONFIG, overrides: dict | None = None
         cfg[key] = work / cfg[key]
     cfg["hf_cache"] = None if cfg.get("hf_cache") is None else work / cfg["hf_cache"]
     cfg["encoder"]["checkpoint"] = repo_path(cfg["encoder"]["checkpoint"])
+    tracking = cfg.setdefault("tracking", {})
+    tracking["root"] = None if tracking.get("root") is None else work / tracking["root"]
+    cfg["config_file"] = repo_path(path)
     cfg["smoke"] = bool(smoke)
     if smoke:
         smoke_out = cfg["output_dir"] / "smoke"
