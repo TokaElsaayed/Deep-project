@@ -59,9 +59,11 @@ The caption table is rebuilt from the Hugging Face `description` column without 
 
   This equals Task 1's float32 result for this checkpoint (`docs/report/bug_postmortem.md`: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) used mixed precision. A float32 re-extraction gives the same 3,246, so float16 storage changes no prediction. The extractor refuses features that miss 56.04% by more than 0.1 points (`encoder.accuracy_tolerance: 0.001` in `configs/caption_data.yaml`; about 6 of 5,794 images) and writes the measured value to `features_report.json` either way: this is the guard against the Milestone 1 stride bug.
 - **No augmentation:** a cached feature corresponds to one fixed view of the image. Random crops would need the encoder in every epoch, which is exactly what caching avoids.
-- **Comparisons** (decoder retrained on cached features, so cheap):
-  - the scratch ResNet at 224 (512 × 14 × 14; the encoder was trained at 128, so objects appear at a scale it never saw). Its own head drops to validation 35.71% and test 35.61%, so the 14 × 14 grid is finer but its features are much weaker;
-  - the ImageNet ResNet-50 at 224 (2048 × 7 × 7), labelled **pretrained comparison only**.
+- **Comparison features, cached and checked; the caption comparisons are not run yet.** Two more sets of features are cached on Drive, so that only the decoder has to be retrained to compare encoders (team plan: Member 4's experiments):
+  - the scratch ResNet at 224 (512 × 14 × 14, `c9f97ff032a5_224`). The encoder was trained at 128, so at 224 objects appear at a scale it never saw. Checked through its own Task 1 head: validation 35.71% and test 35.61%, against 53.39% and 56.02% at 128. The 14 × 14 grid is finer, but the features are much weaker;
+  - the ImageNet ResNet-50 at 224 (2048 × 7 × 7, `resnet50-11ad3fa6_224`), labelled **pretrained comparison only**. It has no CUB head, so there is no accuracy check; the extraction checks that its weights did not change.
+
+  **Whether either one gives better captions is not known yet:** that needs Member 4's decoder trained on each set of features, and is reported in the models section.
 
 ### 1.5 Training pairs
 
@@ -70,7 +72,11 @@ The caption table is rebuilt from the Hugging Face `description` column without 
 - `sample_one`: one random caption per image per epoch;
 - `images`: features only, for generation.
 
-The choice between them is Member 4's, made on validation.
+The trade-off between the two training modes:
+- **`all_pairs`** sees every phrasing of every image in each epoch (50,920 examples), so the decoder learns the full variety of the references. An epoch costs 10× more. Images with many near-identical template captions count 10 times, which may push the decoder further toward the templates (section 2.3).
+- **`sample_one`** is 10× cheaper per epoch (5,092 examples), and every image counts once. Each caption is seen only about once every 10 epochs, so it needs more epochs to see the same text, and epoch-to-epoch losses are noisier.
+
+Both see the same data in expectation. **The final choice is Member 4's**, made on validation together with the number of epochs.
 
 ## 2. Evaluation
 
@@ -88,7 +94,7 @@ The choice between them is Member 4's, made on validation.
 |---|---|---|---|
 | BLEU-1…4 | Clipped n-gram **precision** against the references (geometric mean over 1…n-grams) × brevity penalty. Corpus-level. | Right words (BLEU-1) and right short phrases (BLEU-4). | Rewards stock phrases; see 2.3. |
 | ROUGE-L | F-score (β = 1.2) of the **longest common subsequence**: precision and recall, each the maximum over the references. | Word order shared with a reference, gaps allowed. Recall-weighted. | Long common prefixes such as "this bird has" are cheap matches. |
-| METEOR | Word alignment with exact, stem, synonym and paraphrase matches. Harmonic mean weighted to recall, with a fragmentation penalty. | Meaning-level word overlap; best sentence-level agreement with people among these. | Needs Java. |
+| METEOR | Word alignment with exact, stem, synonym and paraphrase matches. Harmonic mean weighted to recall, with a fragmentation penalty. | Meaning-level word overlap: stems, synonyms and paraphrases count as matches, not only identical words. | Needs Java. |
 | CIDEr (pycocoevalcap computes CIDEr-D) | TF-IDF weighted 1…4-gram cosine similarity to each reference, × 10, with clipping and a length penalty (σ = 6). IDF comes from the evaluated split's references. | **Distinctive** content: n-grams most images share get little weight. | Still rewards templates partly (2.3). |
 | Diagnostics | Unique captions, average length, words used, share copied verbatim from train. | Whether the model says different things for different birds. | Not a similarity score. |
 
@@ -190,6 +196,7 @@ BLIP does not mention the bird at all: it describes the perch. The references ar
 - K. Papineni, S. Roukos, T. Ward, W.-J. Zhu. *BLEU: a Method for Automatic Evaluation of Machine Translation.* ACL 2002.
 - C.-Y. Lin. *ROUGE: A Package for Automatic Evaluation of Summaries.* ACL Workshop 2004.
 - S. Banerjee, A. Lavie. *METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments.* ACL Workshop 2005.
+- M. Denkowski, A. Lavie. *Meteor Universal: Language Specific Translation Evaluation for Any Target Language.* Proceedings of the Ninth Workshop on Statistical Machine Translation (WMT), 2014. (pycocoevalcap runs `meteor-1.5.jar`, the Meteor 1.5 release this paper describes.)
 - R. Vedantam, C. L. Zitnick, D. Parikh. *CIDEr: Consensus-based Image Description Evaluation.* CVPR 2015.
 - J. Li, D. Li, C. Xiong, S. Hoi. *BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation.* ICML 2022.
 - pycocoevalcap (COCO caption evaluation): https://github.com/salaniz/pycocoevalcap
