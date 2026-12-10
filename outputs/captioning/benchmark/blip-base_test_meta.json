@@ -1,0 +1,16 @@
+{
+  "model": "Salesforce/blip-image-captioning-base",
+  "revision": "82a37760796d32b1411fe092ab5d4e227313294b",
+  "transformers": "5.27.0",
+  "split": "test",
+  "n_images": 5794,
+  "limit": null,
+  "seed": 42,
+  "num_beams": 3,
+  "max_new_tokens": 30,
+  "prompt": null,
+  "device": "cpu",
+  "input": "BLIP processor: full photo resized to 384x384 (not our 128x128 crop)",
+  "parameters": 223971644,
+  "seconds": 12096.7
+}

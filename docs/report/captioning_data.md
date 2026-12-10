@@ -118,17 +118,49 @@ Consequences for how we report captioning:
 
 ## 3. Benchmark: BLIP zero-shot (`src/evaluation/caption_benchmark.py`)
 
-**Method.**
-- `Salesforce/blip-image-captioning-base` (224M parameters, measured) is run **zero-shot** on **our test split** (5,794 images): beam search with 3 beams, at most 30 new tokens, no prompt.
-- It is scored with **our** metrics, **our** normalization and the same 10 references.
-- Predictions: `outputs/captioning/benchmark/blip-base_test_predictions.json`. Settings: `*_meta.json`.
+**Setup** (`outputs/captioning/benchmark/blip-base_test_meta.json`):
+- **Model:** `Salesforce/blip-image-captioning-base`, Hugging Face revision `82a37760796d32b1411fe092ab5d4e227313294b`, 223,971,644 parameters (counted), transformers 5.27.0. Pretrained on web-scale image–text data; this checkpoint is fine-tuned on COCO captions (model card).
+- **Zero-shot and unconditional:** never trained on CUB, no text prompt.
+- **Decoding:** beam search, 3 beams, at most 30 new tokens; other generation settings at the transformers defaults.
+- **Input:** BLIP's own preprocessing: the full photo converted to RGB, resized to 384 × 384 (bicubic, no crop), BLIP's mean/std. Our models get the 128 × 128 center crop. Each model gets the input it was trained for.
+- **Run:** local CPU, float32, all 5,794 test images (12,097 s).
+- **Scoring:** the same raw test references (10 per image), the same tokenizer and normalization (lowercase, vocabulary tokenizer, grey → gray) and the same metrics as every other system in this report.
+- Predictions: `outputs/captioning/benchmark/blip-base_test_predictions.json`; per-image scores: `outputs/captioning/scores/benchmark__blip-base-zeroshot/`.
 
-**What differs** (stated next to its score, team plan section 7):
-- **Input:** BLIP gets its own preprocessing (the full photo at 384 × 384), our models get the 128 × 128 crop. Each model gets the input it was trained for.
-- **Model:** BLIP is far larger and pretrained on web-scale image–text data. The Hugging Face captioning checkpoint is fine-tuned on COCO captions (model card).
-- **Caption style:** BLIP learned COCO's scene style ("a bird sitting on a branch"), not CUB's part-and-color style ("this bird has a red crown and white wingbars"). Much of any gap is style, not vision. Section 2.3 shows how much these metrics reward CUB's own phrasing.
+**Result** (`outputs/captioning/runs.csv`, row `benchmark/blip-base-zeroshot`; figures in `outputs/captioning/figures/benchmark__blip-base-zeroshot/` and `comparison_test.png`):
 
-**Result:** filled from `outputs/captioning/runs.csv`, row `benchmark/blip-base-zeroshot`, once the full test run has finished.
+| Test split (5,794 images) | BLEU-1 | BLEU-4 | ROUGE-L | METEOR | CIDEr | Unique captions | Avg. words |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BLIP base, zero-shot, unconditional (rev. `82a3776`; 384 × 384 full photo; 3 beams, ≤ 30 tokens; CPU float32) | 0.432 | 0.075 | 0.323 | 0.131 | 0.034 | 25.0% | 8.1 |
+| Nearest train image (section 2.3) | 0.714 | 0.209 | 0.465 | 0.253 | 0.173 | 52.7% | 16.2 |
+| Constant caption (section 2.3) | 0.874 | 0.576 | 0.706 | 0.344 | 0.405 | 1 caption | 12.0 |
+
+![](../../outputs/captioning/figures/comparison_test.png)
+
+**Diagnostics** (after the metric normalization):
+- 1,449 distinct captions for 5,794 images: **25.0% unique**.
+- The most common caption, "a small bird perched on a branch of a tree", is given for **9.3%** of the images (539).
+- **8.1 words** on average, against **15.3** for the test references (all 57,940; 16.2 for caption 1 alone).
+- **320 distinct words** in total (our train vocabulary has 1,155 tokens). None of its captions is copied word for word from a train caption.
+
+**Why the gap.** BLIP is below every reference point on every metric, for three reasons:
+1. **Short captions.** At about half the reference length, BLEU's brevity penalty cuts every BLEU score, before any n-gram is compared.
+2. **Scene, not plumage.** BLIP describes where the bird is ("perched on a branch", "flying in the sky", "swimming in a body of water"); CUB references describe parts and colors ("yellow belly", "black crown", "white wingbars"). 95% of its captions say "bird", but only 26% name any color. Its shared words carry no information: "bird" and "a" are in the references of 100% of test images and "small" in 81%, so CIDEr's TF-IDF weighting gives them almost no weight. Its scene words are rarely in the references ("branch" 1.3% of images, "perched" 0.7%, "flying" 1.0%, "sky" 0.4%, "water" 3.2%), so they rarely match at all. Hence the very low CIDEr (0.034).
+3. **Never trained on CUB's attribute style.** That is why even the constant CUB-style sentence ("this bird has wings that are brown and has a white belly") scores higher on every metric: it uses CUB's phrasing, which these n-gram metrics reward (section 2.3).
+
+This measures how well an off-the-shelf COCO captioner matches CUB's description style, not how well it sees birds. It is a lower bound for BLIP, not a ceiling for our models. A fair comparison of vision would need BLIP fine-tuned on CUB captions, which is outside Task 2.2.
+
+**Failure example** (sample 9 of 10 drawn with `random.Random(42).sample(sorted(test_image_ids), 10)`, not hand-picked):
+
+| | |
+|---|---|
+| Image | `Wilson_Warbler_0043_175491.jpg` (test) |
+| BLIP | "a branch of a tree" |
+| Reference 1 | "this little bird has a yellow green colored body, a small black tipped bill and a black crown." |
+| Reference 2 | "this bird has a brown crown, a yellow breast, and a yellow belly." |
+| Scores | BLEU-1 0.120, BLEU-4 0.000, METEOR 0.040, CIDEr 0.000 |
+
+BLIP does not mention the bird at all: it describes the perch. The references are entirely about plumage colors (yellow body, black crown), which is the information our task asks for.
 
 ## 4. Failures and limitations (Member 3)
 

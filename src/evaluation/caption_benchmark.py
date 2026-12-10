@@ -86,13 +86,24 @@ def run_blip(cfg: dict, split: str, model_name: str = DEFAULT_MODEL, limit: int 
         path.write_text(json.dumps(predictions, indent=0) + "\n", encoding="utf-8")
         done = begin + len(chunk)
         print(f"  {done}/{len(todo)} images, {time.time() - start:.0f} s", flush=True)
-    meta = {"model": model_name, "split": split, "n_images": len(rows), "limit": limit, "seed": cfg["seed"],
+    import transformers
+
+    meta = {"model": model_name, "revision": model_revision(model_name), "transformers": transformers.__version__,
+            "split": split, "n_images": len(rows), "limit": limit, "seed": cfg["seed"],
             "num_beams": num_beams, "max_new_tokens": max_new_tokens, "prompt": prompt, "device": device,
             "input": "BLIP processor: full photo resized to 384x384 (not our 128x128 crop)",
             "parameters": sum(p.numel() for p in model.parameters()), "seconds": round(time.time() - start, 1)}
     path.with_name(path.stem.replace("_predictions", "_meta") + ".json").write_text(json.dumps(meta, indent=2) + "\n",
                                                                                      encoding="utf-8")
     return path
+
+
+def model_revision(model_name: str) -> str | None:
+    """Commit hash of the Hugging Face snapshot that was loaded (read from the local cache path, works offline)."""
+    from huggingface_hub import try_to_load_from_cache
+
+    cached = try_to_load_from_cache(model_name, "config.json")
+    return Path(cached).parent.name if isinstance(cached, (str, Path)) else None
 
 
 def main(argv=None) -> None:
