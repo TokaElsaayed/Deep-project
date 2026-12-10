@@ -39,4 +39,14 @@ evaluation:                             # src/evaluation/caption_evaluate.py (Me
   tracker: none                         # none | mlflow | wandb; --tracker overrides
   tracking_experiment: cub200-captioning
 
+benchmark:                              # src/evaluation/caption_benchmark.py (BLIP zero-shot); CLI flags override
+  model: Salesforce/blip-image-captioning-base   # --model
+  num_beams: 3                          # --beams
+  max_new_tokens: 30                    # --max-new-tokens
+  batch_size: 16                        # --batch-size; only speed and memory (16 on CPU, 64 fits a T4)
+
+figures:                                # src/visualization/caption_figures.py
+  n_random: 8                           # example grid: images drawn at random with `seed`
+  n_best_worst: 4                       # best and worst images by per-image CIDEr, labelled as such
+
 seed: 42

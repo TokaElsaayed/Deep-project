@@ -33,8 +33,6 @@ from src.data.caption_source import (DEFAULT_CONFIG, captions_by_image, ensure_c
                                      load_sources, partition_name, read_splits)
 from src.data.eda import _image_object
 
-DEFAULT_MODEL = "Salesforce/blip-image-captioning-base"
-
 
 def model_tag(model_name: str) -> str:
     return model_name.split("/")[-1].replace("image-captioning-", "")       # blip-base, blip-large
@@ -48,11 +46,30 @@ def select_rows(cfg: dict, split: str, limit: int | None, seed: int):
     return rows.reset_index(drop=True)
 
 
+def benchmark_settings(cfg: dict, model: str | None = None, batch_size: int | None = None, num_beams: int | None = None,
+                       max_new_tokens: int | None = None) -> dict:
+    """BLIP settings: the `benchmark:` block of the config, each overridden by an argument that is not None."""
+    settings = dict(cfg["benchmark"])
+    for key, value in (("model", model), ("batch_size", batch_size), ("num_beams", num_beams),
+                       ("max_new_tokens", max_new_tokens)):
+        if value is not None:
+            settings[key] = value
+    return settings
+
+
 @torch.no_grad()
-def run_blip(cfg: dict, split: str, model_name: str = DEFAULT_MODEL, limit: int | None = None, batch_size: int = 16,
-             num_beams: int = 3, max_new_tokens: int = 30, device: str | None = None, prompt: str | None = None) -> Path:
-    """Caption the split's images with BLIP; returns the predictions JSON ({image_id: caption})."""
+def run_blip(cfg: dict, split: str, model_name: str | None = None, limit: int | None = None,
+             batch_size: int | None = None, num_beams: int | None = None, max_new_tokens: int | None = None,
+             device: str | None = None, prompt: str | None = None) -> Path:
+    """Caption the split's images with BLIP; returns the predictions JSON ({image_id: caption}).
+
+    Settings left as None come from the config's `benchmark:` block.
+    """
     from transformers import BlipForConditionalGeneration, BlipProcessor
+
+    settings = benchmark_settings(cfg, model_name, batch_size, num_beams, max_new_tokens)
+    model_name, batch_size = settings["model"], int(settings["batch_size"])
+    num_beams, max_new_tokens = int(settings["num_beams"]), int(settings["max_new_tokens"])
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     split = partition_name(split)
@@ -111,11 +128,11 @@ def main(argv=None) -> None:
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--root", default=None)
     parser.add_argument("--split", default="test")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=None, help="default: benchmark.model in the config")
     parser.add_argument("--limit", type=int, default=None, help="a fixed random subset of this many images")
-    parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--beams", type=int, default=3)
-    parser.add_argument("--max-new-tokens", type=int, default=30)
+    parser.add_argument("--batch-size", type=int, default=None, help="default: benchmark.batch_size in the config")
+    parser.add_argument("--beams", type=int, default=None, help="default: benchmark.num_beams in the config")
+    parser.add_argument("--max-new-tokens", type=int, default=None, help="default: benchmark.max_new_tokens")
     parser.add_argument("--prompt", default=None, help='optional text prefix, e.g. "a picture of a bird"')
     parser.add_argument("--device", default=None)
     parser.add_argument("--tracker", default="none", help="none | mlflow | wandb")
@@ -127,6 +144,9 @@ def main(argv=None) -> None:
     from src.tracking import get_tracker
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
     limit = 8 if args.smoke else args.limit
+    settings = benchmark_settings(cfg, args.model, args.batch_size, args.beams, args.max_new_tokens)
+    args.model, args.batch_size, args.beams, args.max_new_tokens = (
+        settings["model"], settings["batch_size"], settings["num_beams"], settings["max_new_tokens"])
     path = run_blip(cfg, args.split, args.model, limit, args.batch_size, args.beams, args.max_new_tokens,
                     args.device, args.prompt)
     predictions = json.loads(path.read_text(encoding="utf-8"))

@@ -78,8 +78,12 @@ def caption_grid(cfg: dict, ids: list[str], predictions: dict, refs: dict, title
     return path
 
 
-def run_examples(cfg: dict, run: str, split: str, predictions: dict, n: int = 8, k: int = 4,
+def run_examples(cfg: dict, run: str, split: str, predictions: dict, n: int | None = None, k: int | None = None,
                  sources: dict | None = None) -> list[Path]:
+    """Random examples (n, fixed seed) and the k best / k worst by per-image CIDEr; n and k default to the
+    config's figures.n_random and figures.n_best_worst."""
+    n = int(n if n is not None else cfg["figures"]["n_random"])
+    k = int(k if k is not None else cfg["figures"]["n_best_worst"])
     split = partition_name(split)
     table = ensure_caption_table(cfg)
     refs = captions_by_image(table, split)
@@ -150,11 +154,13 @@ def main(argv=None) -> None:
     examples = commands.choices["examples"]
     examples.add_argument("--run", required=True)
     examples.add_argument("--predictions", type=Path, required=True)
+    examples.add_argument("--n", type=int, default=None, help="random examples (default: figures.n_random)")
+    examples.add_argument("--k", type=int, default=None, help="best and worst examples (default: figures.n_best_worst)")
     commands.choices["compare"].add_argument("--runs", nargs="+", default=None)
     args = parser.parse_args(argv)
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
     if args.command == "examples":
-        run_examples(cfg, args.run, args.split, json.loads(args.predictions.read_text(encoding="utf-8")))
+        run_examples(cfg, args.run, args.split, json.loads(args.predictions.read_text(encoding="utf-8")), args.n, args.k)
     else:
         plot_comparison(Path(cfg["output_dir"]) / "runs.csv", args.split,
                         Path(cfg["output_dir"]) / "figures" / f"comparison_{partition_name(args.split)}.png", args.runs)

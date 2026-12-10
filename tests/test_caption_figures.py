@@ -41,5 +41,19 @@ class RunsTableTest(unittest.TestCase):
             plot_comparison(self.csv, "test", self.folder / "none.png")
 
 
+class ConfigDefaultsTest(unittest.TestCase):
+    """BLIP settings and figure counts come from configs/caption_data.yaml; CLI flags override them."""
+
+    def test_benchmark_and_figure_settings(self):
+        from src.data.caption_source import load_config
+        from src.evaluation.caption_benchmark import benchmark_settings
+        cfg = load_config()
+        self.assertEqual(benchmark_settings(cfg), {"model": "Salesforce/blip-image-captioning-base", "num_beams": 3,
+                                                   "max_new_tokens": 30, "batch_size": 16})
+        self.assertEqual(benchmark_settings(cfg, num_beams=5, batch_size=64)["num_beams"], 5)
+        self.assertEqual(cfg["benchmark"]["num_beams"], 3)                   # the override does not change the config
+        self.assertEqual((cfg["figures"]["n_random"], cfg["figures"]["n_best_worst"]), (8, 4))
+
+
 if __name__ == "__main__":
     unittest.main()
