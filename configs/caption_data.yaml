@@ -30,4 +30,13 @@ encoder:
   expected_test_accuracy: 0.5604        # the cached features must reproduce this through the encoder's own head
   accuracy_tolerance: 0.001             # +/- 0.1 points (~6 of 5,794 images): absorbs fp32 vs AMP / GPU differences
 
+evaluation:                             # src/evaluation/caption_evaluate.py (Member 4's decoder)
+  decode: greedy                        # greedy | beam; --decode overrides
+  k: 3                                  # beam width, used when decode is beam; --k overrides
+  batch_size: 64
+  loader: null                          # "module.path:function" for Member 4's checkpoint format; null = the
+                                        # optional save_decoder_checkpoint format; --loader overrides
+  tracker: none                         # none | mlflow | wandb; --tracker overrides
+  tracking_experiment: cub200-captioning
+
 seed: 42

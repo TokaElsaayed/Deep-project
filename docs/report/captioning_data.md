@@ -79,7 +79,8 @@ The choice between them is Member 4's, made on validation.
 - **One caption per image**, scored against **all 10 references** of that image, with pycocoevalcap (the COCO caption evaluation code).
 - **One normalization for every system:** lowercase, the vocabulary tokenizer, grey → gray. It applies to the predictions and the references of our models and of BLIP alike.
   - Without grey → gray, a model trained on cleaned captions (always "gray") would be penalized against raw test references that say "grey". That would measure spelling, not captioning.
-- **Splits:** model selection on validation. The test split is used once per final model.
+- **Splits:** model selection on validation. The test split is used once per final model (`src/evaluation/caption_evaluate.py` refuses it without `--final`).
+- **Tracking:** every scored run (baselines, BLIP and our decoders) is logged through the shared tracker (`src/tracking`) to the MLflow experiment **`cub200-captioning`**, named like `cub200-classification` and `cub200-colorization` (`DECISIONS.md`).
 
 ### 2.2 The metrics (all higher is better)
 

@@ -123,7 +123,7 @@ def main(argv=None) -> None:
     parser.add_argument("--smoke", action="store_true", help="8 images of the smoke split")
     args = parser.parse_args(argv)
 
-    from src.evaluation.caption_metrics import score_and_record
+    from src.evaluation.caption_metrics import score_and_record, tracking_experiment
     from src.tracking import get_tracker
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
     limit = 8 if args.smoke else args.limit
@@ -137,7 +137,7 @@ def main(argv=None) -> None:
     run = f"benchmark/{model_tag(args.model)}-zeroshot" + (f"-n{len(predictions)}" if limit else "")
     notes = (f"zero-shot, beams {args.beams}, BLIP processor 384x384 full image (ours: 128x128 crop)"
              + (f", random subset of {len(predictions)} (seed {cfg['seed']})" if limit else ""))
-    tracker = get_tracker(args.tracker, experiment="cub200-captioning")
+    tracker = get_tracker(args.tracker, experiment=tracking_experiment(cfg))
     with tracker.run(f"captioning/m3/{run}/{split}", tags={"task": "captioning", "type": "benchmark",
                                                            "smoke": str(args.smoke)}):
         tracker.log_params({"model": args.model, "split": split, "num_beams": args.beams, "limit": limit,

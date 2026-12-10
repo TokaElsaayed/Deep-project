@@ -292,6 +292,11 @@ def update_runs_table(path: Path, run: str, split: str, scores: Mapping, diag: M
     return table
 
 
+def tracking_experiment(cfg: dict) -> str:
+    """The tracker experiment for every captioning run (config evaluation.tracking_experiment)."""
+    return cfg.get("evaluation", {}).get("tracking_experiment", "cub200-captioning")
+
+
 def format_scores(scores: Mapping) -> str:
     return "  ".join(f"{k} {scores[k]:.4f}" if not math.isnan(scores[k]) else f"{k} nan" for k in METRIC_KEYS)
 
@@ -328,7 +333,7 @@ def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str = "none
     train_captions = [c for caps in train_by_image.values() for c in caps]
     report = {"note": "Reference points without a captioning model. Same normalization and metrics as the models.",
               "splits": {}}
-    tracker = get_tracker(tracker_backend, experiment=cfg.get("tracking_experiment", "cub200-captioning"))
+    tracker = get_tracker(tracker_backend, experiment=tracking_experiment(cfg))
     features = _retrieval_inputs(cfg)
     for split in splits:
         refs = references(cfg, split, table)
@@ -393,19 +398,20 @@ def main(argv=None) -> None:
     score.add_argument("--split", required=True)
     score.add_argument("--run", required=True, help="e.g. caption/m4/lstm-greedy")
     score.add_argument("--notes", default="")
+    score.add_argument("--final", action="store_true", help="allow the test split: the one final evaluation")
     args = parser.parse_args(argv)
 
     cfg = load_config(args.config, root=args.root, smoke=args.smoke)
     if args.command == "baselines":
         run_baselines(cfg, args.splits, args.tracker, meteor=not args.no_meteor)
         return
-    from src.data.caption_dataset import references
-    from src.data.caption_source import captions_by_image, ensure_caption_table
-    table = ensure_caption_table(cfg)
+    from src.evaluation.caption_evaluate import record_run   # same path as a checkpoint: tracker, test guard
+    from src.tracking import get_tracker
     predictions = json.loads(args.predictions.read_text(encoding="utf-8"))
-    train_captions = [c for caps in captions_by_image(table, "train").values() for c in caps]
-    score_and_record(cfg, args.run, args.split, predictions, references(cfg, args.split, table), train_captions,
-                     args.notes, meteor=not args.no_meteor)
+    tracker = get_tracker(args.tracker, experiment=tracking_experiment(cfg))
+    record_run(cfg, args.run, args.split, predictions, tracker, params={"predictions": str(args.predictions)},
+               tags={"source": "predictions"}, notes=args.notes, figures=False, meteor=not args.no_meteor,
+               final=args.final)
 
 
 if __name__ == "__main__":

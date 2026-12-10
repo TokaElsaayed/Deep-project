@@ -89,17 +89,77 @@ For teacher forcing: `inputs = caption[:, :-1]`, `targets = caption[:, 1:]`, and
   ```
   This is exactly how the cached features were made.
 
-## 4. Scoring a model
+## 4. Scoring a model: one command
 
+**What the evaluation needs from your decoder** (the team plan's interface):
 ```python
-import json
-json.dump({image_id: caption_text, ...}, open("preds.json", "w"))   # one generated caption per image
+model.generate(features, method="greedy" | "beam", k=...)  # -> list of token-id lists, one per image
 ```
+- `features`: the cached maps, float32 `[B, C, H, W]` (`512×8×8` in the main setting), already on the model's device.
+- `k` is passed only for beam search. A decoder that calls it `beam_size` also works.
+- `max_len` (26, from `vocab.json`) is passed only if `generate()` has a `max_len` parameter.
+- A `[B, T]` tensor is accepted as well as a list. A leading `<start>`, `<pad>` and anything after the first `<end>` are ignored.
+
+**Your checkpoint, in your format.** The command loads it through a **loader hook**: `--loader module.path:function` (or `evaluation.loader` in `configs/caption_data.yaml`):
+```python
+def load_for_eval(checkpoint_path, vocab, device):       # in your own module
+    ...                                                  # build your model, load your weights
+    return model, {"vocab_fingerprint": ..., "encoder_sha256": ..., "input_size": 128, "epoch": ...}  # info is optional
+```
+- `info` is optional, but each key adds a check or a log entry:
+  - `vocab_fingerprint`: the command checks it against `vocab.json` (`b8c7177984ad`);
+  - `encoder_sha256` and `input_size`: pick and check the features folder;
+  - anything else is logged as `train.*` params.
+- **Without `info`:**
+  - the vocabulary match is not checked, and that is recorded as `vocab_checked = False`;
+  - the features come from the config's encoder at its input size (the main `c9f97ff032a5_128`).
+
+**Optional helper**, if you have no checkpoint format yet: `save_decoder_checkpoint(...)` in `src/evaluation/caption_evaluate.py`.
+- It writes one file that the default loader reads, so no `--loader` is needed.
+- As the plan requires, the **vocabulary is saved with the model**: the whole `vocab.json` content, its fingerprint and its path.
+- It also stores the weights, a builder (`function(model_config, vocab) -> nn.Module`), `model_config`, which features you trained on, and `extra`.
+```python
+save_decoder_checkpoint("<your run folder>/best.pt", decoder, builder="src.models.caption_decoder:build_decoder",
+                        model_config={...}, vocab=vocab, features=train_features, vocab_path=cfg["vocab_file"],
+                        extra={"epoch": epoch, "val_loss": val_loss})
+```
+
+**Then one command** does the rest:
 ```bash
-python -m src.evaluation.caption_metrics score --predictions preds.json --split validation --run caption/m4/lstm-greedy
-python -m src.visualization.caption_figures examples --predictions preds.json --split validation --run caption/m4/lstm-greedy
-python -m src.visualization.caption_figures compare --split validation
+# validation: choose the model, epoch and decoding here (as often as needed)
+python -m src.evaluation.caption_evaluate --checkpoint best.pt --split validation --run caption/m4/lstm-greedy \
+    --root /content/drive/MyDrive/dl_project --tracker mlflow
+python -m src.evaluation.caption_evaluate --checkpoint best.pt --split validation --decode beam --k 3 \
+    --run caption/m4/lstm-beam3 --root /content/drive/MyDrive/dl_project --tracker mlflow
+# your own checkpoint format: add --loader your.module:load_for_eval
+# test: ONCE, for the final model
+python -m src.evaluation.caption_evaluate --checkpoint best.pt --split test --final --run caption/m4/final \
+    --root /content/drive/MyDrive/dl_project --tracker mlflow
 ```
+What it does, in this order:
+1. **Loads the decoder** through the loader hook and **checks** what it can:
+   - the vocabulary fingerprint must equal `vocab.json`'s (`b8c7177984ad`), when the loader gives one;
+   - the cached-features folder must come from the encoder SHA-256 the decoder was trained on, when the loader gives one. Otherwise the config's encoder is used.
+2. **Generates** one caption per image of the split from the cached features.
+3. **Scores** every image with the same metrics, normalization and references as the baselines and BLIP, and computes the diagnostics.
+4. **Writes** `outputs/captioning/runs.csv` and `outputs/captioning/scores/<run>/`.
+5. **Logs through the shared tracker** (`src/tracking`, experiment `cub200-captioning`; never MLflow directly):
+   - **params:** decoding, `k`, `max_len`, loader, checkpoint path and SHA, vocabulary fingerprint and whether it was checked, features folder, encoder SHA, trainable parameters, `model.*` and `train.*` from the loader's `info`;
+   - **metrics:** `<split>_bleu1` to `<split>_cider`, unique share, average length, words used, copied-from-train share;
+   - **artifacts:** predictions, scores, per-image table and figures.
+6. **Makes the figures:** 8 random examples (seed 42), the best and worst 4 by CIDEr, and the comparison chart.
+
+**Rules and options:**
+- The test split is refused without `--final`.
+- Defaults for decoding, `k`, batch size, loader and tracker come from `evaluation:` in `configs/caption_data.yaml`; the flags override them.
+- `--no-figures` and `--no-meteor` skip those steps.
+
+**A predictions file from anywhere** goes through exactly the same scoring and logging:
+```bash
+python -m src.evaluation.caption_evaluate --predictions preds.json --split validation --run caption/m4/x --tracker mlflow
+python -m src.evaluation.caption_metrics score --predictions preds.json --split validation --run caption/m4/x --tracker mlflow  # same, without figures
+```
+`preds.json` is `{image_id: caption_text, ...}` and must cover every image of the split.
 
 - **In Python:** `evaluate(preds, refs) -> {"bleu1", "bleu2", "bleu3", "bleu4", "rouge_l", "meteor", "cider", "n_images"}`.
   - Add `per_image=True` for a per-image table.
