@@ -1,0 +1,253 @@
+{
+  "table": [
+    {
+      "partition": "train",
+      "images": 5092,
+      "captions": 50920,
+      "min_per_image": 10,
+      "max_per_image": 10,
+      "images_without_10": 0,
+      "changed_by_cleaning": 8223
+    },
+    {
+      "partition": "validation",
+      "images": 899,
+      "captions": 8990,
+      "min_per_image": 10,
+      "max_per_image": 10,
+      "images_without_10": 0,
+      "changed_by_cleaning": 1523
+    },
+    {
+      "partition": "test",
+      "images": 5794,
+      "captions": 57940,
+      "min_per_image": 10,
+      "max_per_image": 10,
+      "images_without_10": 0,
+      "changed_by_cleaning": 0
+    }
+  ],
+  "train_length_words": {
+    "mean": 15.278633150039278,
+    "median": 14.0,
+    "min": 1,
+    "max": 66,
+    "p90": 21.0,
+    "p95": 24.0,
+    "p99": 32.0
+  },
+  "train_word_types": 3771,
+  "singletons": 1736,
+  "vocab": {
+    "size": 1155,
+    "min_freq": 5,
+    "max_len": 26,
+    "fingerprint": "b8c7177984ad"
+  },
+  "coverage": {
+    "train": {
+      "captions": 50920,
+      "tokens": 777988,
+      "token_coverage": 0.994850820321136,
+      "captions_with_unk": 0.06380597014925374,
+      "captions_longer_than_max": 0.04982325216025137,
+      "top_unknown": [
+        [
+          "minuscule",
+          4
+        ],
+        [
+          "creating",
+          4
+        ],
+        [
+          "here",
+          4
+        ],
+        [
+          "complex",
+          4
+        ],
+        [
+          "modest",
+          4
+        ],
+        [
+          "shoulder",
+          4
+        ],
+        [
+          "hit",
+          4
+        ],
+        [
+          "further",
+          4
+        ],
+        [
+          "pecking",
+          4
+        ],
+        [
+          "electric",
+          4
+        ]
+      ]
+    },
+    "validation": {
+      "captions": 8990,
+      "tokens": 137264,
+      "token_coverage": 0.9942883785989043,
+      "captions_with_unk": 0.06852057842046719,
+      "captions_longer_than_max": 0.04916573971078977,
+      "top_unknown": [
+        [
+          "displays",
+          5
+        ],
+        [
+          "longish",
+          4
+        ],
+        [
+          "evenly",
+          3
+        ],
+        [
+          "earth",
+          3
+        ],
+        [
+          "rosy",
+          3
+        ],
+        [
+          "here",
+          3
+        ],
+        [
+          "far",
+          3
+        ],
+        [
+          "lengthy",
+          3
+        ],
+        [
+          "outside",
+          3
+        ],
+        [
+          "desert",
+          3
+        ]
+      ]
+    },
+    "test": {
+      "captions": 57940,
+      "tokens": 884193,
+      "token_coverage": 0.9825648925065003,
+      "captions_with_unk": 0.21874352778736625,
+      "captions_longer_than_max": 0.04729030031066621,
+      "top_unknown": [
+        [
+          "grey",
+          10054
+        ],
+        [
+          "bil",
+          56
+        ],
+        [
+          "supercillary",
+          47
+        ],
+        [
+          "larsus",
+          34
+        ],
+        [
+          "beek",
+          31
+        ],
+        [
+          "whtie",
+          25
+        ],
+        [
+          "here",
+          17
+        ],
+        [
+          "trimmed",
+          16
+        ],
+        [
+          "super",
+          15
+        ],
+        [
+          "rectices",
+          15
+        ]
+      ]
+    },
+    "test (after metric normalization)": {
+      "captions": 57940,
+      "tokens": 884193,
+      "token_coverage": 0.9939357131305043,
+      "captions_with_unk": 0.07507766655160511,
+      "captions_longer_than_max": 0.04729030031066621,
+      "top_unknown": [
+        [
+          "bil",
+          56
+        ],
+        [
+          "supercillary",
+          47
+        ],
+        [
+          "larsus",
+          34
+        ],
+        [
+          "beek",
+          31
+        ],
+        [
+          "whtie",
+          25
+        ],
+        [
+          "here",
+          17
+        ],
+        [
+          "trimmed",
+          16
+        ],
+        [
+          "super",
+          15
+        ],
+        [
+          "rectices",
+          15
+        ],
+        [
+          "longish",
+          13
+        ]
+      ]
+    }
+  },
+  "test_references_with_grey": 8915,
+  "captions_with_replacement_character": {
+    "train": 25,
+    "validation": 2,
+    "test": 29,
+    "test (after metric normalization)": 0
+  }
+}

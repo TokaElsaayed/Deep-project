@@ -1,0 +1,900 @@
+image_id,prediction,bleu1,bleu2,bleu3,bleu4,rouge_l,meteor,cider
+Yellow_Throated_Vireo_0032_159632,a tiny yellow and white bird that has beady back eyes and a cute little beak,0.625,0.28868,0.0,0.0,0.36659,0.28043,0.06494
+Red_Headed_Woodpecker_0078_183427,a black winged bird with white secondaries with a bright red head,0.83333,0.72822,0.54185,0.36463,0.53109,0.35957,0.82785
+Red_Winged_Blackbird_0054_4625,a black bird with orange and white on the coverts with a black bill,0.92857,0.75593,0.57537,0.36275,0.70205,0.3662,0.1879
+Sayornis_0010_98611,this bird has a brown belly with gray wings and head,0.74708,0.52236,0.30251,4e-05,0.46983,0.2025,0.22231
+Blue_Grosbeak_0107_36696,this bird is primarily a navy blue with a blue beak but had brown and black wings,0.76471,0.61835,0.46717,5e-05,0.57698,0.32258,0.44303
+Crested_Auklet_0077_785257,a black and white bird with a white nape and a black bill,0.76923,0.56614,0.0,0.0,0.45924,0.20494,0.02109
+Caspian_Tern_0006_145594,bird with white feathers and large gray curved downward beak,0.65498,0.34521,0.0,0.0,0.33983,0.22252,0.02812
+Pine_Grosbeak_0003_38437,the head of the bird is light brown while the body of the bird is gray,0.625,0.45644,0.24597,3e-05,0.25,0.19566,0.0768
+Yellow_Breasted_Chat_0094_21693,the bird has black throat yellow breast and belly yellow and black wings with two wingbars,0.75,0.54772,0.34995,4e-05,0.49194,0.25729,0.4196
+Blue_Winged_Warbler_0044_161760,bird with bright yellow feathers and black stripe across the eye part of the face,0.6,0.41404,0.29766,0.21652,0.39559,0.23071,0.18818
+Chestnut_Sided_Warbler_0121_164125,this little bird has a white belly and breast with a bright yellow crown and white wingbars,0.76471,0.5355,0.33689,0.2286,0.63212,0.31421,0.20627
+Long_Tailed_Jaeger_0032_61177,black and white feathered bird with large wing span and long beak that curves downward,0.73333,0.32367,0.0,0.0,0.32148,0.26573,0.08351
+Western_Grebe_0061_36181,an aquatic bird with a long narrow white neck and red eyes,0.83333,0.72822,0.47335,0.32948,0.48086,0.25096,0.44288
+Brandt_Cormorant_0072_23069,the bird has a narrow large bill blue and white cheek patch and black plumage across its back,0.77778,0.47829,0.30579,0.20895,0.48413,0.24089,0.05876
+Yellow_Warbler_0087_176591,this small yellow bird with a gray head with a small beak and little black eyes,0.8125,0.61577,0.43312,0.28117,0.47656,0.34048,0.23194
+Black_Capped_Vireo_0041_797452,this is a small bird with a light yellow belly and a black crown,0.92857,0.70711,0.43679,5e-05,0.527,0.28308,0.29832
+Horned_Lark_0091_74087,a small bird with a plump belly and a black stripe under eye,0.76923,0.62017,0.327,4e-05,0.50763,0.21517,0.02344
+Prothonotary_Warbler_0096_174372,this is a yellow bird with gray wings and a black beak,1.0,1.0,0.92832,0.85457,0.86136,0.45374,1.48681
+Black_Tern_0066_144541,the beak is pointy and long the rump is green the throat and wings are black and the bird is tiny,0.54486,0.22793,0.0,0.0,0.23172,0.25604,0.10631
+Chipping_Sparrow_0071_108735,a bird with a short triangular bill black crown and throat and a red and white breast,0.94118,0.72761,0.47309,5e-05,0.59096,0.2861,0.39009
+Red_Faced_Cormorant_0030_796325,the large bird has a brown body and a yellow bill,0.63636,0.50452,0.0,0.0,0.45455,0.23308,0.28039
+Sooty_Albatross_0057_796354,the bird has a long bill that is curved at the end and the feathers are a light gray color,0.75,0.48666,0.37476,0.23588,0.44387,0.26039,0.253
+Cerulean_Warbler_0060_797209,a small bird with a blue crown white belly and throat gray wings and a short gray beak,0.83333,0.62622,0.29048,4e-05,0.59454,0.32997,0.83409
+Black_Footed_Albatross_0039_796132,the bird has black crown and nape gray breast belly and wings the head and beak are proportional to its body size,0.5,0.26726,0.15286,2e-05,0.31993,0.20191,0.0499
+Least_Auklet_0040_795100,this bird has a white with gray speckled appearance on its belly and breast with gray crown and white superciliary,0.8,0.61559,0.43832,0.31549,0.59804,0.3254,0.07101
+Ringed_Kingfisher_0108_73169,sharp white billed bird with a grayish crown and gray breast,0.63636,0.43693,0.27682,4e-05,0.3284,0.19855,0.02336
+Vesper_Sparrow_0076_125737,a bird with a red crest on top of the head with brown wings and a gray body,0.5,0.343,0.19446,3e-05,0.41497,0.18541,0.06067
+Brewer_Sparrow_0022_107440,this multicolored bird has a small head compared to the rest of the body and multicolored wings,0.52941,0.31506,0.23654,0.17535,0.35589,0.18561,0.00975
+Least_Tern_0122_153012,short white and black bird with very bright orange legs and beak,0.75,0.52223,0.30101,4e-05,0.51871,0.30809,0.10383
+Parakeet_Auklet_0004_795921,this bird has a white with gray speckled appearance on its belly and breast with gray crown and white superciliary,0.75,0.62828,0.55981,0.47661,0.60757,0.35574,0.25223
+Gadwall_0042_31411,a brown and gold bird with a black bill with brown outer retrices,0.76923,0.56614,0.3877,5e-05,0.48947,0.22062,0.01645
+Palm_Warbler_0133_169575,a small round bird with a brown head back and wings and a white breast with yellow highlights throughout,0.73684,0.40465,0.0,0.0,0.36843,0.23462,0.04821
+Western_Gull_0022_54607,a white bird with gray wings and a rounded yellow and orange beak,0.92308,0.78446,0.69497,0.60533,0.75776,0.36542,0.36523
+Downy_Woodpecker_0007_184051,this is a bird with a white belly and black wings and has a red spot on its head,0.8988,0.68828,0.50941,0.35384,0.55853,0.30319,0.32346
+Clark_Nutcracker_0058_85384,this bird has black coverts which contrast its mostly gray downy body,0.83333,0.47673,0.28326,4e-05,0.42479,0.19719,0.03982
+Indigo_Bunting_0017_11574,gray and white specked small bird pale yellow abdomen black eyes and feet orange beak,0.53333,0.0,0.0,0.0,0.28944,0.21369,0.0072
+Frigatebird_0045_42823,the head and rump of the bird is white while the wings and body of the bird are dark brown,0.57074,0.37798,0.0,0.0,0.26568,0.20944,0.08661
+Gray_Crowned_Rosy_Finch_0075_27165,this mostly brown and gray bird has light pink coloring on it's wings with some black found on the tail crown and breast,0.78261,0.42174,0.0,0.0,0.3392,0.20675,0.06913
+Chestnut_Sided_Warbler_0097_163750,a light gray bird with a yellow crown and nape dark gray wings with white wingbars,0.8125,0.61577,0.47671,0.39764,0.54491,0.30589,0.35992
+Tennessee_Warbler_0062_174949,a small bird with a tan throat and white belly with a gray bill,0.78571,0.69535,0.43194,5e-05,0.4775,0.23245,0.12321
+Pine_Warbler_0126_171282,this cute little bird has a bright yellow coloration on crown breast and underside of tail along with a blue colored feet,0.45455,0.20806,0.12936,2e-05,0.32241,0.18836,0.02061
+Fox_Sparrow_0110_115172,the bird has a small bill that is yellow as well as a small eyering,0.73333,0.56061,0.41703,0.27882,0.40967,0.2306,0.10803
+Western_Wood_Pewee_0054_97982,this is a small brown bird with a straight beak,0.9,0.83666,0.64029,8e-05,0.56631,0.21695,0.23963
+Common_Raven_0121_101744,this bird has a black shiny body and feathers a small pointy black bill and bright yellow eyes,0.61111,0.42396,0.32301,0.25891,0.55329,0.26348,0.06723
+Western_Gull_0051_54320,the bird has a yellow bill and skinny thighs that are peach colored,0.76923,0.66986,0.54645,0.42503,0.40622,0.18109,0.13992
+Spotted_Catbird_0024_796791,small green feathered bird that has brown and white spots on its body and its head even on its feet,0.65,0.45306,0.28359,3e-05,0.41638,0.18726,0.31094
+Black_And_White_Warbler_0098_160808,a small bird with black stripes all over with a white undertone,0.83333,0.72822,0.54185,0.43362,0.52586,0.2798,0.13226
+Cedar_Waxwing_0031_178929,short bird with green feathers long tail feathers and thin claws,0.27273,0.16514,0.0,0.0,0.25884,0.11397,0.0
+Purple_Finch_0032_27305,this colorful bird has red wingbars which carry through to the belly and breast red and black coverts and secondaries and also has a variegated red crown with black eyerings,0.51585,0.34703,0.20263,0.13139,0.41286,0.24861,0.00918
+Red_Breasted_Merganser_0040_79207,a long orange billed bird with a long neck and gray primaries,0.66667,0.55048,0.3928,5e-05,0.47214,0.2987,0.22274
+Clark_Nutcracker_0063_84869,this is a brown bird with black wings and a pointy black beak,0.92308,0.62017,0.327,4e-05,0.64465,0.35346,0.24329
+Rose_Breasted_Grosbeak_0019_39274,a small bird with a vibrant red belly surrounded by white breasts and black covering the majority of its body,0.6183,0.43096,0.3088,0.23959,0.54464,0.35284,0.17824
+American_Goldfinch_0014_32154,a small bird with mostly yellow coloring except for a black crown and black with a little bit of white wings and rectrices,0.65217,0.48698,0.28267,0.18332,0.46251,0.29706,0.06551
+Clay_Colored_Sparrow_0043_110685,this small bird has a gray belly and thigh his tail is brown and his wings and head on brown with flecks of lighter brown he has a gray eyebrow,0.66667,0.45486,0.33306,0.25312,0.4058,0.29585,0.00249
+Clay_Colored_Sparrow_0098_110735,this petite bird stands with a clown face masking four different colors while having an all brown backside and an all white underside,0.30435,0.11762,0.0,0.0,0.37391,0.22053,0.00573
+Anna_Hummingbird_0118_55773,the bird has sharp pointed beak and brown tarsus and feet it has small beak when compared to its body,0.6,0.30779,0.0,0.0,0.32725,0.18208,0.02721
+Ruby_Throated_Hummingbird_0042_57431,this small bird has a dark green crown a throat that is dark orange and a white breast with a spotted brown belly,0.79715,0.54676,0.40259,0.2781,0.51915,0.39256,0.28512
+Blue_Jay_0027_63133,the bird has long wingbars that are brown as well as curved feet,0.53846,0.29957,0.0,0.0,0.32232,0.15712,0.01518
+Black_Tern_0053_143882,a bird with dark brown feathers that has a large torso and very large feet attached to it's tarsus,0.47368,0.28098,0.16684,2e-05,0.32344,0.14764,0.02847
+Ivory_Gull_0067_49659,a white bird with black specks a black bill and a black eyering,0.76923,0.62017,0.47161,0.32003,0.61538,0.32528,0.06301
+Eastern_Towhee_0002_22318,the bird has skinny thighs as well as a curved black bill,0.5,0.36927,0.23891,4e-05,0.44721,0.16924,0.00374
+Chuck_Will_Widow_0050_22750,the crown is spotted the breast and wings have dark brown circles,0.58333,0.23028,0.0,0.0,0.26407,0.15473,0.0378
+Brewer_Blackbird_0139_2567,a sleek bird that is completely black with a strong luster to the feathers creating an illusion of metallic to the color,0.55524,0.37205,0.28907,0.21703,0.4022,0.24586,0.04008
+Horned_Lark_0059_74144,the body is brown the belly is white and the throat is yellow,0.69231,0.53709,0.2971,4e-05,0.62336,0.26842,0.63397
+Hooded_Warbler_0041_164807,the bird has a yellow breast and belly ass well as a black throat,0.78571,0.60219,0.44923,0.3013,0.59658,0.356,0.23858
+Cliff_Swallow_0005_133696,a medium sized bird with a cream belly and a large stout bill,0.61538,0.45291,0.26518,4e-05,0.48349,0.15405,0.02266
+Blue_Grosbeak_0043_37200,the bird has various shades of blue and a short blue bill,0.83333,0.61546,0.33584,5e-05,0.52586,0.23216,0.34412
+Laysan_Albatross_0040_472,a bird with a long neck and narrow flat bill and black feathers,0.76923,0.56614,0.3877,5e-05,0.48349,0.25668,0.0632
+Pileated_Woodpecker_0088_180054,the crown of the bird is red while the face of the bird is black and white striped,0.61111,0.3792,0.20791,3e-05,0.30808,0.28646,0.25079
+White_Eyed_Vireo_0050_158829,the bird has a gray head with a yellow belly and chest,0.91667,0.8165,0.73681,0.68659,0.53824,0.25582,0.20516
+Great_Grey_Shrike_0070_106547,a gray bird with black wings and beak,0.60653,0.56154,0.50332,0.46412,0.50354,0.27574,0.3791
+Boat_Tailed_Grackle_0085_33384,this fierce looking bird has a black body with chocolate brown feathers,0.66667,0.55048,0.3928,5e-05,0.52586,0.27328,0.07786
+Mockingbird_0057_79643,short bird with green feathers long tail feathers and thin claws,0.72727,0.38139,0.0,0.0,0.31322,0.20483,0.04736
+Rock_Wren_0021_189175,the medium sized bird has a large head and is predominately brown brown wings legs tail feet body and beak,0.75,0.28098,0.16369,2e-05,0.3927,0.26559,0.04119
+Florida_Jay_0093_64675,a bird with iridescent blue neck secondaries and inner and outer rectrices,0.66667,0.4264,0.26295,4e-05,0.41667,0.18251,0.45222
+Least_Flycatcher_0026_30434,this bird has a white belly and green wings and has a yellow face,0.85714,0.77033,0.66697,0.57312,0.62635,0.26609,0.08123
+Worm_Eating_Warbler_0057_176006,a small mostly yellow bird with black stripes on its head and wings,0.84615,0.59377,0.40021,0.28296,0.53431,0.28865,0.50556
+Nashville_Warbler_0102_167195,this little bird is mostly yellow with gray back and wings,0.81818,0.28604,0.0,0.0,0.43008,0.27451,0.18944
+Carolina_Wren_0043_186286,a small bird with white belly and breast brown wings the bill is short and pointed and the head is small compared to the body and gray tarsus and feet,0.7,0.4913,0.35062,0.23771,0.55383,0.30628,0.13764
+Cliff_Swallow_0065_133858,a small bird that has an orange belly orange throat and black wings and crown,0.86667,0.55635,0.0,0.0,0.43049,0.2676,0.15283
+Black_Tern_0020_144163,the bird is black with a thick black beak and black feet and tarsals,0.78571,0.60219,0.39244,0.27226,0.46803,0.242,0.11418
+Sage_Thrasher_0096_155449,the bird has grayish brown throat with brown and black wingbars and brown crown,0.71429,0.52414,0.28395,4e-05,0.527,0.20608,0.07009
+Horned_Lark_0133_73882,the bird has a black throat tan wings and a small gray bill,1.0,0.70711,0.51471,0.34172,0.61538,0.32528,0.22288
+Common_Tern_0098_148785,a small white bird with a long bill and a black crown,0.91667,0.76376,0.55934,0.37342,0.53109,0.2912,0.25279
+Pine_Warbler_0102_171147,this colorful bird is had a yellow breast and belly light gray wings wing white wing bars grayish feet and tarus and a gray beak,0.6,0.35355,0.0,0.0,0.43622,0.26047,0.01937
+Tennessee_Warbler_0023_174977,this small yellow bird has a gray bill and a white belly,1.0,0.90453,0.74235,0.5491,0.65411,0.34506,0.95624
+Cedar_Waxwing_0101_179707,a distinct brown bird with yellow tipped rectrices and a black cheek pattern,0.61538,0.39223,0.0,0.0,0.44526,0.20957,0.00926
+Cerulean_Warbler_0039_163420,this bird is a two tone blue color with gray streaked wings,0.66667,0.34816,0.22971,3e-05,0.44721,0.18384,0.19403
+Western_Wood_Pewee_0016_98082,this is a brown bird with a gray belly and a brown crest on its head,0.75,0.5,0.0,0.0,0.47235,0.2057,0.16078
+Bronzed_Cowbird_0074_24045,the bird is black with a thick belly and the eye is red,0.85473,0.51363,0.0,0.0,0.45739,0.28991,0.44998
+Boat_Tailed_Grackle_0028_33777,the black head is small compared to the black body the legs and beak are black and the black feathers all over the bird have a blue and purple sheen,0.56667,0.27957,0.0,0.0,0.25041,0.26873,0.00581
+Slaty_Backed_Gull_0038_796044,this brown and white bird has a large wingspan and an orange bill,0.76923,0.66986,0.49648,6e-05,0.4787,0.2121,0.08732
+Tennessee_Warbler_0019_174786,a small gray plain bird with a small pointed bill,0.63339,0.43708,0.27853,4e-05,0.42479,0.26861,0.00946
+Frigatebird_0114_42807,a big bird with a white underbelly and black wings,0.8,0.59628,0.44629,0.33569,0.53666,0.28961,0.00835
+Louisiana_Waterthrush_0045_795274,a small brown bird with a white underbelly and a short beak,0.75,0.6396,0.49695,0.34172,0.5,0.19753,0.06912
+American_Goldfinch_0121_32725,small bird with a bright yellow body its wings tail and head are marked black and white,0.70588,0.42008,0.22744,3e-05,0.44249,0.36445,0.10159
+Green_Kingfisher_0011_71183,a medium size bird with a greenish iridescent hue all over its body except for a white ring around its throat from which protrudes an extra long bill,0.43344,0.23593,0.12289,2e-05,0.30039,0.16341,0.02354
+Rusty_Blackbird_0032_6611,this larger black bird has a black body wings eyes and beak,0.83333,0.55048,0.0,0.0,0.43822,0.24657,0.20103
+Chuck_Will_Widow_0043_797001,this puffy bird has a patterned golden brown and white breast and belly,0.69231,0.41603,0.25058,4e-05,0.4415,0.22571,0.1192
+Indigo_Bunting_0034_12464,a small bright blue bird with a small pointed gray beak and dark gray wings and tail dark gray tarsus and feet,0.63636,0.52223,0.30101,3e-05,0.44021,0.28528,0.25003
+Pacific_Loon_0006_75386,the bird has beam smaller when compared to its body size it has a white eye ring and the whole body is covered in brown,0.44,0.2708,0.18544,2e-05,0.33486,0.16711,0.00348
+Seaside_Sparrow_0050_796508,the bird has an orange eyebrow white eyering white black and orange across its primaries and secondaries and a small pointed bill,0.63636,0.4264,0.26295,3e-05,0.38986,0.20461,0.01802
+Scott_Oriole_0045_92237,this bird has brown all over its body but its yellow belly and breast is very distinct,0.70588,0.46967,0.35335,4e-05,0.45963,0.31286,0.18803
+White_Throated_Sparrow_0128_128956,the bird has a small eyering that is black as well as beady,0.61538,0.39223,0.24093,3e-05,0.39061,0.18752,0.00538
+Yellow_Throated_Vireo_0006_159693,this is a grayish yellow bird with gray wings and a gray bill,0.92308,0.7338,0.46089,6e-05,0.45739,0.28513,0.60919
+Scarlet_Tanager_0042_138287,the bird is red with black wings and a small beak,0.9131,0.8167,0.69683,0.58342,0.69024,0.32874,1.98117
+Vermilion_Flycatcher_0007_42214,a beautiful bright red bird with brown wings and tail small brown beak and brown cheek patch,0.76471,0.48885,0.25162,3e-05,0.47816,0.23678,0.31675
+Frigatebird_0049_43044,this bird is all black with a long and pointy beak that curves downwards,0.78571,0.65044,0.52051,0.33649,0.70205,0.38835,0.15695
+Pomarine_Jaeger_0060_795756,the bird has a gray head and white mixed in the gray,0.66667,0.49237,0.28942,4e-05,0.42462,0.24159,0.04183
+Philadelphia_Vireo_0001_156554,the bird has a small bill and a small black eyering,0.81818,0.6396,0.44964,0.3265,0.43008,0.19795,0.02269
+Baird_Sparrow_0034_794589,the bird has a small bill that is orange and black as well,0.76923,0.56614,0.3877,0.27629,0.3526,0.20718,0.01261
+Northern_Waterthrush_0055_177114,this bird has an all brown back and wings but a streaked breast belly and abdomen and a small thin bill,0.66667,0.44721,0.31608,4e-05,0.47904,0.27582,0.03981
+Yellow_Billed_Cuckoo_0038_26912,this small bird has green tail feathers a white breast gray bill and brown back,0.86667,0.55635,0.0,0.0,0.52912,0.2918,0.23845
+Ovenbird_0046_92821,a small greenish brown bird with white eyebrow throat breast and belly and a black eye,0.75,0.59161,0.2924,4e-05,0.47235,0.28191,0.4395
+Caspian_Tern_0123_145774,this bird has very long wings a sharp red beak and red feet,0.69231,0.53709,0.37432,5e-05,0.45739,0.21811,0.1816
+Ring_Billed_Gull_0114_50214,the bird has a long throat that is white and a white breast,0.84615,0.70256,0.44771,5e-05,0.4415,0.27059,0.30436
+Prairie_Warbler_0025_165306,small bird with a black short beak with yellow and gray feathers along its body,0.73333,0.45774,0.31825,0.22766,0.45944,0.25188,0.18532
+Nighthawk_0032_795333,a larger sized bird with a cream underbelly and very large and stout bill,0.57143,0.36314,0.22232,3e-05,0.44743,0.17404,0.02684
+Gray_Crowned_Rosy_Finch_0074_27156,a small bird with a gray throat and a black and tan body,0.92308,0.67937,0.43781,0.30266,0.49364,0.22138,0.21647
+Mallard_0014_76166,this large bird has a very large bill a white crown and a spotted back,0.86667,0.55635,0.28768,4e-05,0.52912,0.27144,0.06573
+Least_Tern_0036_153658,a bird with pointed black tipped beak black crown and all white body,0.76923,0.50637,0.35991,5e-05,0.43396,0.25713,0.09696
+Red_Headed_Woodpecker_0052_182702,the head of the bird is red with a white body and a black wings,0.86667,0.65828,0.40548,5e-05,0.41638,0.37415,0.80443
+Swainson_Warbler_0024_794885,the small bird has a gray body with small round black eyes,0.66667,0.49237,0.36464,5e-05,0.33333,0.1453,0.03552
+Prairie_Warbler_0082_172783,the bird has two long and large wingbars that are black,0.72727,0.53936,0.40134,5e-05,0.45455,0.21861,0.04152
+Geococcyx_0038_104266,black and gray tail feathers with multi coloring on the head and feathers,0.61538,0.0,0.0,0.0,0.23349,0.08276,0.01392
+Belted_Kingfisher_0024_70538,with a long distinctive beak and fluffy feathers covering its body this bird also has large distinctive feathers on its wings,0.61905,0.3934,0.0,0.0,0.40364,0.24983,0.02795
+Red_Winged_Blackbird_0091_4096,this bird has a black belly breast and head black wings with an orange above white wingbar and black tarsus and feet,0.68182,0.47673,0.32425,0.20581,0.48675,0.27195,0.165
+European_Goldfinch_0046_33307,small gray bird with black white yellow and gray wings red black and white head and short beak,0.84085,0.52984,0.32139,0.2139,0.54222,0.29585,0.49882
+Orchard_Oriole_0019_91338,this small bird has a black head brown body and long black tail with short black legs,0.88235,0.66421,0.49,0.30277,0.48751,0.2526,0.14139
+Brandt_Cormorant_0038_23110,this medium sized bird has dark feathers long wings a long beak and a long curved neck,0.82353,0.45374,0.0,0.0,0.56943,0.28407,0.57809
+Rufous_Hummingbird_0095_60360,a bird with a long pointed bill white eye ring brown throat separated by a white stripe into a brown belly,0.47619,0.30861,0.21562,3e-05,0.36593,0.21269,0.01666
+Red_Winged_Blackbird_0060_4688,this bird is all black with red coverts and a pointy beak,0.75,0.58387,0.40853,5e-05,0.75,0.33047,0.20554
+Ovenbird_0124_93103,a bird with a short bill and light coloring on its breast and stomach,0.78571,0.65044,0.47292,0.31314,0.42146,0.26693,0.07086
+American_Crow_0025_25522,this all black bird has white eyes and thick bill at its base tapering out to a point,0.61111,0.3792,0.20791,3e-05,0.41497,0.28783,0.09931
+Mourning_Warbler_0062_166531,the bird has a small eyering that is black and round,0.63636,0.50452,0.38387,0.28998,0.3961,0.18197,0.01111
+Horned_Grebe_0019_34811,a medium bird with red eyes and brown feathers,0.89484,0.70743,0.50391,0.37167,0.38077,0.15881,0.23574
+Winter_Wren_0051_189990,the crown is spotted the breast and wings have dark brown circles,0.58333,0.23028,0.0,0.0,0.21786,0.15658,0.04724
+Warbling_Vireo_0076_158500,a puffy bird with a yellow throat that turns into a pale green belly,0.64286,0.31449,0.20199,3e-05,0.44743,0.21088,0.11114
+Mallard_0141_76977,this bird has a unique dirty aqua color scattered throughout its feathers standing at a medium size with black tail feathers and wing tips,0.58333,0.39009,0.2748,0.1773,0.36989,0.15941,0.02977
+Horned_Grebe_0102_34448,a bird with a flat beak and fluffy brown feathers the belly is white,0.92857,0.26726,0.0,0.0,0.4094,0.22615,0.11927
+White_Necked_Raven_0026_797357,the bird has sharp and pointed beak the body is fully covered in black,0.64286,0.22237,0.0,0.0,0.34366,0.20465,0.02153
+Rusty_Blackbird_0086_6658,this bird has a white underside the rest is gray,0.8,0.59628,0.44629,0.33569,0.53136,0.23521,0.0061
+Crested_Auklet_0001_794941,the bird is gray and black with a bright orange beak,0.90909,0.79772,0.59639,0.40353,0.4926,0.2787,0.53313
+White_Pelican_0024_96554,this large water bird has a completely white body and an overly large disproportional orange bill,0.875,0.72457,0.53133,0.32775,0.73317,0.37323,0.31176
+Least_Flycatcher_0063_30190,this small bird has a yellow belly short beak and white superciliary,0.91667,0.57735,0.32183,4e-05,0.53109,0.23871,0.02998
+Pacific_Loon_0034_75438,the bird with head and beak proportional to its body with throat breast and belly in black,0.76471,0.48885,0.0,0.0,0.38924,0.20819,0.05174
+Savannah_Sparrow_0137_119757,a bird with a rotund body and short neck white and brown striped breast and primaries and yellow eyebrows,0.63158,0.32444,0.18363,2e-05,0.47078,0.23526,0.05195
+Magnolia_Warbler_0137_165507,this bird has a yellow belly black feathers white crown and a small black beak,0.93333,0.8165,0.6353,0.50317,0.66667,0.31551,0.52925
+Pacific_Loon_0066_75547,dark colored water bird with light gray or white belly and undertail coverts also has pointed bill and lighter eyering,0.5,0.22942,0.0,0.0,0.30912,0.19048,0.01616
+Ringed_Kingfisher_0077_72872,this bird has a large head for its body with feathers that swoop back like a mo hawk and a large prominent beak,0.53426,0.35762,0.27755,0.20814,0.45227,0.22116,0.01944
+Magnolia_Warbler_0030_165782,yellow crown and breast and flank gray wings and brown on top,0.58333,0.46057,0.0,0.0,0.37195,0.20407,0.14586
+Pied_Billed_Grebe_0063_35529,this bird has a black body with a white throat and beak,0.75,0.52223,0.37924,5e-05,0.47214,0.2529,0.00336
+Cape_Glossy_Starling_0088_129437,the bird is blue and green with an orange eyering and thick black tarsals,0.78571,0.49169,0.2721,4e-05,0.51549,0.33601,0.53589
+Golden_Winged_Warbler_0054_794847,the bird has a gray body and a yellow head with black cheek patches,0.92857,0.75593,0.52276,0.33758,0.522,0.25513,0.46279
+Clark_Nutcracker_0098_85105,this bird is bigger than most small sized birds and has large black and white wings that are attached to its solid pale gray body,0.56,0.45826,0.33178,0.20185,0.46168,0.36895,0.00816
+Laysan_Albatross_0073_927,this bird is mostly gray with a hooked bill,0.5573,0.31596,0.0,0.0,0.46423,0.24047,0.00992
+Blue_Winged_Warbler_0035_161741,the bird has a small eyering that is black and round,0.81818,0.49543,0.30101,4e-05,0.48031,0.21036,0.0194
+Fish_Crow_0069_26008,a medium sized bird with a short stout bill that is pointed,0.91667,0.57735,0.40548,5e-05,0.5,0.25857,0.13885
+Nighthawk_0061_82509,the bird has white legs and brown and light brown speckled feathers with a dark spot on the top of his head,0.45455,0.32898,0.0,0.0,0.34725,0.21442,0.0674
+Orange_Crowned_Warbler_0087_168439,this green colorful bird is a sight to see,0.59656,0.25832,0.0,0.0,0.37139,0.16498,0.05645
+Rock_Wren_0003_189167,the bird is brown with a white belly and black tarsals,0.83009,0.7284,0.54456,0.36846,0.44908,0.22073,0.09412
+Green_Kingfisher_0099_70942,the neck of the bird is white while the body is gray and the breast is white,0.41176,0.22687,0.0,0.0,0.26265,0.15093,0.03409
+Yellow_Warbler_0004_176947,this bird has a yellow breast and belly with green to black coloration on head back and wings and a short thin beak,0.73913,0.48495,0.35515,0.25871,0.46256,0.31422,0.0817
+American_Three_Toed_Woodpecker_0039_796168,a bird with small flat and wide bill and speckled black and white plumage across its body,0.70588,0.46967,0.30868,0.21409,0.43598,0.23079,0.05304
+Cactus_Wren_0025_185696,this bird has brown gray feathers and a long flat beak,0.83009,0.55062,0.31332,4e-05,0.54814,0.25603,0.11886
+Cardinal_0104_17122,a brightly red colored bird with a sharp pointed crown and a black superciliary,0.78571,0.60219,0.49444,6e-05,0.50103,0.21878,0.16091
+Dark_Eyed_Junco_0062_68198,the bird is brown with a thick bill and yellow tarsals and feet,0.61538,0.39223,0.0,0.0,0.42312,0.1465,0.01463
+Bronzed_Cowbird_0029_796256,a medium sized bird that is entirely black from beak to tail,0.5,0.0,0.0,0.0,0.33333,0.2107,0.01075
+California_Gull_0135_41383,a white bird with gray wings and a rounded yellow and orange beak,0.92308,0.78446,0.69497,0.64006,0.80581,0.46969,0.40228
+Lincoln_Sparrow_0022_117759,a baby brown and black varigated bird with a large mouth,0.63636,0.43693,0.27682,4e-05,0.4105,0.26537,0.03461
+Philadelphia_Vireo_0047_156521,with soft earthy toned feathers and beady eyes this bird also sports a short straight beak,0.4375,0.24152,0.0,0.0,0.39852,0.20831,0.0055
+Palm_Warbler_0118_170081,the bird has a small bill as well as skinny thighs,0.49805,0.42651,0.33296,0.25477,0.3284,0.16969,0.00609
+Red_Legged_Kittiwake_0016_795460,this is a white bird with a black head and orange beak,0.83333,0.47673,0.0,0.0,0.5,0.26502,0.74291
+Red_Breasted_Merganser_0032_79280,the bird has a black head an a white neck with a long slender bill,0.8,0.71714,0.58265,0.42611,0.50975,0.32814,0.2444
+Red_Faced_Cormorant_0034_23425,the bird is black with a thick belly and the eye is red,0.84615,0.53109,0.42529,0.29615,0.45924,0.24952,0.4245
+Savannah_Sparrow_0033_118871,this smaller bird has a light brown belly and breast with brown crown and white wingbars,0.8125,0.57009,0.28527,4e-05,0.61307,0.3136,0.07363
+Least_Flycatcher_0010_30149,a small bird with a fringed crown white wingbars and a small brown bill,0.85714,0.57417,0.38017,5e-05,0.59658,0.22708,0.05632
+Black_Billed_Cuckoo_0066_26303,this small bird has a white belly with black spots striped wings a black malar stripe and a long beak,0.8,0.58038,0.38291,4e-05,0.53483,0.32018,0.02348
+Bay_Breasted_Warbler_0105_797143,the creek patch on this bird is brown the crown is black and there is a necklace of gray surrounding its neck,0.36364,0.29424,0.20534,3e-05,0.37271,0.20904,0.01417
+Boat_Tailed_Grackle_0100_33985,the bird has a blue crown and a small blue bill,0.81818,0.57208,0.41741,0.30878,0.63636,0.23603,0.00798
+Purple_Finch_0088_28076,this bird has a wide short and pointed beak and it's head is a dark red and it's body and wings are brown with some maroon colors in it,0.62069,0.33292,0.20174,2e-05,0.41622,0.31404,0.00977
+Vesper_Sparrow_0002_125454,brown and white spotted feathered bird with large flat beak,0.5429,0.40466,0.26458,4e-05,0.36925,0.23045,0.04357
+Yellow_Headed_Blackbird_0056_8455,this bird has a bright orange breast and head it's wings are black and there are white wingbars,0.77778,0.56592,0.39159,0.25154,0.48413,0.27577,0.08799
+Bronzed_Cowbird_0044_24145,a blue backed bird with black wing bard and a black nape and white belly with blue crown,0.66667,0.39606,0.0,0.0,0.45185,0.221,0.00993
+Common_Tern_0043_147753,this white bird has a black nape and head and a long dark red beak,0.93333,0.8165,0.6353,0.45467,0.62457,0.32616,0.26745
+Bohemian_Waxwing_0113_177823,a mostly white bird with a mohawk and black feathers like a mask,0.61538,0.39223,0.24093,3e-05,0.42312,0.14332,0.00142
+Bay_Breasted_Warbler_0097_159974,a bird with a white breast rust throat and crown and stone brown wings,0.79805,0.58561,0.37614,0.25906,0.44387,0.24609,0.03648
+Black_And_White_Warbler_0102_160073,a bird has a white belly white secondaries and a bill that is short and sharp,0.8125,0.69821,0.47097,5e-05,0.47235,0.23619,0.11007
+Northern_Fulmar_0066_43714,this larger bird is duck like and has a black and white body on which the black is mostly from the beginning of the wings on back throughout hthe rest of his body because the breast neck and throat are white with the exception of a brown cheeck patch and his bill is yellow and long,0.55357,0.28376,0.11424,1e-05,0.35737,0.2404,0.0
+Ring_Billed_Gull_0055_51156,the bird has a white head and yellow beak with orange webbed feet,0.92308,0.67937,0.50116,0.33495,0.48349,0.3138,0.622
+Acadian_Flycatcher_0068_795590,this is a little gray bird with dark brown wings and a small beak,1.0,0.7338,0.44771,5e-05,0.46112,0.25085,0.38306
+Blue_Jay_0038_62784,these bird is light blue with some white feathers with a small beak,0.69231,0.41603,0.0,0.0,0.48349,0.25545,0.41955
+Harris_Sparrow_0025_116648,this small brown bird has a short black beak and smooth feathers,0.83333,0.61546,0.33584,5e-05,0.53109,0.27045,0.08555
+Green_Violetear_0030_795736,a small bright blue and green bird with purple around its eyes and a long thin beak,0.88741,0.60503,0.28443,4e-05,0.5253,0.28331,0.53583
+Purple_Finch_0036_27641,the bird has red and brown feathers and flat beak,0.65498,0.34521,0.0,0.0,0.38608,0.21309,0.16374
+Common_Yellowthroat_0087_190414,small bird with yellow body feathers black wings and a small orange beak,0.92308,0.5547,0.30356,4e-05,0.45571,0.26445,0.23457
+Bank_Swallow_0068_129806,the bird has sharp and curved tip beak and the whole bird is black in color,0.6875,0.5244,0.26982,4e-05,0.375,0.19867,0.02558
+Pacific_Loon_0021_75859,the bird in the water has a dark gray head with a white belly and layers of gray feathers,0.78947,0.41885,0.21772,3e-05,0.43616,0.21588,0.00927
+Cactus_Wren_0060_185950,this bird has a long pointy beak and long tail and long legs with brown and white spotted feathers,0.84211,0.71737,0.59618,0.50728,0.5804,0.43679,0.68972
+Shiny_Cowbird_0069_24351,the bird has small beak when compared to its body with its crown in brown and the rest of the body is covered in black,0.6,0.27386,0.0,0.0,0.23084,0.2329,0.00966
+Palm_Warbler_0061_169954,this bird has a yellow breast and white belly the crown and wings are brown and it has white wingbars,0.75,0.52566,0.39452,0.29154,0.5568,0.39832,0.26868
+Blue_Winged_Warbler_0077_162021,a small bird with a gray nape and crown with a black beak and black primary and secondary wing feather colors,0.42857,0.35857,0.23831,3e-05,0.44619,0.19533,0.00102
+House_Wren_0134_188077,these bird is small and greenish yellow with stripes on its head with a tiny beak,0.625,0.28868,0.0,0.0,0.36659,0.22406,0.03628
+Canada_Warbler_0048_162326,small yellow bird mostly yellow in color but has some gray on its head and back very big eyes small beak long legs with medium size feet and pretty long tail feathers,0.53125,0.26182,0.16595,2e-05,0.32745,0.25434,0.00506
+Northern_Fulmar_0023_43809,the bird has a black crown and a long black bill that is curved,0.85714,0.57417,0.38017,5e-05,0.46803,0.26126,0.0239
+Rhinoceros_Auklet_0029_797520,the bird has a thick brown head and a short bill,0.90909,0.73855,0.56652,7e-05,0.51768,0.34694,0.111
+American_Crow_0081_25837,medium to large sized birds that is completely black all over its body,0.69231,0.0,0.0,0.0,0.22565,0.12237,0.22381
+Belted_Kingfisher_0075_70873,a small bird with a black head blending into a dark gray and white over the wings and white on the breast and belly,0.66667,0.45044,0.26422,3e-05,0.46212,0.24455,0.02561
+Mangrove_Cuckoo_0006_794626,a small bird wiwth a white belly and a gray topside with a small orange beak,0.8125,0.69821,0.47097,5e-05,0.51915,0.3278,0.19711
+Barn_Swallow_0064_132688,medium sized black bird with light colored tan feathers on its body with spots of white,0.625,0.28868,0.0,0.0,0.29327,0.22672,0.05266
+Field_Sparrow_0127_114087,this bird has a white belly breast and neck with a light rust colored crown and cheek patch,0.77778,0.56592,0.34209,0.22729,0.56221,0.32043,0.08061
+Pileated_Woodpecker_0087_179959,this small bird has a white belly with black spots striped wings a black malar stripe and a long beak,0.75,0.48666,0.29744,4e-05,0.5152,0.26961,0.04029
+Geococcyx_0010_104197,a bird with a long neck and long beak with dark brown and white plumage,0.86667,0.70373,0.57537,0.42211,0.63763,0.25141,0.2727
+Wilson_Warbler_0065_175924,this colorful little bird has a bright yellow round body light brown wings and wingbars black crown and short beak,0.65,0.48936,0.37614,0.28129,0.58906,0.30718,0.13393
+Scissor_Tailed_Flycatcher_0068_41835,this bird has a yellow abdomen a white belly and head a gray back and grayish black wings,0.83333,0.66421,0.47957,0.34824,0.52137,0.24686,0.1033
+Tree_Swallow_0064_136322,this bird has a gray head with a black outline while the rest of the bird is primarily blue,0.73684,0.63981,0.45839,0.33125,0.43616,0.20267,0.22051
+Rufous_Hummingbird_0024_59636,this colorful bird with sharp pointed beak purple and browinish crown brown and white wingbars grayish belly,0.61009,0.37922,0.20831,3e-05,0.45963,0.21962,0.01123
+White_Necked_Raven_0044_797348,this bird appears nearly all black with some tan on its beak,0.66667,0.49237,0.0,0.0,0.64211,0.39818,0.10046
+Horned_Puffin_0001_100973,large white bird with black tipped wings long neck and expandable orange throat with orange beak and orange eye patch,0.6,0.43529,0.31608,0.2076,0.37195,0.2361,0.0919
+Cedar_Waxwing_0029_179569,a small yet large bird with shiny dull and bright colored feathers,0.58333,0.23028,0.0,0.0,0.31771,0.16551,0.01577
+Brown_Thrasher_0105_155187,a medium bird with black white brown and gray feathers,0.74082,0.55217,0.3045,4e-05,0.44021,0.22443,0.23137
+Lazuli_Bunting_0034_14864,this is a blue bird with gray wings and a white beak,1.0,0.79772,0.50301,6e-05,0.57911,0.28131,1.57689
+Pied_Billed_Grebe_0120_35764,a large bird has a white belly long tarsus and webbed black feet,0.69231,0.58835,0.53986,0.46611,0.57315,0.29777,0.20511
+Yellow_Headed_Blackbird_0070_8583,the bird has small head and beak when compared to its body with yellow throat breast and belly and black feet,0.73598,0.44804,0.21257,3e-05,0.46044,0.27505,0.06265
+Red_Headed_Woodpecker_0066_183322,a small bird with a white body that has black wings with a large white spot and a red head with a white and gray beak,0.69231,0.55192,0.42387,0.3157,0.55371,0.31881,0.26308
+Forsters_Tern_0075_152258,this bird is all white except for a black cap has a sharp orange bill and orange webbed feet tail is split into a v shape,0.53846,0.35949,0.17527,2e-05,0.47574,0.30154,0.02726
+White_Crowned_Sparrow_0119_126932,this is a multicolored bird with a brown black and white speckled bird with a gray belly,0.82353,0.68061,0.45249,5e-05,0.51165,0.27084,0.06688
+Nashville_Warbler_0081_167234,this small yellow bird with a gray head with a small beak and little black eyes,0.875,0.54006,0.34668,4e-05,0.56184,0.36782,0.35638
+White_Pelican_0026_95832,a large solid white bird with an oversized long orange bill,0.74708,0.58402,0.32587,4e-05,0.49479,0.27299,0.12829
+Northern_Waterthrush_0016_177345,the bird has sharp pointed beak and brown tarsus and feet it has small beak when compared to its body,0.65,0.32036,0.0,0.0,0.35939,0.20986,0.04492
+Grasshopper_Sparrow_0110_115644,this little bird brown and white its single white wingbar separating light brown and dark brown plumage mirrored by its spotted browns covering its white belly breast and body,0.44828,0.25306,0.0,0.0,0.30495,0.2675,0.00762
+Pileated_Woodpecker_0078_180236,this bird has a red feather crown and very long flat beak,0.83333,0.61546,0.42313,0.3029,0.52814,0.26745,0.37503
+Pomarine_Jaeger_0038_61446,the gray wings have a black outline the beak is short and black with a white speck and his head is black versus his white body,0.61538,0.4151,0.24306,3e-05,0.34029,0.19659,0.00845
+Anna_Hummingbird_0128_57047,a small bird with multi colors and a black beak,0.72387,0.46726,0.2912,4e-05,0.43365,0.22288,0.00274
+Horned_Puffin_0024_100620,the bird has head and beak proportional to its body it has brown body including its beak tarsus and feet,0.55,0.38044,0.20034,3e-05,0.38399,0.19381,0.04693
+Cardinal_0052_18334,this is a red bird with a yellow bill and a black eye,0.92308,0.87706,0.7045,0.61154,0.59739,0.29045,0.84716
+Red_Breasted_Merganser_0049_79432,a brown bird with a white breast and a orange mouth,0.81818,0.57208,0.3313,5e-05,0.5747,0.19314,0.04387
+Hooded_Merganser_0075_78977,this light brown bird has a very beautifully patterned head with a gray crown and cheek patches black throat and white superciliaries,0.68182,0.44137,0.21356,3e-05,0.46756,0.28508,0.02457
+Field_Sparrow_0066_114109,the bird has a small eyering that is black as well as skinny tarsus,0.78571,0.54973,0.3693,5e-05,0.28505,0.14943,0.02903
+Eared_Grebe_0051_34209,the bird has an eyering that is red and a small bill,1.0,0.60302,0.3313,4e-05,0.39714,0.18574,0.2827
+Herring_Gull_0114_46956,this is a gray bird with a black tail and a white belly,0.84615,0.70256,0.44771,5e-05,0.48349,0.29335,0.25633
+Lincoln_Sparrow_0044_117687,the bird is small with light to dark brown feathers and black eyes,0.76923,0.43853,0.0,0.0,0.41281,0.19637,0.12644
+Groove_Billed_Ani_0002_1670,the bird has a small eyering black breast and belly as well as small thighs,0.53333,0.43644,0.2447,3e-05,0.37771,0.19135,0.0052
+Glaucous_Winged_Gull_0045_44906,the yellow bill of the bird is curved with the orange feet are webbed,0.57143,0.20966,0.0,0.0,0.22372,0.24234,0.30881
+Red_Faced_Cormorant_0028_796322,a larger bird with coloring of a vivid green yellow blue and white with a long flat beak,0.66667,0.44281,0.23055,3e-05,0.47563,0.21783,0.12479
+Laysan_Albatross_0099_869,a gray bird with large and long wings flying in the sky,0.83333,0.27524,0.0,0.0,0.38608,0.19469,0.03477
+Seaside_Sparrow_0066_120791,this is a tiny bird with a brown and white head and body a blue belly long thin legs with claw like feet a brown tail with a white point and a very round head and thick neck,0.47368,0.29936,0.0,0.0,0.34415,0.26064,2e-05
+Olive_Sided_Flycatcher_0035_30799,this bird is completely black,0.19728,0.15596,0.12598,2e-05,0.43806,0.1733,0.00128
+Bobolink_0131_9578,this black bird has a black beak and white back with a white crown,1.0,0.67937,0.53583,0.40896,0.62404,0.25738,0.18413
+Magnolia_Warbler_0053_165682,a yellowish bird that appears to be wearing a black victorian necklace with black wings and a white strip on the crown and light stripe leadingto him dark eyes,0.48276,0.29361,0.21237,0.13854,0.31634,0.25924,0.00236
+Horned_Lark_0095_74640,the bird has a light tan belly with a yellow throat and black eye markings,0.93333,0.7746,0.68618,0.57286,0.50652,0.24418,0.39981
+Yellow_Billed_Cuckoo_0081_26429,this interesting bird has an orange belly and breast with white spots on the underside of its black tail,0.64913,0.41361,0.21214,3e-05,0.42021,0.249,0.07535
+Common_Yellowthroat_0069_190400,a small yellow bird with a black cheek patch and small yellow eyes,0.84615,0.75107,0.6353,0.52664,0.63468,0.32007,0.83708
+Western_Grebe_0001_36481,this bird has a long neck and red eyes,0.89484,0.77495,0.61297,0.51196,0.74277,0.36981,0.2627
+Ivory_Gull_0098_49810,this is a speckled brown bird with a sharp hooked bill,0.63636,0.50452,0.38387,5e-05,0.63636,0.23603,0.00624
+Artic_Tern_0133_141069,the orange colored feet and beak of this all white bird add a little flavor to its black hood,0.57895,0.31063,0.17838,2e-05,0.31154,0.31324,0.11781
+Baltimore_Oriole_0069_87839,this bird has an orange belly with black wings and a black head,1.0,0.86603,0.5892,7e-05,0.60621,0.36307,0.51908
+Nelson_Sharp_Tailed_Sparrow_0071_796946,there are two birds in this image the first is a water bird with a green black head a yellow bill with black markings and a black throat ringed at the base with white the second is a large gray bird in flight with a darker gray head and belly and an elongated peach bill,0.32727,0.23355,0.12721,1e-05,0.26479,0.19918,0.0
+American_Redstart_0045_102823,this colorful bird has an orange side wingbars and outer reticles with black crown nape and back,0.58824,0.38348,0.26966,0.19345,0.37097,0.22685,0.47481
+Evening_Grosbeak_0075_37302,a yellow and brown bird with a black eyering and a yellow nape with white on the coverts,0.94444,0.66667,0.38157,4e-05,0.5,0.24468,0.21805
+Ivory_Gull_0065_49566,a white sea bird with bright orange feet and black wing tips,0.75,0.45227,0.0,0.0,0.47843,0.23424,0.13305
+Heermann_Gull_0135_45283,this is a gray bird with black wings and a red beak,1.0,0.95346,0.6485,7e-05,0.61483,0.3371,0.6222
+Sayornis_0011_98610,the tail feathers are very long the belly is white and the wings are light brown,0.5625,0.19365,0.0,0.0,0.32447,0.21834,0.15536
+Henslow_Sparrow_0059_796569,this bird is white and brown with black stripes on the crown and red and black stripes on the covert feather,0.71429,0.46291,0.22426,3e-05,0.38365,0.23175,0.16976
+Elegant_Tern_0076_150519,the bird has a black head with an orange beck,0.8,0.66667,0.55032,0.46714,0.38608,0.1761,0.17759
+Gray_Kingbird_0038_70118,this bright yellow little bird shines with a bright yellow head musty brown wings and two twig like legs,0.36842,0.20233,0.0,0.0,0.36843,0.1592,0.00244
+Tennessee_Warbler_0095_174903,a small bird with a gray head and light underbelly,0.9,0.63246,0.53133,0.45499,0.48523,0.17681,0.01021
+Prairie_Warbler_0135_172745,this small yellow bird with a short beak has black striped feathers,1.0,0.73855,0.60201,0.39459,0.45522,0.24062,0.47107
+Cape_Glossy_Starling_0039_129469,this is a blue color bird with a pointed black beak that is slightly curved downward,0.75,0.3873,0.0,0.0,0.47235,0.22961,0.07402
+Field_Sparrow_0106_113350,the bird is brown with orange tarsals and a black beak,0.74708,0.58402,0.41057,0.29812,0.52393,0.21445,0.1543
+Black_Throated_Blue_Warbler_0043_161438,a blue bird with black eyerings and a white breast,0.81435,0.63982,0.45242,0.33077,0.53666,0.31236,0.74302
+Sooty_Albatross_0079_796389,bird with wide wingspan and very long downward curved beak,0.7,0.48305,0.0,0.0,0.40451,0.18199,0.1694
+Northern_Flicker_0011_28466,the bird has grayish brown throat with brown and black wingbars and brown crown,0.57143,0.36314,0.0,0.0,0.40885,0.18166,0.005
+Swainson_Warbler_0054_174689,this bird has a white throat breast and belly an orange beak and a brown head and wings,0.72222,0.58298,0.39943,5e-05,0.50473,0.27537,0.10412
+White_Throated_Sparrow_0119_128827,the bird has a small eyering that is black as well as beady,0.53846,0.42366,0.31956,0.23901,0.33842,0.14822,0.00891
+Orange_Crowned_Warbler_0001_167660,a small yellowish bird with long legs and a short beak,0.81818,0.57208,0.0,0.0,0.55137,0.25666,0.05867
+Spotted_Catbird_0036_19406,this pretty green white and tan bird has a blended green and tan speckled belly and sides while his primaries are green and brown his secondaries are bright green he has a short tail and a pretty tan bill,0.64103,0.41072,0.16582,2e-05,0.40228,0.28945,0.0254
+Artic_Tern_0012_143410,this very uniquely colorful bird has a black crown with very bright red bill and feet and a very silky smooth white feathers and body,0.72,0.57446,0.41551,0.31449,0.56744,0.3357,0.09091
+Summer_Tanager_0119_140617,this red bird has pronounced retries it's wing tips are dark brown as is its beak,0.5625,0.19365,0.0,0.0,0.29327,0.24247,0.14221
+European_Goldfinch_0006_794661,the bird has strong orange tarsals and a red crown with black eyebrows and a light brown body,0.66667,0.44281,0.23055,3e-05,0.44759,0.24759,0.078
+Cape_Glossy_Starling_0048_129397,a small bird with a black head and black nape with black covering the rest of its body bill is short and pointed and black tarsus and feet,0.57143,0.3253,0.23027,0.14866,0.39519,0.2377,0.00423
+Fox_Sparrow_0119_115512,this imposing bird is all black including its eyes feet and sharp pointed bill and it has longer tail feathers,0.4,0.1451,0.0,0.0,0.35939,0.14674,0.00204
+Pied_Kingfisher_0128_72775,the small black and white bird has a long bill,0.90484,0.79799,0.71146,0.61131,0.44721,0.32826,0.40662
+Gadwall_0034_31212,a gray breasted bird with orange crown and brown and black coverts,0.58333,0.46057,0.0,0.0,0.37935,0.21261,0.11208
+Harris_Sparrow_0052_116544,this small multicolored bird has a small flat bill and a small head compared to the rest of the body,0.71342,0.53454,0.24717,3e-05,0.42971,0.17879,0.05065
+Laysan_Albatross_0071_792,this black bird has a light yellow bill and long wings,0.74708,0.36937,0.2401,4e-05,0.44908,0.24217,0.01656
+Vesper_Sparrow_0070_125555,a brown bird with a cream colored belly,0.51547,0.38966,0.25909,4e-05,0.41216,0.17434,0.01332
+Gray_Kingbird_0040_70313,the bird is gray with long tarsals and a black beak,0.81818,0.57208,0.41741,0.30878,0.51768,0.27213,0.12359
+Red_Eyed_Vireo_0058_156965,the small bird has gray and yellow feather along with a brown cheek patch,0.64286,0.49725,0.27415,4e-05,0.38125,0.21523,0.14741
+Chipping_Sparrow_0001_108638,this light colored bird has a black superciliary and a rust colored crest,0.69231,0.53709,0.2971,4e-05,0.45924,0.18108,0.04088
+Bronzed_Cowbird_0092_796215,this very small bird is mostly colored various shades of brown darker on the wings than the breast and it has a small orange beak,0.64,0.3266,0.0,0.0,0.33267,0.17674,0.00617
+California_Gull_0055_41218,the bird has a white head and yellow beak with orange webbed feet,0.92308,0.83205,0.68018,0.50087,0.50763,0.3993,0.9484
+Tropical_Kingbird_0041_69954,a colorful bird with a yellow belly black cheeks white crown and brown wings,0.71429,0.46881,0.38017,0.31615,0.522,0.31361,0.30219
+Geococcyx_0084_104574,a bird with both long tail feathers and a long beak and ruffled brown and dark feather on its crown,0.63339,0.38835,0.19645,3e-05,0.3781,0.24392,0.03133
+Common_Tern_0049_149159,the orange colored feet and beak of this all white bird add a little flavor to its black hood,0.63158,0.32444,0.0,0.0,0.33627,0.28191,0.11021
+Brewer_Sparrow_0023_107489,medium sized brown bird with black spots under its belly and dark black and white feathers on it,0.66667,0.28006,0.16987,2e-05,0.32275,0.22427,0.14907
+White_Throated_Sparrow_0042_128899,plump bird with white belly feathers and a small black beak,1.0,0.70711,0.38157,5e-05,0.45455,0.34614,0.38593
+White_Breasted_Kingfisher_0062_73425,a long red beaked bird with a white breast and turquoise secondaries,0.83333,0.72822,0.64244,0.49269,0.49233,0.33096,0.46401
+Rufous_Hummingbird_0006_59621,slim bird with gray and orange feathers and a short bright orange beak,0.53846,0.3669,0.0,0.0,0.40291,0.14755,0.00077
+Barn_Swallow_0066_130214,a small bird with a gray neck and stomach while the rest of the bird is black,0.61009,0.46445,0.30044,4e-05,0.39397,0.2599,0.05569
+Caspian_Tern_0011_146058,the bird has red beak black crown and nape and rest of the body is covered in white it has sharp and pointed beak,0.625,0.32969,0.17032,2e-05,0.34018,0.18391,0.05379
+Seaside_Sparrow_0051_796522,this small bird has a light brown speckled appearance with some yellow on its eyebrow,0.8,0.58554,0.37503,5e-05,0.50652,0.26951,0.25916
+Brown_Creeper_0007_24902,a bird with a small downward curved thin bill white throat and breast and speckled brown and white body,0.89474,0.70504,0.55981,0.45763,0.63844,0.31399,0.4621
+Green_Jay_0086_65847,this magnificent creature has a yellow abdomen and belly with a black neck and superciliary with a blue crest and cheek patch,0.77273,0.6066,0.41906,0.29667,0.43339,0.25264,0.44475
+Bronzed_Cowbird_0027_24022,the bird has a large bill that is curved as well as orange and black,0.66667,0.37796,0.22232,3e-05,0.31771,0.23515,0.02232
+Brown_Pelican_0125_93461,this is a large gray bird with a long neck and beak,1.0,0.90453,0.68913,0.51931,0.73575,0.2921,0.57986
+White_Breasted_Kingfisher_0032_73248,this bird has a long red bill with a brown body a spot of white on the under belly and blue in the wings,0.79167,0.55658,0.46193,0.40965,0.5886,0.34157,0.28927
+Least_Auklet_0007_795123,this bird is predominately black with a white stripe beginning on its head and progressing down the side of it's body it has a bright red plume of feathers on top of it's head,0.52941,0.33511,0.15196,2e-05,0.37464,0.2546,0.01139
+Clark_Nutcracker_0060_84862,small to medium sized gray bird with black wings long beak and long tarsus,0.78571,0.54973,0.42274,0.28788,0.45522,0.29219,0.22329
+Olive_Sided_Flycatcher_0001_30669,the bird has a narrow pointed beak like the tip of a pencil and while most of its feathers are light brown or beige with white wingbars its secondaries are a deep chocolate brown,0.41176,0.27362,0.13275,2e-05,0.28368,0.24295,0.01494
+Yellow_Headed_Blackbird_0072_8606,this bird has a black belly and yellow breast and crown,1.0,0.94868,0.7937,0.65804,0.64512,0.31571,0.6949
+Brandt_Cormorant_0082_22978,this small compact bird is a tan color all around it's body with some darker specs in it's wings and the tail has black at the end,0.44444,0.29235,0.15065,2e-05,0.43728,0.16715,0.06116
+Boat_Tailed_Grackle_0067_34032,this rounded darkly colored bird has a distinctive bright eye color compared to the rest of its body,0.47298,0.22943,0.0,0.0,0.27664,0.16015,0.00787
+American_Pipit_0089_100260,medium to large white bird with brown and white wings long tarsus and medium beak,0.6,0.29277,0.0,0.0,0.40967,0.18807,0.07908
+Red_Bellied_Woodpecker_0009_180961,a small dull brown backed and yellow breasted bird with a brown head,0.61538,0.39223,0.24093,3e-05,0.3526,0.17293,0.00482
+Tree_Sparrow_0032_123489,the build of the bird is chubby,0.3227,0.17428,0.0,0.0,0.16245,0.0891,0.00038
+White_Breasted_Nuthatch_0065_85829,the bird is a nondescript gray with a black stripe extending from its back to its head,0.38824,0.30252,0.0,0.0,0.34155,0.16436,0.00198
+Eared_Grebe_0029_34258,a gray duck with some white feathers an orange eye and a long sharp beak,0.6,0.35857,0.0,0.0,0.32072,0.14293,0.05887
+Tree_Sparrow_0086_123751,this is a brown and white belly with black feet and a brown crown,1.0,0.83205,0.61337,0.38058,0.57143,0.28538,0.47772
+Olive_Sided_Flycatcher_0012_796876,a medium sized bird with a white belly and neck and dark wings tail and bill,0.6875,0.37081,0.21415,3e-05,0.47235,0.18701,0.00758
+Prairie_Warbler_0063_172682,a small bird has a striped crown light brown cheek patches and a striped back,0.66667,0.53452,0.35292,4e-05,0.49796,0.24598,0.07294
+Glaucous_Winged_Gull_0134_44743,this is a gray bird with a black tail and a white belly,0.69231,0.63549,0.41875,5e-05,0.51508,0.25402,0.1061
+Great_Crested_Flycatcher_0009_29831,the small bird has a long thin pointed beak green feathers on its back light gray belly and dark brown wings,0.73598,0.409,0.20004,3e-05,0.3856,0.25686,0.06544
+Yellow_Warbler_0097_176538,the bird has a skinny tarsus and brown crown that is small,0.83333,0.47673,0.35688,0.26658,0.5,0.18973,0.02051
+Rhinoceros_Auklet_0050_797534,a medium sized bird with gray primary and secondary colors with a solid white throat breast side and belly,0.57895,0.31063,0.0,0.0,0.39282,0.19108,0.02304
+Chuck_Will_Widow_0001_796975,this puffy bird has a patterned golden brown and white breast and belly,0.76923,0.43853,0.25954,4e-05,0.56407,0.21579,0.18022
+Artic_Tern_0090_143583,this white bird has a black nape and head and a long dark red beak,0.86667,0.70373,0.57537,0.46714,0.72361,0.40661,0.30294
+Olive_Sided_Flycatcher_0022_30551,this bird is brown over most of its body with some black wings and a gray brown breast and belly the throat is mostly white,0.68,0.41231,0.24542,3e-05,0.34626,0.32016,0.02118
+Bewick_Wren_0004_185202,a small bird with a gray underbelly and brown tones elsewhere,0.72727,0.60302,0.4949,0.35084,0.54545,0.22114,0.06751
+Baltimore_Oriole_0071_89611,a bird with a triangular bill black head and vivid orange breast belly and flank,0.8,0.71714,0.61916,0.44598,0.60697,0.32079,0.1804
+Pied_Kingfisher_0109_72082,a small sized bird that has a white belly and black wings that have white spots,0.75,0.54772,0.34995,0.23962,0.4399,0.39338,0.04466
+American_Crow_0124_25356,the bird has a small eyering that is black as well as skinny tarsus,0.57143,0.51355,0.40399,0.27825,0.46803,0.22068,0.02197
+Tree_Swallow_0015_134790,a small bird with a large black tail and a blue and white body,0.85714,0.67937,0.57721,0.47855,0.55455,0.32943,0.97028
+Florida_Jay_0037_64515,a small bird with a grayish brown back and wings and a white throat and breast and a small beak,0.55,0.34028,0.18598,2e-05,0.44387,0.23525,0.0051
+Yellow_Breasted_Chat_0106_22032,this bird has a white belly yellow breast and a gray head,1.0,0.6742,0.44964,6e-05,0.55708,0.29338,0.82021
+Brown_Pelican_0140_93438,this bird is brown and a orange bill it has tall wingbars and short brown feet,0.64585,0.34834,0.0,0.0,0.36659,0.17927,0.02244
+Scissor_Tailed_Flycatcher_0088_41700,this is a this is a grayish white bird with a small sharp black beak,0.66667,0.53452,0.35292,4e-05,0.53666,0.29455,0.03713
+Bewick_Wren_0010_185142,gray belly and brown wings and head with a pointy gray and brown beak,0.85714,0.44475,0.2545,3e-05,0.46112,0.2131,0.44783
+Pelagic_Cormorant_0038_23643,a very large bird with a long neck and is mostly black in color and a red part on his face,0.7619,0.58554,0.47662,0.36651,0.53087,0.29278,0.23264
+Kentucky_Warbler_0025_165304,this is a small yellow bird that has black stripes on its head,0.92308,0.7338,0.58069,0.37407,0.58591,0.30042,0.30261
+American_Crow_0093_25694,this larger black bird has a black body wings eyes and beak,0.91667,0.6455,0.43679,0.3102,0.53109,0.27677,0.0743
+Bewick_Wren_0039_184989,a small bird with a spotted underbelly and long orange legs,0.63636,0.50452,0.43942,0.32091,0.37423,0.19096,0.02076
+Tree_Sparrow_0046_125344,the bird has small beak when compared to its body with white belly brown crown and feet,0.72102,0.41226,0.22024,3e-05,0.42707,0.28606,0.06509
+Golden_Winged_Warbler_0014_164464,this small bird has a yellow crown and secondaries black superciliaries white cheek patches and a black throat,0.94444,0.8165,0.66318,0.55839,0.68927,0.41539,0.4798
+House_Sparrow_0046_112845,a small bird with white thighs tarsus and feet a white belly beige throat brown sides with dark gray beige and brown wings and a brown tail,0.59259,0.45291,0.34489,0.24181,0.49593,0.26214,0.01282
+Red_Breasted_Merganser_0075_79169,the bird has two large wingbars that are black and a long throat,0.76923,0.66986,0.54645,0.3574,0.56407,0.24182,0.21816
+Clark_Nutcracker_0026_84945,there is a small bird with a light brown belly dark brown wings and back and a pointed black beak,0.75,0.59604,0.38976,0.2889,0.56715,0.2684,0.05697
+Pileated_Woodpecker_0011_180519,the crown of the bird is red while the face of the bird is black and white striped,0.47298,0.32446,0.0,0.0,0.27664,0.29739,0.20408
+Yellow_Billed_Cuckoo_0002_26715,a medium bird with a white breast and belly and a brown nape back and wings,0.9375,0.82916,0.62619,0.48789,0.59255,0.3122,0.3905
+Nelson_Sharp_Tailed_Sparrow_0079_796934,the bird has a black eyering and a small bill,0.81435,0.57227,0.33334,5e-05,0.36925,0.19491,0.03588
+Bewick_Wren_0054_184902,the bird is plump and has a gray belly with an orange beak,0.76923,0.56614,0.30772,4e-05,0.48349,0.25797,0.01738
+Louisiana_Waterthrush_0020_795265,a petite bird whose brown feathers blend in with the rock it's standing on,0.57143,0.0,0.0,0.0,0.31202,0.14371,0.02858
+Yellow_Throated_Vireo_0017_794988,this bird has yellow feathers on the body and gray and brown wing feathers,0.64286,0.49725,0.34541,4e-05,0.40149,0.17351,0.34716
+Common_Raven_0002_102582,this bird is black with a red cheek patch and a long white and yellow beak,0.6875,0.47871,0.3199,4e-05,0.49194,0.23841,0.0292
+Green_Jay_0095_65881,a yellow green black and blue bird with a blue crown yellow belly and green wings and black cheek patches,0.85,0.76261,0.50559,5e-05,0.52586,0.35071,0.71021
+Whip_Poor_Will_0048_796417,this bird has a very large head and its feathers look to be very speckled with brown and black,0.63158,0.41885,0.314,0.20973,0.40353,0.23652,0.07885
+Song_Sparrow_0135_121261,this bird has a pronounced breast and has a beautiful brown and white patterned coloring,0.66667,0.53452,0.44465,5e-05,0.52912,0.30664,0.03803
+Black_Footed_Albatross_0060_796076,the bird has a thick brown head and a short bill,0.81818,0.49543,0.0,0.0,0.37423,0.20437,0.07296
+Rose_Breasted_Grosbeak_0001_39801,the bird has a red breast white belly and a tiny bill,1.0,0.90453,0.78886,0.57471,0.60697,0.36146,1.30641
+Northern_Fulmar_0047_43698,this is a bird with a wide pointed bill which has gray mottled feathers webbed feet and a black tip on he bill,0.5828,0.35612,0.22614,3e-05,0.4094,0.23739,0.05025
+Northern_Waterthrush_0066_177110,the bird has a small bill that is black and a small eyering,0.76923,0.56614,0.3877,0.27629,0.43396,0.24331,0.02202
+Forsters_Tern_0089_152372,this bird has a red head gray body feathers a short black beak,0.84615,0.53109,0.37153,0.2676,0.46154,0.22889,0.10258
+Chuck_Will_Widow_0006_796986,a small bird with a red beak and white and black feathers,0.83333,0.6742,0.0,0.0,0.41781,0.216,0.01648
+Hooded_Warbler_0135_164824,a yellow bird with a black and white wings with a black beak,0.84615,0.65044,0.53583,0.4635,0.59223,0.31638,0.93507
+European_Goldfinch_0107_794655,this bird has white wing bars a brownish gray body and a red throat and crown,0.6875,0.42817,0.29697,4e-05,0.56221,0.28336,0.13575
+Shiny_Cowbird_0076_24363,this small bird has black and blue feathers a black head and feet and a medium pointed black beak,0.78947,0.55409,0.0,0.0,0.45281,0.30487,0.3195
+American_Three_Toed_Woodpecker_0031_796172,this tree loving bird has a black body with gray and white striped wings a long pointy bill and a yellow crown,0.90909,0.85786,0.73972,0.59793,0.65076,0.35087,0.3001
+Vesper_Sparrow_0094_125602,the bird has white belly and abdomen brown beak tarsus and feet it has small beak when compared to its body size,0.63636,0.4264,0.26295,3e-05,0.40512,0.26277,0.06065
+Sayornis_0129_98924,this is a gray bird with black wings and a light brown belly,0.92308,0.7338,0.46089,6e-05,0.56416,0.25892,0.12277
+Brewer_Blackbird_0131_2289,a medium sized bird that is entirely black from beak to tail,0.75,0.0,0.0,0.0,0.29048,0.16595,0.07589
+Least_Tern_0075_153691,the bird has a yellow bill and a black crown as well as white throat,0.73333,0.60553,0.38352,5e-05,0.4174,0.25187,0.13716
+Gray_Catbird_0118_20476,this rounded darkly colored bird has a distinctive bright eye color compared to the rest of its body,0.5,0.29704,0.17667,2e-05,0.35057,0.15884,0.00895
+White_Breasted_Kingfisher_0084_73247,this bird has a long red bill and a brown body with blue on its wings,0.9375,0.70711,0.47496,0.3013,0.45522,0.36092,0.75437
+Glaucous_Winged_Gull_0060_44215,this bird has a white belly gray breast and medium gray wings,0.83333,0.61546,0.53311,0.42836,0.5,0.24924,0.10545
+Pelagic_Cormorant_0085_23821,the long billed bird is mostly black aside from some white stripes on its face and its red crown,0.42105,0.0,0.0,0.0,0.37385,0.20033,0.0444
+Ruby_Throated_Hummingbird_0096_57505,this is a colorful bird with green on the crown red on the throat and very small feet,0.61111,0.42396,0.22396,3e-05,0.39537,0.21577,0.4154
+Painted_Bunting_0055_15208,bird with a black color across the face over the eyes and back flat beak,0.66667,0.30861,0.19422,3e-05,0.34699,0.2351,0.02068
+Acadian_Flycatcher_0066_29190,this bird has a green yellow and black feathers and a short flat beak,0.85714,0.62897,0.40399,0.27825,0.5,0.20699,0.20568
+Bank_Swallow_0044_129687,a tiny bird with a long beak and a bluish green hue,0.5,0.36927,0.23891,4e-05,0.43571,0.15088,9e-05
+Groove_Billed_Ani_0051_1650,the bird is black with a yellow eye and long black tarsals,0.66667,0.55048,0.0,0.0,0.46212,0.242,0.01644
+Warbling_Vireo_0067_158283,this bird has a dull yellow breast and brown and gray on its crest and wings,0.6875,0.56642,0.40966,0.26967,0.4375,0.24288,0.07314
+Heermann_Gull_0079_45468,a mostly white bird with darker wings and a longorange beak,0.81818,0.49543,0.0,0.0,0.51768,0.29428,0.01536
+Mourning_Warbler_0059_795365,a small bird with a yellow belly a blue head and dark gray back and wings,0.9375,0.66144,0.39685,5e-05,0.5,0.27193,0.17996
+House_Wren_0094_187226,this bird has a light brown belly and breast with a speckled crown and secondaries,0.8,0.67612,0.59532,0.51497,0.59629,0.27189,0.36148
+Western_Wood_Pewee_0011_98205,the bird has a narrow pointed beak like the tip of a pencil and while most of its feathers are light brown or beige with white wingbars its secondaries are a deep chocolate brown,0.5,0.27524,0.16792,0.11117,0.33307,0.25862,0.00574
+Sooty_Albatross_0025_796361,the bird has black crown throat and rectrices remaining part of the body are covered in gray,0.41176,0.16042,0.0,0.0,0.28471,0.15549,0.00243
+Anna_Hummingbird_0098_56388,a very small bird with a large beak and a multi colored body,0.76923,0.50637,0.28566,4e-05,0.4415,0.14545,0.0036
+Orange_Crowned_Warbler_0079_168372,the bird has a small eyering that is black,0.63692,0.47769,0.36015,0.2733,0.46423,0.19626,0.18083
+Dark_Eyed_Junco_0043_68689,this short legged bird has a gray brown crown and cheek patch gray brown wings white superciliaries and malar stripes a black throat that extends down into the breast with the rest of the breast and belly white and gray,0.55,0.20569,0.13058,0.08808,0.36378,0.26268,3e-05
+Long_Tailed_Jaeger_0070_797090,this bird is white and gray with webbed feet and a hooked beak that is suitable for hunting the top half of his face is dark,0.61538,0.4151,0.24306,3e-05,0.38512,0.26804,0.06795
+American_Three_Toed_Woodpecker_0041_796150,this bird is black with a white cheeks a long bill and a red crest,0.8,0.67612,0.52006,0.32904,0.46363,0.26783,0.09777
+Rufous_Hummingbird_0123_58546,this bird has a very long beak in contrast to its body,0.75,0.6396,0.5892,0.511,0.53109,0.23067,0.08324
+White_Crowned_Sparrow_0099_127213,a small sized bird with a white underbelly and a short stout bill,0.76923,0.62017,0.41199,5e-05,0.72523,0.36119,0.05733
+Gray_Crowned_Rosy_Finch_0025_797274,this bird is almost completely covered in brown with white speckles except for the crown which is gray,0.44444,0.28006,0.16987,2e-05,0.38365,0.20878,0.06077
+Cape_Glossy_Starling_0067_129380,medium sized bird with shiny iridescent black body and orange eyes,0.45455,0.2132,0.0,0.0,0.3284,0.15271,0.11009
+Prothonotary_Warbler_0058_173440,this bird has yellow throat crown malar stripe eyebrow belly and breast with black and gray tails,0.61009,0.42398,0.2244,3e-05,0.42152,0.26502,0.06555
+Painted_Bunting_0083_16587,plump bird with blue head feathers red belly feathers and yellow and black tail feathers,0.73333,0.60553,0.3044,4e-05,0.51314,0.24072,1.0131
+Marsh_Wren_0094_188710,the small bird is brown with long orange tarsals and a sharp bill,0.84615,0.65044,0.42529,5e-05,0.45739,0.23425,0.15645
+Western_Meadowlark_0069_78587,a small yellow breasted bird with a short tail,0.59656,0.36532,0.0,0.0,0.37139,0.18684,0.12775
+Blue_Jay_0035_63560,a small bird with blue and white feathered bird with along sharp beak,0.69231,0.53709,0.37432,0.26911,0.53846,0.2152,0.38248
+Black_And_White_Warbler_0119_160898,the small bird has a straight short beak white and black colored patterns and a short tail,0.64706,0.44967,0.34325,0.2757,0.4814,0.24891,0.04285
+Kentucky_Warbler_0072_165305,the small colorful bird has a long black bill and eyering,0.72727,0.53936,0.31855,4e-05,0.48787,0.23627,0.0201
+Bohemian_Waxwing_0021_796625,a large bird that is primarily black with an exception of a red and yellow wingbar,0.6875,0.47871,0.25391,3e-05,0.38936,0.16488,0.04987
+Long_Tailed_Jaeger_0021_797083,a big bird with black wings and a white underbelly,0.65498,0.4882,0.29001,4e-05,0.53666,0.28588,0.02493
+Summer_Tanager_0035_139561,a red bird with a short beak compared to body with a pointy head,0.64286,0.5447,0.46245,0.36619,0.55455,0.35697,1.0869
+Cactus_Wren_0044_185492,the belly of the bird is white and the body of the bird is tan,0.46667,0.2582,0.0,0.0,0.30235,0.18125,0.03726
+Baird_Sparrow_0022_794570,the bird has a small bill that is light brown,0.9,0.63246,0.46416,0.34572,0.47214,0.30802,0.3592
+White_Breasted_Nuthatch_0104_85969,this bird has a white face and belly with gray wings and a black patch on the crown of its head,0.86269,0.64132,0.43543,0.30582,0.55927,0.34157,0.07753
+Least_Tern_0082_154396,the small bird has black tarsals and feet and a white body along with a small curved bill,0.61111,0.42396,0.22396,3e-05,0.3458,0.2443,0.0178
+Common_Yellowthroat_0009_190578,the small bird has a greenish yellow appearance on most of its body with a black patch around its eyes,0.65,0.41359,0.26687,3e-05,0.41058,0.20171,0.06684
+Dark_Eyed_Junco_0081_67223,the bird has a gray body with long gray tail feather,0.81818,0.57208,0.47782,0.34172,0.48787,0.18428,0.07245
+Blue_Jay_0017_62854,this colorful bird has bright blue wings and tail a blue breast white throat and belly and a white crown with blue cheeks and a pale gray pointed bill,0.7931,0.55819,0.35872,4e-05,0.48221,0.30724,0.08982
+Blue_Winged_Warbler_0028_161787,this primarily khaki green bird has a black and orange crown orange eye rings around large eyes dark bill tarsus and feet and green black wings,0.46154,0.30382,0.1974,0.13523,0.39464,0.22236,0.00622
+Pigeon_Guillemot_0090_40090,this bird has a white coverts and red feet and tarsus and the bird has a solid black body and head,0.71429,0.56695,0.43897,0.31136,0.51549,0.32804,0.26738
+Brewer_Sparrow_0004_107496,this light brown bird has stripes on its back,0.6228,0.49935,0.30554,4e-05,0.35209,0.17835,0.10388
+Pine_Grosbeak_0012_38466,orange and gray feathered bird with short black beak and long tail feathers,0.76923,0.56614,0.0,0.0,0.27081,0.19935,0.16937
+Ringed_Kingfisher_0014_72798,this bird has a rust color belly and chest a white band around the neck gray wings black head and a large thick beak,0.83333,0.53838,0.29757,0.18821,0.51871,0.32034,0.05565
+Green_Tailed_Towhee_0018_154825,this bird had a tan yellow body with a long brown eyebrow stripe,0.71228,0.46888,0.0,0.0,0.49364,0.26207,0.08356
+Cardinal_0054_19334,this bright red bird has a fluffy crown and black mask markings on its eyes,0.66667,0.53452,0.35292,0.24601,0.46081,0.17583,0.31678
+Red_Breasted_Merganser_0063_79238,the bill of the bird is orange and the eyering of the bird is orange while the head of the bird is partly green,0.47959,0.2,0.0,0.0,0.27627,0.21809,0.05782
+Blue_Grosbeak_0031_37173,a small blue bird with brown markings and a black and white beak,0.92308,0.83205,0.50116,6e-05,0.69231,0.34626,0.83871
+Lazuli_Bunting_0089_14598,this bird has blue feathers on the top of his head and black claws,0.71429,0.406,0.23949,3e-05,0.44412,0.18952,0.40101
+Le_Conte_Sparrow_0040_117088,the bird has small beak when compared to its body with black throat crown and mane and white belly,0.78947,0.55409,0.37839,4e-05,0.43616,0.26262,0.03388
+Painted_Bunting_0099_16525,this small bird has an orange belly blue head and yellow feathers on it sback,0.73333,0.56061,0.41703,0.27882,0.53333,0.29947,0.63557
+Le_Conte_Sparrow_0071_795185,this is a tan brown with brown specks and a short sharp bill,0.76923,0.56614,0.30772,4e-05,0.56407,0.22789,0.0809
+Loggerhead_Shrike_0109_105710,the belly and breast are white the head and back are gray and there is a black cheek patch,0.73684,0.5353,0.0,0.0,0.32344,0.22011,0.12645
+White_Breasted_Kingfisher_0088_73386,a colorful bird with blue on its back and tail and a large beak,0.92857,0.59761,0.0,0.0,0.41124,0.23522,0.41303
+Eastern_Towhee_0117_22741,a middle sized bird with a black head and dull colored feathers,0.5,0.36927,0.30101,4e-05,0.46212,0.1473,0.00506
+Sage_Thrasher_0092_155482,small bird with an off white underside brown and black shades scattered spots on whole topside pale pink beak and claws black eyes,0.41978,0.28937,0.15183,2e-05,0.3392,0.22131,0.01495
+Rusty_Blackbird_0001_6548,the small bird has an orange crown and nape with white eyeing,0.66667,0.24618,0.0,0.0,0.38365,0.16357,0.00428
+Nashville_Warbler_0103_167455,this is a two toned bird with bright black eyes and a short edge beak,0.66667,0.48795,0.33211,4e-05,0.57888,0.22131,0.01375
+Ring_Billed_Gull_0074_52258,the bird has head and beak proportional to its body it has white crown nape throat breast and belly,0.78947,0.41885,0.0,0.0,0.40353,0.26817,0.02247
+Baird_Sparrow_0014_794549,a small bird has a spotted breast and belly it's crown is tan and it has a brown cheek patch,0.65,0.45306,0.28359,0.19138,0.3927,0.22206,0.14041
+Pigeon_Guillemot_0105_40078,the bird is black with a thick belly and the eye is red,0.69231,0.41603,0.0,0.0,0.42302,0.26474,0.10234
+Warbling_Vireo_0079_158791,this bird has a yellow breast and belly while its crown and wings are gray,0.86667,0.65828,0.40548,0.27301,0.55383,0.32525,0.24757
+European_Goldfinch_0014_794672,small bird with a small head compared to body and yellow primaries gray breast and red crown,0.64706,0.44967,0.23799,3e-05,0.40658,0.20321,0.34598
+Scissor_Tailed_Flycatcher_0126_41905,this bird is brown with a white eyebrow and a small black beak,0.92308,0.78446,0.60712,0.45995,0.72523,0.32439,0.17822
+Eastern_Towhee_0093_22621,a colorful bird with a black brown cream belly rust colored throat and a short black beak,0.88235,0.57522,0.40448,0.26221,0.53923,0.28247,0.09271
+Brewer_Blackbird_0070_2325,a mostly brown bird with black speckles and a pointy beak,0.81818,0.6396,0.44964,6e-05,0.74052,0.32176,0.06023
+Great_Grey_Shrike_0022_797057,the small gray bird has a dark gray head and black wing bars,0.76923,0.56614,0.30772,4e-05,0.48556,0.27051,0.107
+Tree_Swallow_0019_137073,the bird is blue with a white belly and black markings on the face,0.85714,0.72627,0.60348,0.4471,0.41124,0.3037,0.51075
+Florida_Jay_0095_64707,this small gray bird has a blue nape and a small short beak,0.76923,0.56614,0.3877,0.27629,0.53846,0.28134,1.28347
+Red_Legged_Kittiwake_0063_795453,the bird has two white wingbars that are large and an orange bill,0.69231,0.33968,0.0,0.0,0.40291,0.2012,0.16263
+White_Pelican_0039_97363,lardge bird with long wings a long orange beak and white feathers,0.83333,0.61546,0.48436,0.33521,0.55455,0.2997,0.35555
+Scissor_Tailed_Flycatcher_0089_41810,a small gray bird with a black tip on its tail and black and white wings,0.8125,0.46547,0.31398,4e-05,0.42127,0.28696,0.16475
+Cape_May_Warbler_0023_163133,this small bird has a white belly and breast that is spotted with black and the rest of it is a brownish green color with two dark stripes on the top of it's head,0.73529,0.49507,0.31291,0.17731,0.41654,0.31737,0.04882
+Downy_Woodpecker_0075_184346,a small bird with a white underside and black wings with white speckles,0.76923,0.66986,0.54645,0.42503,0.56754,0.29886,0.14651
+White_Necked_Raven_0067_102630,the bird is solid black with a pointed yellow beak,0.46922,0.3238,0.20634,3e-05,0.40451,0.17191,0.01785
+Chipping_Sparrow_0008_107810,this bird has red and black wings with a red crown,0.90909,0.6742,0.36964,5e-05,0.48534,0.21914,0.00471
+Scarlet_Tanager_0016_138008,the red breast stomach back and head of this bird are contrasted with black wings with white wingbars and a forked black tail,0.69565,0.43557,0.20827,3e-05,0.48566,0.32348,0.11454
+Herring_Gull_0095_48058,a large solid white bird with an oversized long orange bill,0.72727,0.4671,0.28942,4e-05,0.45455,0.21855,0.08936
+Winter_Wren_0033_189635,this bird has a light brown belly and breast with a speckled crown and secondaries,0.8,0.58554,0.37503,0.25749,0.51016,0.25367,0.1493
+Ring_Billed_Gull_0052_51357,this is a white bird with gray wings and a black crown,0.91667,0.86603,0.72112,0.5946,0.60697,0.2849,0.40855
+Painted_Bunting_0073_16737,this small bird has an orange belly blue head and yellow feathers on it sback,0.8,0.71714,0.54089,0.33887,0.49443,0.30551,0.5996
+Gray_Kingbird_0063_70287,a bird with a pointed bill black cheeck patch black throat and full white breast,0.66667,0.43644,0.3083,0.2223,0.37082,0.21881,0.04834
+Dark_Eyed_Junco_0089_68498,this bird is small with a black and white chest brown feathers and a small beak,0.875,0.63901,0.30782,4e-05,0.4399,0.32346,0.10994
+Baird_Sparrow_0043_794555,small brown body with scattered darker colored spots throughout the body dark pointy beak,0.5,0.27735,0.0,0.0,0.34366,0.17768,0.09359
+Green_Jay_0066_65902,this bird has a white belly with gray wings and a small beak,0.84615,0.53109,0.37153,0.2676,0.54842,0.20427,0.02806
+Black_Throated_Sparrow_0020_106971,the bird's eyering is black while it posseses small thighs and a short bill,0.5,0.19612,0.0,0.0,0.31202,0.17988,0.00071
+Groove_Billed_Ani_0007_1615,this all black bird has white eyes and thick bill at its base tapering out to a point,0.55556,0.31311,0.0,0.0,0.35057,0.22454,0.05788
+Rusty_Blackbird_0121_6637,this small bird has a brown head long black beak brown and black secondaries,0.71429,0.52414,0.40952,0.2811,0.46803,0.28053,0.01708
+Black_Throated_Sparrow_0091_107346,this colorful bird has bright green wings a blue head and teal tail,0.53846,0.29957,0.0,0.0,0.43396,0.18051,0.00543
+Scott_Oriole_0040_795839,a small black bird with a yellow breast and white streak on the wing,0.78571,0.60219,0.44923,0.3013,0.66485,0.27075,0.22509
+Indigo_Bunting_0022_12781,a small bird with a blue head and nape with blue and gray covering the rest of its body the bill is short and pointed,0.76,0.43589,0.0,0.0,0.37821,0.25123,0.22547
+Kentucky_Warbler_0013_165228,tiny bird with a black head and yellow breast and tail feathers,0.83333,0.61546,0.42313,5e-05,0.44721,0.24324,0.32653
+Grasshopper_Sparrow_0064_116106,the bird has a black throat as well as a black eyering,0.5,0.30151,0.20871,3e-05,0.29902,0.10016,0.00071
+Black_Capped_Vireo_0009_797493,this is a small gray bird with a white belly and throat,0.91667,0.8165,0.64366,0.49339,0.55708,0.29532,0.35712
+Evening_Grosbeak_0057_37392,the bird is yellow black and white with a green bill,0.90909,0.73855,0.4949,6e-05,0.51768,0.29304,0.43517
+Mourning_Warbler_0029_166530,small yellow bird with green and brown feather pattern long tarsus and medium sized beak,0.66667,0.43644,0.3083,0.2223,0.47471,0.30089,0.20824
+Brown_Creeper_0058_24933,a bird with a mixture of black and white markings with a long narrow beak,0.8,0.58554,0.4293,0.28496,0.47918,0.24085,0.02499
+White_Eyed_Vireo_0118_159036,this little yellow guy has white wingbars and a gray crest,0.72727,0.53936,0.31855,4e-05,0.4105,0.18136,0.1691
+Olive_Sided_Flycatcher_0054_30732,a black bodied bird with a white wings and a large wingspan for it's size,0.6,0.41404,0.23625,3e-05,0.40967,0.16357,0.08379
+Pomarine_Jaeger_0075_61349,this medium size bird has light color feathers slightly darker around its eyes and has a long thin beak with a short hook at the tip,0.42308,0.26018,0.0,0.0,0.32737,0.21814,0.00148
+Harris_Sparrow_0072_116662,this small bird has orange eyes two white wingbars and a white superciliary,0.61538,0.50637,0.41199,0.28918,0.59223,0.26845,0.05491
+Slaty_Backed_Gull_0030_796003,this extremely long billed bird has a very large neck and body with a small head,0.75,0.44721,0.30571,4e-05,0.45137,0.24964,0.04869
+Winter_Wren_0075_189578,this brown color bird has brown wings tails crown throat bill is long and too sharp,0.8125,0.32914,0.19779,3e-05,0.36659,0.22516,0.0423
+Magnolia_Warbler_0104_165696,the bird has a yellow throat and a black and yellow breast,0.83333,0.7785,0.62353,0.48177,0.58453,0.26191,0.60568
+Red_Cockaded_Woodpecker_0021_182647,this is a speckled gray and white bird with a small round head and a sharp beak,0.77648,0.52397,0.41022,0.34365,0.54647,0.3367,0.13571
+Louisiana_Waterthrush_0080_177379,brown and white chested small bird with orange bill and feet with brown wings and white eyebrow,0.76471,0.43724,0.23359,3e-05,0.4548,0.25482,0.03738
+Hooded_Warbler_0039_164928,bird with yellow body and wing feathers yellow legs and black feathers on the top of his head,0.55556,0.31311,0.0,0.0,0.30808,0.21394,0.18406
+Fish_Crow_0010_25836,the large bird is a jet black color the head in proportion to the body the beak is short black pointed and curved downward and the legs tail feet and wings are all black,0.52941,0.25332,0.0,0.0,0.31536,0.21465,0.00033
+Pomarine_Jaeger_0036_61410,a mostly black bird with white around its neck down to its belly,0.53846,0.29957,0.0,0.0,0.56394,0.2658,0.0175
+Le_Conte_Sparrow_0089_795154,a white bellied bird with a short silver beak yellow cheekpatch and black superciliary,0.64286,0.38516,0.0,0.0,0.36202,0.1887,0.00521
+Forsters_Tern_0017_152696,the bird has a black head with an orange beck,0.72387,0.60322,0.49795,6e-05,0.40451,0.23337,0.09511
+Warbling_Vireo_0056_21117,this colorful bird has a white belly and breast brown wings the bill is short and pointed and black tarsus and feet,0.86364,0.53654,0.38614,0.27902,0.47668,0.35245,0.12433
+Sage_Thrasher_0071_155642,this bird has a white and brown speckled breast with gray crown and brown cheek patches,0.75,0.5,0.32932,4e-05,0.48158,0.30247,0.22561
+American_Redstart_0013_103677,the bird has a distinct orange undertone and black and white feathers that act as a contrast to the vividness,0.6,0.35541,0.24122,0.16951,0.47918,0.22113,0.02707
+Red_Eyed_Vireo_0045_157252,the whole body of the bird is covered in gray color the beak is sharp and curved and it is yellow in color,0.2914,0.11261,0.0,0.0,0.25129,0.16037,0.00226
+Green_Violetear_0009_795647,this exotic looking bird perches on its tiny talons with an all green and blue body and a sharp thin black beak,0.43626,0.23319,0.16804,0.12149,0.41945,0.24221,0.08094
+Parakeet_Auklet_0062_795958,a long bodied bird with gray legs black white body and a stubby orange beak,0.86667,0.49761,0.0,0.0,0.42488,0.26795,0.06446
+Yellow_Headed_Blackbird_0041_8264,a small bird colored yellow and black with a small head and a sharply pointed beak,0.8125,0.57009,0.28527,4e-05,0.53982,0.3153,0.06814
+Nashville_Warbler_0118_167350,the bird have gray and yellow feathers the bird eyes are black,0.5,0.36927,0.23891,4e-05,0.31771,0.17485,0.11826
+Spotted_Catbird_0011_796815,green bird green body green abdomen and black tail green head,0.63636,0.35675,0.0,0.0,0.45455,0.24624,0.32738
+Cape_May_Warbler_0068_163147,the bird is a mixture of yellow black and white with a sharp pointed beak,0.8,0.58554,0.0,0.0,0.5487,0.33011,0.27131
+Red_Legged_Kittiwake_0030_73818,this white bird has it's long wings extended and a short yellow beak orange feet and black at the ends of his feathers,0.6087,0.49901,0.41437,0.32141,0.4489,0.3038,0.14288
+Orange_Crowned_Warbler_0068_167585,a small yellow bird with a large belly and dark brown inner rectines,0.69231,0.53709,0.37432,0.26911,0.48349,0.23983,0.14119
+Chipping_Sparrow_0032_108882,a pudgy bird with brown and orange tones all over,0.5429,0.3304,0.0,0.0,0.36527,0.13566,0.02233
+Yellow_Bellied_Flycatcher_0008_42703,the bird has a white belly and a brown body with a yellow bill,1.0,0.78446,0.58976,0.36954,0.522,0.24481,0.23106
+Rhinoceros_Auklet_0043_2096,the bird with head and beak proportional to its body with throat breast and belly in black,0.44371,0.22868,0.0,0.0,0.3411,0.17978,0.02356
+Nelson_Sharp_Tailed_Sparrow_0038_796920,this bird is mustard yellow with a hint of white and small bill,0.76923,0.43853,0.0,0.0,0.42302,0.19991,0.01911
+Green_Tailed_Towhee_0076_154999,a small brown bird with a white throat and a flat beak,0.83333,0.55048,0.31177,4e-05,0.47214,0.2271,0.05568
+Eared_Grebe_0056_34098,dark brown bird with light brown wings and bright red eyes,0.81818,0.6396,0.35688,5e-05,0.37423,0.25392,0.6191
+Indigo_Bunting_0050_11811,the blue backed white bellied baby bird has a very fat little belly,0.53846,0.29957,0.20131,3e-05,0.33842,0.19886,0.24964
+Northern_Waterthrush_0043_177070,this is a small bird with a long beak medium size eyes short tail feathers very long legs with little feet is brown white with black lines on its stomach and a white line on its head,0.59459,0.48087,0.37528,0.26132,0.47256,0.33427,0.00099
+Bewick_Wren_0097_185358,this chubby brown bird has a black tail and a short black beak,0.76923,0.71611,0.51908,6e-05,0.59223,0.29092,0.1716
+Cerulean_Warbler_0047_797211,this big aquatic flying bird has wide gray webbed feet a black belly throat abdomen and wings a white head and crown and a very long bill that is as long as its winding neck,0.62857,0.35974,0.0,0.0,0.36759,0.21822,0.00011
+Canada_Warbler_0024_162218,this is a yellow bird with a black crest and grayish wings,0.75,0.69085,0.65913,0.63156,0.68284,0.31782,0.30375
+Myrtle_Warbler_0073_166798,this small bird has a short bill with gray yellow white and black coloring throughout its body with a mostly white flank,0.72727,0.52636,0.38124,0.27636,0.47656,0.31841,0.06257
+Kentucky_Warbler_0062_795897,the bird has brown beak and feet with yellow throat white breast and yellowish white belly,0.64585,0.44971,0.0,0.0,0.41819,0.22686,0.22357
+Vermilion_Flycatcher_0040_42398,this is a bright red bird with a black wing and side,0.75,0.6396,0.54697,7e-05,0.66667,0.30114,0.83136
+Brown_Pelican_0056_95229,this bird is predominately white with a sharply pointed orange tipped beak and black legs and feet,0.58824,0.33211,0.0,0.0,0.38796,0.23611,0.00276
+Mangrove_Cuckoo_0014_26388,a bird with a moderately long beak yellow breast gray wings and black round the eyes,0.6875,0.30277,0.18708,3e-05,0.38062,0.24995,0.04855
+Pigeon_Guillemot_0077_39885,a long orange billed bird with a long neck and gray primaries,0.66667,0.4264,0.26295,4e-05,0.35057,0.20982,0.05423
+Sooty_Albatross_0016_1075,this large bird has a black bill and dark brown wingbars,0.90909,0.60302,0.34314,5e-05,0.48095,0.20882,0.3582
+Spotted_Catbird_0008_796789,the emerald green wings and blood red eyes of this brown bodied bird really make him unique,0.26147,0.17046,0.11986,2e-05,0.19699,0.1994,0.20169
+Cliff_Swallow_0023_134314,a small gray feathered bird with a light brown beak,0.65498,0.4882,0.36539,5e-05,0.50975,0.2544,0.11322
+Whip_Poor_Will_0037_796405,this birds coloring goes from light to dark starting at the top of his head,0.33333,0.0,0.0,0.0,0.23851,0.13064,0.02894
+Barn_Swallow_0026_132386,a small bird with yellow breast sits atop a cable,0.5429,0.3304,0.0,0.0,0.30886,0.15166,0.0039
+American_Redstart_0036_103231,a small bird with dark head orange cheeks white with touches of orange yellow in the breast and belly,0.63158,0.37463,0.25464,0.17923,0.41845,0.26138,0.07802
+Brown_Thrasher_0079_155394,an all black bird with small beady eyes,0.29205,0.18026,0.0,0.0,0.2473,0.09391,0.01954
+Henslow_Sparrow_0113_116801,this bird has a white belly with a black crown on its head and orange feet,0.9375,0.79057,0.56312,0.34235,0.47235,0.23077,0.10946
+Lazuli_Bunting_0041_15152,this magnificent bird has a white belly yellow breast blue neck and crown with black superciliary and white wingbars,0.64913,0.41361,0.30596,0.203,0.46432,0.28532,0.33893
+Carolina_Wren_0142_186443,a small bird has a brown crown a long pointy bill and outer rectrices that are spotted,0.76471,0.57841,0.35465,4e-05,0.3715,0.3043,0.10817
+Brown_Creeper_0032_24800,a brown winged bird with white spots on his back he has a white and black head,0.76471,0.5355,0.26739,3e-05,0.43598,0.26555,0.04437
+Palm_Warbler_0112_169595,this bird has a lime green belly brown wings and brown hair on it's head,0.66667,0.43644,0.3083,0.2223,0.51314,0.24976,0.03264
+Northern_Flicker_0118_28500,the bird has a medium sized pointed bill red plumage around his neck and nape white thin wingbars and a white breast,0.59091,0.37509,0.0,0.0,0.38986,0.18658,0.09848
+Yellow_Warbler_0095_176202,a small yellow bird with black tipped wings and tail feathers and small black eyes,0.8,0.53452,0.35292,4e-05,0.55518,0.2844,0.2798
+Green_Kingfisher_0091_71248,this black bird has a white nape and a very long point beak,0.84615,0.59377,0.40021,0.28296,0.47392,0.22428,0.01418
+Scarlet_Tanager_0024_137712,the bird is red orange with a black wing and black eye,0.75,0.58387,0.40853,0.29502,0.64697,0.42387,0.61513
+Yellow_Billed_Cuckoo_0022_26423,a small bird has a rounded belly and a small yet sharp bill that is dark brown,0.72102,0.54537,0.38278,4e-05,0.44249,0.24409,0.09541
+Common_Tern_0113_147949,a flying bird with white under feathers and a large wingspan,0.63636,0.35675,0.0,0.0,0.37423,0.17809,0.02185
+Cape_May_Warbler_0077_162979,this bird has a yellow and black belly breast head and wings with a yellow eyebrow,0.875,0.68313,0.5848,0.41882,0.59255,0.24949,0.23488
+Crested_Auklet_0063_794901,this unusual bird has a plume above its orange bill white stripe below its eye and gray feathers covering its body,0.53664,0.34103,0.17442,2e-05,0.38245,0.28919,0.03271
+Geococcyx_0006_104523,the bird has whole body covered in black expect for the throat in white the beak is pointy and curved,0.5,0.22942,0.143,2e-05,0.27232,0.22472,0.05053
+Blue_Headed_Vireo_0097_156272,this bird has a white belly with a black back and head,1.0,0.79772,0.63376,0.53971,0.60697,0.3405,0.09023
+Frigatebird_0059_42838,large bird with black coloration on body large bright red breast area and extremely long large beak,0.58824,0.27116,0.0,0.0,0.41321,0.26945,0.19417
+Green_Tailed_Towhee_0074_154915,this bird has a distinct white throat red tarus and feet with yellowish green colored primaries and rectrices,0.72222,0.46089,0.23679,3e-05,0.42513,0.24625,0.10809
+Brown_Creeper_0103_24632,this bird has a long curved and pointy beak with brown wings and a white belly,1.0,0.85635,0.59394,0.35631,0.64894,0.35943,0.48101
+Pied_Billed_Grebe_0015_35289,this small bird has brown wingbars and a white rump,0.72387,0.38151,0.0,0.0,0.44721,0.21941,0.05557
+Blue_Headed_Vireo_0096_155969,a small bird with a white belly gray head and black and white striped wings,1.0,0.84515,0.72724,0.55685,0.57729,0.27948,0.13713
+Great_Grey_Shrike_0003_106552,this is a small bird with a green wing and a large pointy beak,0.71429,0.46881,0.33211,0.24022,0.41124,0.13704,0.01681
+Gray_Catbird_0129_20987,this bird has white eye rings black tarsus and feet with black rectrices,0.61538,0.39223,0.24093,3e-05,0.42302,0.18628,0.02919
+Red_Cockaded_Woodpecker_0052_794752,a brown winged bird with white spots on his back he has a white and black head,0.70588,0.55572,0.43507,0.32934,0.48751,0.33231,0.08969
+Heermann_Gull_0035_45754,this bird has a white breast and crown with an orange bill and gray primaries,0.73333,0.51177,0.39244,0.31681,0.52912,0.33056,0.45759
+Cliff_Swallow_0075_134516,this bird has a white with gray speckled appearance on its belly and breast with gray crown and white superciliary,0.66586,0.54775,0.39879,0.29025,0.59804,0.32661,0.0536
+Heermann_Gull_0102_45904,this bird has a white breast and crown with an orange bill and gray primaries,0.93333,0.63246,0.45194,0.35219,0.53635,0.33056,0.25515
+Henslow_Sparrow_0106_796580,a bird with a short neck yellow eyebrows and brown and white striped breast neck and primaries,0.70588,0.46967,0.245,3e-05,0.45963,0.21007,0.20047
+Gray_Crowned_Rosy_Finch_0015_797291,little speckled bird with long legs and long thighs with brown and black spots,0.53204,0.27606,0.0,0.0,0.38771,0.16821,0.04457
+Glaucous_Winged_Gull_0002_44612,a bird with a hooked orange bill all white head and belly and gray wing feathers,0.8125,0.46547,0.2492,3e-05,0.38062,0.23237,0.17763
+Song_Sparrow_0088_121615,a small round bird with red orange tarsus and feet and tan and brown markings intersparsed all over its head and body,0.63636,0.49237,0.28942,0.189,0.51586,0.32496,0.15152
+American_Pipit_0011_99630,this bird has a pattern of light brown and white feathers all over its body and it has a medium length flat bill,0.3913,0.29822,0.23334,0.15876,0.42403,0.2968,0.01366
+American_Goldfinch_0053_32359,this bird has a black crown and tiny beak the breast throat and nape are yellow the wings are black with white wingbars,0.78261,0.56583,0.45057,0.36777,0.53475,0.34797,0.12933
+Loggerhead_Shrike_0129_106389,a small bird with black wings black bill and black eye mask,0.75,0.6396,0.43413,0.30878,0.58937,0.2955,0.05937
+Common_Yellowthroat_0092_190573,a small yellow bird with a black cheek patch and small yellow eyes,0.92308,0.7338,0.58069,0.49231,0.5721,0.31323,0.59535
+Yellow_Bellied_Flycatcher_0003_795487,a small brown bird with vivid brown black white striations along its wings,0.61538,0.39223,0.0,0.0,0.46154,0.25961,0.01811
+Hooded_Oriole_0049_89955,this colorful bird has a black beak black tail and yellow body,1.0,0.73855,0.47782,6e-05,0.50473,0.30276,0.45335
+Florida_Jay_0092_64924,the bird is white with black stripes and speckles and was a very long pointy beak as well as some feathers that stick up on its head,0.55556,0.25318,0.0,0.0,0.42695,0.21821,0.00197
+Common_Raven_0117_101833,black feathered bird with large claws and long pointed black beak,0.81818,0.40452,0.0,0.0,0.46983,0.23318,0.06891
+Yellow_Bellied_Flycatcher_0048_795505,there is a small bird with a light brown belly and striped brown wings and back,0.6875,0.5244,0.38914,0.30857,0.58654,0.30614,0.03231
+Black_Throated_Sparrow_0035_107185,the bird has sharp pointed beak with black throat white superciliary and black feet,0.71429,0.57417,0.38017,5e-05,0.45522,0.22102,0.15758
+Rock_Wren_0118_188964,a small brown bird with light and dark brown wings a cream breast and belly it has a large pointed beak with a small head,0.76,0.53385,0.36733,0.25909,0.53275,0.27858,0.03602
+Henslow_Sparrow_0070_796571,the small bird has a black and brown colored pattern a small straight beak and a long tail,0.83333,0.73431,0.46586,5e-05,0.54068,0.31288,0.08077
+Bank_Swallow_0058_129756,this very small bird is mostly colored various shades of brown darker on the wings than the breast and it has a small orange beak,0.72,0.4899,0.21852,3e-05,0.52361,0.2575,0.01802
+American_Three_Toed_Woodpecker_0049_796191,this tree loving bird has a black body with gray and white striped wings a long pointy bill and a yellow crown,0.81818,0.55829,0.36025,0.22272,0.51695,0.3505,0.07139
+Song_Sparrow_0090_121057,the small bird is tan and brown and has a small bill,0.83333,0.6742,0.35688,5e-05,0.5,0.23949,0.08003
+Bobolink_0104_10273,this bird has a black under belly with a yellow head and brown feathers on the wings and tail,0.78947,0.59235,0.3456,4e-05,0.42069,0.23249,0.04553
+Pine_Warbler_0032_172080,this colorful bird is had a yellow breast and belly light gray wings wing white wing bars grayish feet and tarus and a gray beak,0.72,0.34641,0.0,0.0,0.42074,0.25607,0.0314
+Carolina_Wren_0065_186517,small beige brown colored bird with dark brown spotted wings and tail sharp pointed beak,0.8,0.47809,0.32762,0.23267,0.4358,0.2414,0.23089
+Mallard_0111_76722,a small bird with a green head and nape with white brown and black covering the rest of its body and red tarsus and feet,0.74501,0.55032,0.36015,4e-05,0.45397,0.22392,0.14257
+Magnolia_Warbler_0114_165467,the small bird is short and stubby and has a light brown belly dark brown wing bars and a slight orange coloring on its side,0.56,0.30551,0.0,0.0,0.36205,0.16441,0.00636
+Black_Tern_0097_144724,this bird has a black breast and head with gray body patches of white and a medium sized black beak,0.85611,0.68664,0.49943,0.40863,0.62361,0.29654,0.20217
+Grasshopper_Sparrow_0026_115915,the bird has brown and white throat and breast white belly and abdomen and brown tarsus and feet,0.55556,0.47829,0.30579,4e-05,0.39869,0.23151,0.08257
+Laysan_Albatross_0029_482,a bird with a curved and hooked large bill black eyes white breast and brown primaries and secondaries and a large head,0.72727,0.37219,0.19062,2e-05,0.38664,0.28591,0.11964
+Mockingbird_0038_81299,a small bird with a gray throat and a black and tan body,0.92308,0.67937,0.50116,0.33495,0.67684,0.35284,0.18149
+Yellow_Breasted_Chat_0026_21845,this bird has white eyerings a green neck and yellow beast,0.63636,0.43693,0.27682,4e-05,0.48787,0.19899,0.05541
+Yellow_Throated_Vireo_0077_159581,this bird has a gray breast that fades to white and a dark colored crown,0.8,0.53452,0.35292,0.24601,0.48578,0.24382,0.02178
+Frigatebird_0119_43042,large bird with black coloration on body large bright red breast area and extremely long large beak,0.64706,0.34832,0.20073,3e-05,0.45963,0.29826,0.21683
+Cactus_Wren_0097_186015,the bird has a long black bill and black feet and tarsus,0.75,0.52223,0.37924,5e-05,0.43822,0.24103,0.12884
+Downy_Woodpecker_0138_184385,a small bird with a white underside and black wings with white speckles,0.69231,0.67937,0.43781,5e-05,0.45924,0.256,0.03683
+Barn_Swallow_0045_130244,a small bird with a blue head and nape with blue and gray covering the rest of its body the bill is short and pointed,0.64,0.4,0.27532,0.1755,0.40633,0.18595,0.02192
+Green_Kingfisher_0069_71053,the head of the bird is green and the beak is unusually large for the size of the body,0.42105,0.2163,0.0,0.0,0.24327,0.14708,0.01302
+Slaty_Backed_Gull_0087_786374,the medium sized bird has a downward curved yellow beak a white colored head and neck and gray colors on the wings and tail,0.63946,0.46189,0.21031,3e-05,0.32105,0.24907,0.03745
+Loggerhead_Shrike_0019_106132,a black cheek patched bird with gray back and white throat and belly,0.92308,0.78446,0.48187,6e-05,0.46699,0.32323,0.2082
+Forsters_Tern_0027_151456,a small white bird with a long bill and a black crown,0.91667,0.6455,0.43679,6e-05,0.42479,0.24783,0.21908
+Black_Capped_Vireo_0040_797463,i love the white belly and yellow with black outlined wings but it's the bird's black head that makes him stand out,0.54545,0.27915,0.0,0.0,0.31694,0.3083,0.03649
+Western_Gull_0062_53538,the large bird has a orange bill red eyering and white throat,0.75,0.45227,0.27348,4e-05,0.41667,0.18674,0.0402
+Shiny_Cowbird_0036_24274,the bird has two large brown wingbars as well as black feet,0.58333,0.23028,0.0,0.0,0.30348,0.17812,0.11751
+Rose_Breasted_Grosbeak_0106_39714,the head of the bird is black and the chest is red with a white belly,0.75,0.5,0.32932,0.22894,0.38936,0.2763,0.85536
+Pelagic_Cormorant_0083_23557,the black gird has big winds and black beak and head and abdomen,0.53846,0.29957,0.0,0.0,0.33842,0.17458,0.00174
+Ring_Billed_Gull_0018_51505,the bird is a nondescript gray with a black stripe extending from its back to its head,0.52941,0.31506,0.18774,3e-05,0.32476,0.15539,0.01385
+Downy_Woodpecker_0011_183934,this is a bird with a white body black wings and a red nape,0.85714,0.62897,0.32065,4e-05,0.52586,0.26731,0.2492
+Mockingbird_0047_80819,this small sturdily built bird has varying shades of blue plumage with black wing tips and white wingbars and belly,0.55,0.34028,0.0,0.0,0.3781,0.23997,0.04579
+Red_Headed_Woodpecker_0098_182732,this bird has a distinctive striped head with a red comb on top leading to his black white and red striped face,0.56465,0.39263,0.28061,0.18258,0.47379,0.31321,0.09188
+Baird_Sparrow_0051_787319,this is a black and brown bird with an orange beak,0.90909,0.4264,0.0,0.0,0.4314,0.23779,0.14318
+Sage_Thrasher_0014_155541,this bird has a straight beak gray head black patch on the chest speckled belly and a distinctive orange red color on the underside of the tail feathers retrices,0.44828,0.30993,0.22017,3e-05,0.35973,0.22377,0.00723
+American_Crow_0002_25122,this bird is nearly all black with the exception of its yellow eyes,0.69231,0.48038,0.34749,5e-05,0.50763,0.20578,0.11247
+White_Breasted_Nuthatch_0111_86621,this is a bluish gray bird with a cream colored belly and a large sharp bill,0.75,0.59161,0.42172,0.2756,0.51322,0.27661,0.04031
+Field_Sparrow_0095_113842,a small bird has a striped crown light brown cheek patches and a striped back,0.53333,0.39036,0.2862,4e-05,0.52361,0.25051,0.06222
+White_Necked_Raven_0014_102687,this bird has a black breast and head with gray body patches of white and a medium sized black beak,0.8,0.5429,0.36624,0.27572,0.45353,0.26879,0.07053
+Vermilion_Flycatcher_0061_42397,this bird has a black crown white nape black cheek patch and appears to have an all white belly and breast,0.47619,0.37796,0.24683,3e-05,0.38245,0.23799,0.00424
+Horned_Puffin_0016_100993,this bird has a long wide beak and feathers over the eyes like lashes,0.71429,0.52414,0.40952,0.2811,0.46803,0.242,0.06421
+Eastern_Towhee_0052_22558,the bird is black with a thick belly and the eye is red,0.84615,0.53109,0.0,0.0,0.39355,0.2342,0.12665
+Brown_Pelican_0010_94370,this bird has a straight beak gray head black patch on the chest speckled belly and a distinctive orange red color on the underside of the tail feathers retrices,0.55172,0.31388,0.19397,0.12944,0.35792,0.23716,0.03341
+Gadwall_0084_31135,lardge bird with brown feathers a long neck and a long beak,0.83333,0.47673,0.28326,4e-05,0.5,0.25597,0.05803
+Winter_Wren_0081_190049,bird with brown and gray feathers round eyes and long pointy beak,0.75,0.36927,0.0,0.0,0.3631,0.18687,0.35798
+Henslow_Sparrow_0018_116834,this is a small bird that is a light shade of orange with two stripes on the crown of its head,0.47619,0.34503,0.23227,3e-05,0.30715,0.16432,0.02609
+Pied_Kingfisher_0011_72143,this is a black and white bird with a long pointy black beak,1.0,0.76376,0.59639,0.45384,0.69231,0.3155,0.2147
+Sayornis_0038_98441,this is a gray bird with black wings and a light brown belly,1.0,0.76376,0.47335,0.32091,0.53846,0.31709,0.47233
+Hooded_Merganser_0089_796740,the bird has black throat beak and rectrices and has white breast belly and abdomen it has sharp and pointy beak,0.57143,0.44721,0.0,0.0,0.38245,0.24261,0.03163
+Ruby_Throated_Hummingbird_0111_58141,this bird has brown on its wings and back with white on its head and belly,0.8125,0.52042,0.26845,3e-05,0.48221,0.19919,0.10514
+Geococcyx_0009_104372,a small bird with black and white wings and a long brown tail feather,0.85714,0.44475,0.2545,3e-05,0.5,0.24894,0.14478
+Great_Crested_Flycatcher_0038_29533,this smaller bird has a yellow belly light gray throat mediup gray crown and brown and white primaries secondaries and tail,0.7619,0.55205,0.40033,0.29057,0.46044,0.263,0.0804
+Purple_Finch_0071_27443,the bird has a red breast and belly as well as a small bill,0.78571,0.69535,0.58623,0.48415,0.54604,0.31068,0.59791
+Scott_Oriole_0025_92207,this bird has a banana yellow underside accompanied by a pitch black topside that has white strips running down the wings,0.47619,0.26726,0.19591,0.14296,0.41497,0.22308,0.02618
+Loggerhead_Shrike_0103_105137,the bird has an orange crown and a small black bill,0.81818,0.57208,0.3313,5e-05,0.4926,0.23108,0.01875
+Hooded_Oriole_0076_90895,a yellow bird with a black head and gray beak,0.65498,0.54582,0.49591,0.45482,0.67967,0.33035,0.91193
+Brandt_Cormorant_0075_22970,a bird with flustered gray feathers has a long neck and a white crown,0.71429,0.57417,0.43518,0.34988,0.57239,0.25056,0.45905
+California_Gull_0021_41471,a bird with black feathers each of which has yellow tan spotting red eyes and a beak that is gray black on top and yellow on the bottom,0.57143,0.3253,0.15966,2e-05,0.3705,0.21547,0.00921
+Western_Grebe_0028_36196,this bird has a long neck and red eyes,0.80074,0.74902,0.68462,0.64334,0.61616,0.32697,0.79547
+Yellow_Billed_Cuckoo_0032_26616,this bird has a long slight downward curved beak and white breast feather,0.76923,0.66986,0.43371,5e-05,0.43396,0.25944,0.03012
+Heermann_Gull_0142_45798,the bill is red and black as well as somewhat curved,0.63636,0.25226,0.0,0.0,0.23666,0.15139,0.03631
+Green_Tailed_Towhee_0094_797396,this bird has a round body and a tiny head with an rust colored tuft on it's crown,0.61111,0.42396,0.28217,0.19673,0.45035,0.18447,0.12015
+Pine_Warbler_0037_171649,the bird has sharp and pointed beak it has brown beak tarsus and feet yellow throat breast and belly,0.63158,0.32444,0.0,0.0,0.39544,0.19637,0.21305
+Parakeet_Auklet_0045_795953,the bird has gray webbed feet and a bright orange beak,0.83009,0.61561,0.33752,5e-05,0.4314,0.27492,0.57668
+Carolina_Wren_0024_186377,a small bird with white belly and breast brown wings the bill is short and pointed and the head is small compared to the body and gray tarsus and feet,0.63333,0.36199,0.0,0.0,0.35695,0.2627,0.01387
+Brown_Thrasher_0093_155309,the bird has a brown crown and a small black bill that is thin,0.85714,0.67937,0.48684,0.32003,0.38333,0.22516,0.0674
+House_Sparrow_0059_111164,the bird has sharp and pointed beak with brown crown and nape and brown tarsus and feet,0.70588,0.46967,0.0,0.0,0.43975,0.22144,0.12177
+Worm_Eating_Warbler_0097_176010,this is a small yellow bird that has black stripes on its head,1.0,0.6455,0.42313,5e-05,0.50154,0.25692,0.36524
+White_Crowned_Sparrow_0078_127603,this bird has white eye rings a white breast and flank with a multi colored crown,0.70456,0.46971,0.24554,3e-05,0.5,0.21017,0.09931
+Scarlet_Tanager_0060_138384,this bird is red and beautiful with a long pointed beak,0.90909,0.4264,0.0,0.0,0.4926,0.24382,0.7559
+Whip_Poor_Will_0043_796442,this is a large brown and white spotted bird with a downward pointing beak,0.71429,0.3315,0.0,0.0,0.46803,0.27309,0.02745
+Belted_Kingfisher_0056_70516,this bird has a black belly and yellow breast and crown,0.83009,0.67437,0.45189,0.32036,0.54814,0.20301,0.15853
+Black_Billed_Cuckoo_0077_26222,a medium bird with a white breast and belly and a brown nape back and wings,0.8125,0.57009,0.28527,4e-05,0.56774,0.34085,0.18009
+American_Pipit_0008_100390,a bird that has a brown crown brown coverts and a tan belly with a lot of feathers,0.61111,0.3792,0.0,0.0,0.41497,0.27606,0.0546
+Common_Tern_0054_148028,the bird has two white wingbars that are large and an orange bill,0.61538,0.39223,0.0,0.0,0.43396,0.19899,0.17039
+Hooded_Warbler_0134_164708,a yellow bird with black on its head under eyes and sides,0.83333,0.6742,0.0,0.0,0.45522,0.20814,0.13044
+Lazuli_Bunting_0107_14705,this bird has a bright blue head light brown breast and white belly,0.92308,0.83205,0.68018,0.59564,0.60932,0.34577,1.06684
+Rhinoceros_Auklet_0033_2169,a bird with dark brown feathers that has a large torso and very large feet attached to it's tarsus,0.5211,0.32285,0.17672,2e-05,0.46432,0.23679,0.0824
+Spotted_Catbird_0019_796788,this bird is green and its chest and belly are colored in such a way that it looks like it has pointy spikes or arrows on them,0.59259,0.3698,0.22199,0.14612,0.39009,0.26297,0.05291
+Rusty_Blackbird_0108_6867,this small bird with a pointed beak has small white spots on its wings and black stripes across its tail feather,0.66667,0.36515,0.24122,3e-05,0.49062,0.23922,0.01323
+Nighthawk_0014_82624,a gray and white bird sits on top of a pole,0.72727,0.38139,0.25283,4e-05,0.36364,0.2087,0.01824
+Tropical_Kingbird_0010_69583,small gray bird that has dark brown feathers and white stripes on the edges of them and a white belly,0.65,0.32036,0.0,0.0,0.48606,0.2161,0.02631
+Western_Meadowlark_0120_77834,a small bird with a large thin beak has a yellow belly and a black breast,0.75,0.70711,0.56312,0.34235,0.53982,0.30457,0.28155
+Wilson_Warbler_0107_175320,the black eyes and black patch of feathers on this tiny bird really shine through its all yellow body,0.5992,0.35543,0.0,0.0,0.31443,0.25695,0.11388
+Tropical_Kingbird_0102_69654,this colorful bird has bright blue wings and tail a blue breast white throat and belly and a white crown with blue cheeks and a pale gray pointed bill,0.65517,0.34205,0.16303,2e-05,0.4545,0.25392,0.00727
+Prothonotary_Warbler_0020_174122,this bird has a small orange beak and yellow belly and black outer retrices,0.85714,0.72627,0.60348,0.37597,0.58654,0.3069,0.27592
+Baltimore_Oriole_0027_87561,this bird has an orange belly with black wings and a black head,0.92308,0.7338,0.46089,6e-05,0.61538,0.3269,0.25793
+Fox_Sparrow_0092_114774,the bird has a black eyering and skinny thighs,0.53382,0.46231,0.36567,0.28422,0.46423,0.16257,0.01234
+Mockingbird_0019_81296,a small bird with a white under belly gray head a black cheek patch and gray and white wings,0.78947,0.55409,0.33056,0.21797,0.53279,0.2555,0.04539
+Eastern_Towhee_0075_22588,this is a speckled brown bird with a sharp hooked bill,0.63636,0.0,0.0,0.0,0.27273,0.11984,0.00801
+Lincoln_Sparrow_0009_117535,the bird is small with light to dark brown feathers and black eyes,0.92308,0.62017,0.0,0.0,0.42312,0.22558,0.16594
+Red_Cockaded_Woodpecker_0040_182502,this bird has a black eyering and a white throat and breast,0.83333,0.72822,0.59639,0.46595,0.55599,0.23672,0.04849
+Bay_Breasted_Warbler_0005_159739,this bird has a white belly with black wings and a brown crown,1.0,0.91287,0.76888,0.5491,0.56423,0.37947,0.32298
+House_Wren_0133_187101,this little bird is covered in brown feathers and has a dark superciliary and crown,0.73333,0.32367,0.0,0.0,0.45944,0.22903,0.07391
+Yellow_Bellied_Flycatcher_0045_42575,a greenish gray bird with tiny legs and random green feathers coming from it's tail,0.6,0.20702,0.0,0.0,0.33333,0.18178,0.11075
+Black_Billed_Cuckoo_0088_26217,the bird has a small black eyering and has a white belly,1.0,0.73855,0.60201,0.46925,0.58333,0.3107,0.25704
+Rhinoceros_Auklet_0049_797543,this small fluffy bird is all black and has shockingly white eyes,0.75,0.58387,0.46765,0.3265,0.47193,0.19968,0.04376
+Cape_May_Warbler_0103_162972,this bird has a yellow and black belly breast head and wings with a yellow eyebrow,0.8125,0.61577,0.51352,0.42045,0.54604,0.30614,0.2878
+Sayornis_0076_98941,small gray and black bird with gold breast and small bill,0.54545,0.33029,0.0,0.0,0.38425,0.22562,0.05732
+Downy_Woodpecker_0073_184430,a small sized bird that has a white belly and black wings that have white spots,0.75,0.63246,0.44091,0.33887,0.47235,0.39338,0.10631
+Bank_Swallow_0036_129567,this bird has a white chest and gray back and wings,0.81818,0.70065,0.54697,0.37818,0.61439,0.27205,0.07814
+Canada_Warbler_0075_162428,large mostly white bird gray scattered spots on him throughout gray patch by mouth yellow bill gray feet and eyes,0.35,0.0,0.0,0.0,0.22677,0.17612,0.01885
+Mockingbird_0097_79951,this bird has a very light colored belly neck and torso with dark brown coverts and secondaries,0.58824,0.38348,0.26966,0.19345,0.41464,0.19738,0.02401
+Cape_Glossy_Starling_0080_129362,this is a blue color bird with a pointed black beak that is slightly curved downward,0.5625,0.51235,0.38315,5e-05,0.42166,0.28709,0.40443
+Western_Grebe_0080_36310,a long yellow billed bird with a white throat and brown nape and secondaries,0.71429,0.57417,0.43518,0.29421,0.44743,0.30166,0.19848
+Brown_Creeper_0121_24574,this small reddish brown bird has a white throat breast and belly and an elongated curved beak,0.82353,0.5073,0.32495,4e-05,0.4814,0.25088,0.07866
+Blue_Jay_0102_61494,this unique bird has reddish purple eyes a small head and an even smaller beak,0.4,0.16903,0.0,0.0,0.37794,0.18402,0.0001
+Yellow_Headed_Blackbird_0007_8366,this bird has a very proud look about it being all black with a very pronounced yellow breast and head,0.57074,0.50711,0.40807,0.24832,0.49109,0.28221,0.06919
+Green_Jay_0094_65775,this bird has a white belly streaked with brown a brown back and head and a large white eyebrow,0.68421,0.38993,0.26153,0.18286,0.45571,0.19698,0.01127
+Winter_Wren_0117_189999,the crown of the bird is fluffed and is a bright orange color,0.46154,0.33968,0.0,0.0,0.3562,0.16326,0.02444
+Barn_Swallow_0042_132043,a medium sized bird with a cream belly and a large stout bill,0.53846,0.42366,0.25364,4e-05,0.57315,0.24936,0.00581
+Blue_Headed_Vireo_0110_155952,a small bird with a white breast beige beak and a streak of red slapped onto its face,0.55556,0.44281,0.33251,0.2225,0.44759,0.18217,0.01797
+Louisiana_Waterthrush_0082_177596,a sleek mid size bird with a very dark brown crown dark brown wings and tail speckled dark brown and pale yellow throat breast and belly and a pale yellow superciliary,0.51613,0.34703,0.16074,2e-05,0.31255,0.23264,0.00182
+Blue_Winged_Warbler_0027_161795,a very plump yellow and gray bird sits on a thin branch,0.66667,0.34816,0.0,0.0,0.35057,0.18801,0.07071
+Belted_Kingfisher_0072_70924,this bird has a gray belly with blue wings and a blue crown,1.0,0.8165,0.67168,0.49617,0.58874,0.31214,0.38067
+Herring_Gull_0105_46113,this small yellow bird with a short beak has black striped feathers,0.75,0.36927,0.23891,4e-05,0.39714,0.21064,0.0577
+Orange_Crowned_Warbler_0066_167949,a small bird greenish yellow all over has black eyes small beak and its wingtips are bluish,0.52941,0.1819,0.0,0.0,0.28471,0.18497,0.07346
+Red_Eyed_Vireo_0071_156967,this is a yellow bird with gray wings and an orange beak,0.91667,0.40825,0.0,0.0,0.43822,0.2302,0.03976
+Great_Crested_Flycatcher_0087_29252,tiny bird with a black head and yellow breast and tail feathers,0.91667,0.70711,0.3684,5e-05,0.50833,0.29919,0.2775
+Northern_Flicker_0111_28402,brown and black feathers that are layered red feathers on the back of head light brown feathers on face and long pointed beak,0.65217,0.48698,0.28267,3e-05,0.38296,0.24639,0.154
+Western_Grebe_0056_36216,a gray and white bird with a black bill he has a gray on the crown,0.875,0.72457,0.48274,5e-05,0.36659,0.25717,0.05431
+Red_Bellied_Woodpecker_0022_181969,this is a beautiful bird with red on the nose and blue in the crown and red again from the neck down to the wings,0.56,0.34157,0.17182,2e-05,0.36465,0.19636,0.06235
+Black_Throated_Blue_Warbler_0137_161207,a bird with a triangular downward curved bill brown head and white breast,0.69231,0.53709,0.2971,4e-05,0.4415,0.28765,0.03571
+Canada_Warbler_0004_162224,small yellow bird mostly yellow in color but has some gray on its head and back very big eyes small beak long legs with medium size feet and pretty long tail feathers,0.46875,0.30121,0.0,0.0,0.32745,0.24241,0.00429
+Gadwall_0049_30936,a water bird whose body is various shades of gray with a long pointed yellow beak,0.625,0.28868,0.18123,3e-05,0.53198,0.25528,0.01211
+Hooded_Merganser_0061_796723,this bird has a white breast black stripes around its neck and a brown secondary,0.8,0.67612,0.52006,0.32904,0.51314,0.32288,0.08856
+Worm_Eating_Warbler_0055_795555,this bird has a white breast with gray wings and a pointed beak,0.92308,0.78446,0.60712,0.38677,0.58591,0.26488,0.09062
+Northern_Fulmar_0006_43753,a medium bird with white and gray feathers,0.53071,0.37142,0.2407,4e-05,0.45659,0.21895,0.09806
+Grasshopper_Sparrow_0073_115996,this little bird reminds me of a squirrel with its hazel and multi brown patterned body short beak and beady eyes,0.54486,0.32234,0.17341,2e-05,0.41497,0.2535,0.04077
+White_Necked_Raven_0027_797355,medium all black bird with a dark gray pointy bill,0.6,0.5164,0.40548,0.31239,0.35882,0.23136,0.05443
+Yellow_Breasted_Chat_0098_21987,a gray bird with a yellow coloring running down its breast and stomach,0.69231,0.58835,0.45534,0.37069,0.45143,0.25737,0.11222
+Groove_Billed_Ani_0023_1485,this black bird has a larger curved beak with gray lines and faint blue patterns on its wingbars,0.61111,0.3792,0.20791,3e-05,0.49898,0.25648,0.04242
+Whip_Poor_Will_0026_100456,this is a speckled brown and tan bird with a short hooked bill,0.76923,0.43853,0.0,0.0,0.48349,0.2683,0.07519
+Western_Meadowlark_0052_77781,this is a bird with a wide pointed bill which has gray mottled feathers webbed feet and a black tip on he bill,0.52174,0.34435,0.17807,2e-05,0.46256,0.25238,0.01088
+Least_Auklet_0042_1874,this bird has a white belly with a black back and face,0.83333,0.72822,0.54185,0.36463,0.64697,0.31107,0.08843
+Myrtle_Warbler_0037_166690,a large bird with a white body other than its white and gray speckled head gray wings and tail and yellow tarsus and sharp pointed yellow bill,0.66667,0.39223,0.18325,2e-05,0.39559,0.21201,0.02013
+Blue_Grosbeak_0045_36672,bird with all over black feathers short tail feathers and thick pointed beak,0.84615,0.45993,0.0,0.0,0.42312,0.24174,0.4641
+Black_Footed_Albatross_0009_34,the bird has two large wingbars that are gray and white,1.0,0.7746,0.51087,6e-05,0.51768,0.23865,0.32902
+Orchard_Oriole_0006_91724,small roundish bird with an off white underside brown topside with black secondaries long gray bill and feet black eyes,0.45,0.30779,0.17395,2e-05,0.3404,0.23174,0.02457
+Cape_May_Warbler_0001_139008,the coloring is black and yellow speckled on its belly and breast with a white flank and black along its back crown and nape,0.79167,0.55658,0.24148,3e-05,0.37555,0.23157,0.06537
+Ringed_Kingfisher_0041_72853,a small sized bird that has tones of yellow all over and a very small bill,0.625,0.20412,0.0,0.0,0.34924,0.15413,0.00772
+Boat_Tailed_Grackle_0011_34020,this bird has a black crown a black nape black eyes and sharp black bill,0.66667,0.48795,0.38017,0.26013,0.48578,0.23831,0.0175
+Red_Faced_Cormorant_0002_796275,this bird has a white stripped breast black primaries and crown,0.63636,0.50452,0.43942,0.32091,0.4926,0.26842,0.00754
+Black_Footed_Albatross_0067_170,the bird has white crown throat and black breast belly and abdomen and brown beak it has long beak when compared to its body size,0.56,0.26458,0.14492,2e-05,0.35847,0.26882,0.01463
+Myrtle_Warbler_0043_166708,the bird has very small beak when compared to its body it has black beak tarsus and feet and white throat,0.57143,0.29277,0.0,0.0,0.35569,0.22677,0.01606
+Brewer_Blackbird_0109_2232,a medium sized bird that is entirely black from beak to tail,0.83333,0.55048,0.3928,0.28646,0.47656,0.29097,0.28349
+Elegant_Tern_0061_150524,a predominantly white bird with a big head a slender orange beak black crown and rectrices and light gray primaries,0.7,0.47016,0.29068,0.19496,0.54464,0.35438,0.12884
+Canada_Warbler_0039_162330,small yellow bird mostly yellow in color but has some gray on its head and back very big eyes small beak long legs with medium size feet and pretty long tail feathers,0.59375,0.339,0.15647,2e-05,0.31866,0.22697,0.01373
+Indigo_Bunting_0082_11907,this bird has vibrant blue feathers on the body and green and yellow tail feathers,0.73333,0.45774,0.2526,3e-05,0.37794,0.22667,0.56846
+Pigeon_Guillemot_0053_39876,the bird has a black head an a white neck with a long slender bill,0.93333,0.63246,0.45194,0.35219,0.58968,0.36029,0.05456
+Summer_Tanager_0037_140330,this bird is nearly all red except for its feet and eyes,0.75,0.58387,0.40853,5e-05,0.45914,0.22347,0.27986
+Fish_Crow_0068_25859,a small entirely black colored bird with a thick slightly curved beak and tail feathers that are very long compared to the short feathers on it's body,0.62963,0.41172,0.18927,2e-05,0.37555,0.26706,0.01636
+Western_Wood_Pewee_0059_98262,small bird with gray feathers and a think black beak,0.7,0.55777,0.42686,6e-05,0.49728,0.23743,0.05334
+Caspian_Tern_0015_145664,this bird has a dark gray belly with a white throat and black crown,0.85714,0.72627,0.44465,0.299,0.5501,0.33772,0.30109
+Mangrove_Cuckoo_0036_794606,a small bird with a grayish brown back and wings and a white throat and breast and a small beak,0.9,0.75394,0.54049,0.36918,0.56631,0.26539,0.06338
+Northern_Fulmar_0019_43853,this bird is almost completely dark gray it has a light gray crown,0.53846,0.42366,0.25364,4e-05,0.48349,0.21297,0.05273
+Cactus_Wren_0008_186083,a small bird with a white belly with black spots and black wings,0.92308,0.7338,0.58069,0.49231,0.58866,0.25795,0.07916
+Elegant_Tern_0083_150829,a white bird with long pointed wings tipped in black a black crown a long red pointed beak and a tail forked into two points,0.6,0.44721,0.20564,3e-05,0.44648,0.30747,0.01425
+White_Eyed_Vireo_0064_159286,the bird has a yellow belly and breast as well as a black eyering,0.78571,0.54973,0.42274,0.28788,0.47978,0.30362,0.41265
+Baltimore_Oriole_0133_87602,the bird has black throat yellow breast and belly yellow and black wings with two wingbars,0.8125,0.46547,0.2492,3e-05,0.51322,0.32696,0.29992
+White_Eyed_Vireo_0012_159495,this small bird has a yellow belly and breast with a green crown and white wingbars,0.9375,0.66144,0.45428,0.29141,0.61307,0.37593,0.34432
+Louisiana_Waterthrush_0042_177551,a small bird has a spotted belly long tarsus and small pointy bill,0.69231,0.53709,0.47161,0.32003,0.54257,0.29213,0.30591
+House_Wren_0046_187477,this smaller bird has a light brown body with darker brown wings and tail,0.85714,0.57417,0.30174,4e-05,0.61685,0.44263,0.12653
+Red_Bellied_Woodpecker_0066_182253,medium sized bird with bright red crown white breast throat and eye patch black and white speckled wings,0.7883,0.62832,0.45365,0.32942,0.51711,0.30467,0.66557
+Tree_Swallow_0049_134740,this large water bird has a bright green head orange bill webbed feet brown neck and light colored body,0.49933,0.28099,0.16394,2e-05,0.33627,0.19222,0.04438
+American_Redstart_0118_103033,a small bird mostly black with striking orange and white markings,0.74708,0.58402,0.41057,5e-05,0.49045,0.21756,0.07299
+Horned_Grebe_0006_34718,a rust colored bird with orange on the sides of its head a black crown and black wings,0.66667,0.56011,0.38891,0.29759,0.43262,0.30509,0.22587
+Warbling_Vireo_0017_158271,the bird has a yellow breast and belly and a yellow bill,0.83333,0.61546,0.42313,0.3029,0.47214,0.19228,0.02502
+Ringed_Kingfisher_0029_73165,this slate blue and brown bird has a long beak a crown that is fluffed up,0.875,0.59161,0.3684,4e-05,0.46565,0.23554,0.10885
+Northern_Waterthrush_0105_176970,the small bird has orange tarsals and feet and a speckled brown and white belly,0.74841,0.54778,0.35084,4e-05,0.50652,0.30465,0.22856
+Bay_Breasted_Warbler_0033_159912,this small bird has a brown head black eyes short black beak brown and white belly and black wings,0.84211,0.68399,0.47926,0.37903,0.57128,0.34482,0.23254
+Blue_Headed_Vireo_0025_156439,this bird has a green yellow and black feathers and a short flat beak,0.85714,0.77033,0.70214,0.62981,0.57069,0.30855,0.33938
+Pine_Warbler_0074_172061,the small bird is primarily yellow in color but the tips of its wings and tail feathers are white and gray,0.66667,0.48305,0.23071,3e-05,0.3697,0.21114,0.12051
+Red_Bellied_Woodpecker_0002_180879,a bird has a red crown a light brown throat and black long outer rectrices,0.6,0.46291,0.36705,0.25337,0.45944,0.29031,0.57327
+Slaty_Backed_Gull_0002_53238,a white and gray bird with a relatively large bely and lightly spotted head,0.71429,0.52414,0.35775,5e-05,0.38771,0.22256,0.0431
+Bobolink_0008_9289,a small bird that is black from it's bill to it's belly with white secondaries and rump,0.70588,0.42008,0.22744,3e-05,0.42657,0.28126,0.14038
+Glaucous_Winged_Gull_0091_44848,medium to large bird with white body gray wings long orange beak and long tarsus,0.66667,0.48795,0.0,0.0,0.43049,0.28965,0.17989
+Horned_Grebe_0093_34720,the brown bird had red eyes and a light colored neck,0.81818,0.57208,0.3313,5e-05,0.51768,0.32892,0.60859
+Slaty_Backed_Gull_0025_796047,this large white bird has flecks of brown in it's feathers gray wings white beak with gray tip and pink feet,0.66667,0.40825,0.20624,3e-05,0.4292,0.30112,0.10721
+Acadian_Flycatcher_0054_29113,there is a small bird with a light brown belly and striped brown wings and back,0.8125,0.65828,0.31398,4e-05,0.51322,0.28476,0.21713
+Black_Capped_Vireo_0012_797473,this bird has a black head with brown spot around its eyes a brown body and white under belly,0.84211,0.64889,0.52968,0.43903,0.49024,0.39276,0.15574
+Mallard_0077_75911,this large water bird has a bright green head orange bill webbed feet brown neck and light colored body,0.89474,0.54612,0.32738,0.2164,0.59119,0.36013,0.47815
+Green_Tailed_Towhee_0068_154783,this is a short and fat bird primarily of a brown and white color it also has a short tan bill that is slightly curved,0.56,0.34157,0.17182,2e-05,0.36205,0.21218,0.00694
+Wilson_Warbler_0025_175859,this is a yellow bird with a black crown on its head,1.0,0.95346,0.89929,0.83445,0.71484,0.42473,0.71368
+Anna_Hummingbird_0024_55760,the bird has a small black bill and a black eyering,0.81818,0.75679,0.63376,0.50226,0.62644,0.28015,0.10738
+Pine_Grosbeak_0050_38475,this is a bird with a red breast and a red head,0.7667,0.62029,0.47356,0.32279,0.55599,0.25476,0.29372
+Black_Throated_Blue_Warbler_0061_161667,this small sturdily built bird has varying shades of blue plumage with black wing tips and white wingbars and belly,0.55,0.38044,0.0,0.0,0.49109,0.24454,0.03875
+Scarlet_Tanager_0083_138500,this colorful bird has a red belly and breast black and gray wings the bill is short and pointed and black tarsus and feet,0.7667,0.46334,0.29976,0.18534,0.55708,0.30788,0.24177
+Le_Conte_Sparrow_0070_795135,the bird has small beak when compared to its body and has brown tarsus and feet and yellowish white belly,0.6,0.47016,0.23071,3e-05,0.4253,0.31389,0.04066
+Pileated_Woodpecker_0116_179948,the head crown and nape are a light blue the beak is small and pointed the throat is white and the chest is white with patches of gray on the sides,0.54839,0.1912,0.0,0.0,0.27383,0.20494,0.01091
+Clay_Colored_Sparrow_0099_110561,this small bird has a brown speckled head throat and breast a white belly brown and white wings and tail gray thighs and pink tarsus and feet,0.66667,0.50637,0.34489,0.20333,0.50206,0.32023,0.0263
+Evening_Grosbeak_0102_37927,this magnificent creature has a bright yellow body black and yellow crown and white and black wings and tail,0.63158,0.49559,0.0,0.0,0.43616,0.22236,0.09145
+Green_Violetear_0077_795696,this colorful bird has a long bill a blue and yellow cheek patch and its inner rectrices is lined with blue feathers,0.72727,0.55829,0.36025,0.22272,0.44771,0.29735,0.1515
+Tree_Swallow_0041_136439,this small bird has a deep blue head wings and tail the belly and throat are white and the feet are black,0.70558,0.49541,0.32274,0.23842,0.55963,0.33296,0.21791
+Black_Throated_Blue_Warbler_0106_161523,the crown is black and the bird has a black bill,0.90909,0.52223,0.31177,4e-05,0.50918,0.3048,0.01629
+Horned_Lark_0097_74496,the bird has a black throat tan wings and a small gray bill,0.92308,0.67937,0.34749,5e-05,0.46154,0.19889,0.06455
+Hooded_Merganser_0083_796773,this bird has a white breast black stripes around its neck and a brown secondary,0.8,0.71714,0.49143,6e-05,0.49212,0.19804,0.01344
+Long_Tailed_Jaeger_0005_797062,black and white feathered bird with large wing span and long beak that curves downward,0.81077,0.40315,0.0,0.0,0.4,0.23545,0.12475
+Seaside_Sparrow_0041_796529,a small bird that has a short rounded crown bright yellow superciliaries and a short white bill,0.70588,0.46967,0.0,0.0,0.47816,0.21743,0.03548
+Cedar_Waxwing_0037_179710,a small bird with and orange beak and white and brown chest with a orange colored head,0.76471,0.48885,0.25162,3e-05,0.42707,0.3148,0.11435
+Chestnut_Sided_Warbler_0126_164090,this white breasted bird has brown wing bars,0.42956,0.20537,0.0,0.0,0.38608,0.18678,0.00955
+Black_Footed_Albatross_0077_796114,this large seabird is mostly a light brown with a long hooked bill dark oval eyes and a white crown and throat,0.68182,0.40291,0.25321,3e-05,0.53043,0.25899,0.06855
+Tennessee_Warbler_0071_175084,the bird is small and fat has a small beak and head and is yellow white and gray color,0.84211,0.30589,0.0,0.0,0.43616,0.21743,0.07921
+Yellow_Throated_Vireo_0080_794990,tiny bird with a black head and yellow breast and tail feathers,0.91667,0.70711,0.46416,6e-05,0.40667,0.21792,0.29636
+Acadian_Flycatcher_0014_795607,this is a green and brown bird with a white belly,0.90909,0.73855,0.62353,0.41723,0.69024,0.30141,0.2371
+Great_Grey_Shrike_0050_797012,the belly and breast are white the head and back are gray and there is a black cheek patch,0.84211,0.61178,0.35312,0.22904,0.36059,0.2434,0.20225
+Cerulean_Warbler_0012_163417,this bird has a white belly and a black crown on its head,1.0,0.91287,0.76888,0.60768,0.57861,0.25391,0.22088
+Pelagic_Cormorant_0011_23667,a white bird with brown speckles with a yellow bill with a black stripe,0.64286,0.44475,0.2545,3e-05,0.40885,0.21516,0.1011
+White_Throated_Sparrow_0118_129084,the bird has a gray belly and a yellow eyebrow,0.73686,0.63419,0.54809,0.443,0.53643,0.26415,0.3604
+Purple_Finch_0096_27688,this is a bird with a red breast and a red head,0.83333,0.6742,0.51471,0.35084,0.58333,0.21373,0.66446
+Hooded_Oriole_0104_90264,this colorful bird has a black beak black tail and yellow body,0.83333,0.61546,0.42313,5e-05,0.58333,0.27045,0.2157
+Least_Auklet_0045_795069,the bird floating in the water has a bright red eyering black and white wingbars hang tight behind the head,0.4,0.29019,0.16725,2e-05,0.40848,0.26226,0.01506
+Shiny_Cowbird_0017_796853,this black bird has black neck throat belly and breast crown eyebrow and black tail,0.53333,0.27603,0.0,0.0,0.40967,0.22018,0.02084
+Rock_Wren_0096_188966,medium sized brown bird with black spots under its belly and dark black and white feathers on it,0.66667,0.343,0.0,0.0,0.35057,0.18354,0.01625
+California_Gull_0059_40764,a medium sized bird with a white belly breast and head a gray back and orange tarsus with webbed feet and a downward curved orange bill,0.69231,0.57646,0.43634,0.29154,0.53275,0.40118,0.15206
+Harris_Sparrow_0034_116439,the bird has a short orange bill for the size of its body and is mostly tan in color,0.57895,0.4393,0.28316,0.19409,0.33627,0.24163,0.21069
+Cardinal_0079_19044,the small bird has a long tail bright red colored body and a red short beak,0.8125,0.61577,0.37836,5e-05,0.63249,0.3094,0.60183
+Blue_Grosbeak_0009_36992,this is a blue bird with gray wings and a white beak,0.91667,0.76376,0.66318,0.55839,0.83333,0.3963,1.96764
+Nelson_Sharp_Tailed_Sparrow_0004_796941,this bird is mustard yellow with a hint of white and small bill,0.84615,0.45993,0.26792,4e-05,0.40291,0.19717,0.00542
+Red_Bellied_Woodpecker_0077_182334,a large bird with a red crown and nape with black and white wings,0.85714,0.67937,0.53583,0.40896,0.66615,0.32582,0.87007
+Blue_Headed_Vireo_0039_156397,a small yet plump bird has a yellow body with darker wingbars separated by a dirty gray nape and a tiny beak,0.60809,0.40745,0.28763,0.186,0.50367,0.23557,0.04076
+Chestnut_Sided_Warbler_0014_163801,this white breasted bird has brown wing bars,0.42956,0.20537,0.0,0.0,0.4094,0.2329,0.00669
+House_Sparrow_0008_111204,a mostly brown bird with black speckles and a white belly,0.81818,0.57208,0.41741,5e-05,0.46131,0.27859,0.12131
+Vermilion_Flycatcher_0006_42564,this colorful bird has a bright red body and head short pointed beak with a brown back and wings and a brown streak through it's eye,0.73077,0.51291,0.40365,0.30434,0.58003,0.30453,0.09917
+Red_Faced_Cormorant_0037_796305,this bird has black wings with white speckles on the primaries and a black tail,0.6,0.41404,0.29766,4e-05,0.42488,0.20202,0.00359
+Pied_Billed_Grebe_0114_35493,this bird has a brown back and orange eyes,0.59656,0.51664,0.40865,0.31762,0.45185,0.21683,0.15161
+Marsh_Wren_0095_188371,this small black bird has a rounded head and a small bill,0.83333,0.6742,0.44964,6e-05,0.60697,0.3453,0.09343
+Gray_Kingbird_0060_795021,a small white bird with a black cheek patch and gray nape,1.0,0.8528,0.6626,0.50424,0.62671,0.31748,0.39526
+Bobolink_0065_9375,the bird is mostly black with a white head and long tarsals,0.83333,0.55048,0.31177,4e-05,0.47656,0.2533,0.05206
+Parakeet_Auklet_0073_795939,the back and head are black the belly is white and the bill is orange short and stocky,0.68319,0.43598,0.32305,0.21473,0.33333,0.29151,0.11366
+Savannah_Sparrow_0011_119459,a brown bird with a cream colored belly,0.5841,0.44154,0.3699,0.29797,0.43324,0.17929,0.05175
+European_Goldfinch_0068_33359,light brown and white bodied bird has bright yellow and black wings with a red white an black head,0.78947,0.62828,0.51841,0.36327,0.54319,0.35361,0.30325
+Eared_Grebe_0034_34142,the bird has a long throat that is black and a piercing red eye,0.85714,0.62897,0.40399,5e-05,0.44743,0.26039,0.11369
+Hooded_Merganser_0084_78954,a swimming bird with green eyes and black white and brown feathers the beak is black and a nose hole can be seen,0.6087,0.37194,0.0,0.0,0.44806,0.26134,0.00958
+Golden_Winged_Warbler_0009_794813,a gray and a brown bird with a black bill and black feet,0.76923,0.71611,0.51908,0.34389,0.51508,0.28845,0.08434
+White_Breasted_Kingfisher_0121_73258,a medium sized bird with a very large and thick red bill,0.83333,0.55048,0.31177,4e-05,0.41667,0.21074,0.35831
+Gray_Crowned_Rosy_Finch_0021_797286,a small brown bird with gray by its eyes and a small amount of pink in its wings,0.66667,0.39606,0.21403,3e-05,0.49898,0.24549,0.06211
+Red_Winged_Blackbird_0020_4050,this bird is all black with red coverts and a pointy beak,1.0,0.8528,0.6626,0.42401,0.69847,0.28946,0.35233
+Marsh_Wren_0040_188252,a small bird with a short straight bill and a white breast sits in some rushes,0.5625,0.47434,0.36396,4e-05,0.4399,0.21181,0.00875
+Swainson_Warbler_0018_174715,this tiny baby bird has brown tan and white feathers,0.8,0.42164,0.0,0.0,0.44721,0.26547,0.0732
+Tropical_Kingbird_0085_69737,a small beautiful black bird with a yellow belly and a gray crown,0.92308,0.83205,0.68018,0.50087,0.51508,0.3247,0.5297
+Sage_Thrasher_0079_155718,this bird is brown with black spots a red malar stripe and a pointy beak,0.8,0.63246,0.53583,0.44285,0.6803,0.32849,0.36037
+Pomarine_Jaeger_0048_795771,a big bird with a white underbelly and black feathers,0.65498,0.54582,0.3936,5e-05,0.4431,0.21309,0.10984
+Least_Flycatcher_0011_30222,the bird has gray crown belly and white abdomen with black tarsus and feet,0.85714,0.51355,0.0,0.0,0.47978,0.30471,0.20759
+Golden_Winged_Warbler_0071_164370,a gray bird with gray feathers and yellow markings,0.53382,0.46231,0.0,0.0,0.42361,0.22324,0.20748
+White_Breasted_Nuthatch_0095_86425,this bird has a long thin beak and particularly rounded head and shoulder area bird is mainly white except for a blue cap and blue and black wings,0.57143,0.41148,0.29643,0.17966,0.40727,0.29421,0.01884
+Crested_Auklet_0073_785248,here we have a bird soaring above the water and it's color is dark brown he seems to have a long dark colored bill with a white ring around it on the upper part near the bill,0.40541,0.21224,0.10877,1e-05,0.28448,0.20656,0.01021
+Mangrove_Cuckoo_0051_794627,the bird has a thick belly that is yellow and possesses a tiny bill,0.78571,0.54973,0.42274,0.28788,0.60805,0.25203,0.07412
+Common_Raven_0095_101831,the bird has white crown and throat with grayish white breast and belly and black tarsus and feet,0.61111,0.42396,0.22396,3e-05,0.43262,0.27683,0.15079
+Myrtle_Warbler_0008_166927,this small bird has a short bill with gray yellow white and black coloring throughout its body with a mostly white flank,0.68182,0.50965,0.37313,0.22867,0.59223,0.34195,0.09059
+Pied_Kingfisher_0014_72119,this bird has a white belly and a black crown on its head,0.84615,0.75107,0.58976,0.37845,0.56407,0.24952,0.07396
+Orchard_Oriole_0075_91847,this bird is mostly black with a short and fat beak and amber colored sides,0.66667,0.43644,0.2447,3e-05,0.43416,0.24803,0.02192
+White_Pelican_0075_96422,this bird is nearly all white except for its large yellow beak made for catching fish,0.5,0.31623,0.19259,3e-05,0.36659,0.23997,0.10973
+Marsh_Wren_0019_188460,there is a small bird with a white belly brown wings and a sharp black beak,0.9375,0.79057,0.64462,0.49862,0.5,0.31361,0.33016
+Prothonotary_Warbler_0098_173913,the bird has a black crown and has long white feathers on its cheek patches,0.46667,0.40825,0.33755,0.23794,0.3618,0.17705,0.00884
+Chestnut_Sided_Warbler_0044_163975,the bird has a yellow crown and a skinny tarsus that is black,0.84615,0.75107,0.6353,0.56591,0.50763,0.27941,0.39907
+Ruby_Throated_Hummingbird_0079_58075,a small bird with a white underbelly and yellow markings,0.7,0.62361,0.57934,0.53728,0.66099,0.30323,0.06242
+Black_Throated_Sparrow_0001_107233,the bird's head is huge relative to it's body and it's eyes are quite large,0.26667,0.0,0.0,0.0,0.15118,0.10542,0.01459
+Horned_Grebe_0070_34514,the bird has yellow eyes and black poof of feathers on it's crown and a dark colored body,0.66667,0.48507,0.245,3e-05,0.39869,0.20568,0.0991
+Rose_Breasted_Grosbeak_0012_39149,this little bird has unique coloring with black and white wings a bright red breast and a white beak area,0.8,0.68056,0.50483,0.35075,0.53982,0.32239,0.32647
+Parakeet_Auklet_0028_795944,the bird has a white eyering and a white breast and belly,0.91667,0.70711,0.5848,0.3861,0.58095,0.26859,0.05795
+Ovenbird_0003_92910,a small bird with a small rounded head light brown crown and throat white breast side and primaries with black spotting and a white belly,0.68,0.55827,0.40767,0.28015,0.46168,0.29585,0.01863
+Red_Legged_Kittiwake_0069_795435,a bird with small rounded bill black primaries and white body,0.66407,0.34824,0.0,0.0,0.37423,0.19885,0.00519
+Nashville_Warbler_0129_167053,the bird checkerboard orange and black primaries and wood bark colored secondaries,0.41667,0.19462,0.0,0.0,0.29048,0.12427,0.00109
+Field_Sparrow_0029_113434,this bird is mostly gray with a red spot at the nape of the neck and a black spot at the breast and a beak that is thin and long,0.63333,0.36199,0.0,0.0,0.38915,0.27962,0.00045
+Evening_Grosbeak_0122_37864,this is a round green and yellow bird with a short narrow beak and black eyes,0.71703,0.35575,0.19981,3e-05,0.51322,0.31373,0.1759
+Western_Meadowlark_0015_78610,the bird has a curved foot and a white breast that is spotted,0.84615,0.53109,0.37153,0.2676,0.56407,0.2248,0.08751
+Gray_Catbird_0027_20968,a long skinny black billed bird with gray breast and black crown,0.75,0.58387,0.32425,4e-05,0.52586,0.2361,0.04747
+Western_Gull_0115_54950,this large light gray bird has darker gray wings and a gray speckled head with a black tipped bright orange beak and black legs and feet,0.80769,0.53923,0.28937,3e-05,0.49755,0.31168,0.05706
+American_Goldfinch_0056_32169,bright yellow bird with black wings a black head and an orange bill,0.84615,0.70256,0.51251,6e-05,0.54257,0.34225,0.59977
+Brown_Thrasher_0012_155121,this is a brown bird with a white belly and breast,1.0,0.89443,0.70844,8e-05,0.54814,0.23779,0.25735
+Philadelphia_Vireo_0002_156591,the bird has a small bill and a small black eyering,0.81818,0.70065,0.60201,7e-05,0.46131,0.26125,0.04125
+Brewer_Sparrow_0019_107452,this is a white bird with brown spots and brown stripes on its head,0.92857,0.70711,0.43679,5e-05,0.5,0.24931,0.37194
+Brewer_Blackbird_0097_2322,a entirely black bird with orange eyes and voluminous feathers around the nape and head,0.53333,0.27603,0.1803,3e-05,0.39559,0.24852,0.05687
+Hooded_Oriole_0060_90879,a bird with a slightly hooked bill black breast yellow flank white wingbars and yellow crown,0.6875,0.30277,0.18708,3e-05,0.55455,0.28296,0.07038
+Bohemian_Waxwing_0002_177986,the bird has a black bill and a black throat as well as a white belly,0.75,0.5,0.32932,0.22894,0.4399,0.20326,0.00467
+Philadelphia_Vireo_0007_156617,the bird has two tarsus that are black as well as curved feet,0.38462,0.31009,0.206,3e-05,0.29433,0.13871,0.00393
+Herring_Gull_0052_46810,a medium sized bird that has a white belly and head and dark gray wings,1.0,0.92582,0.84033,0.76704,0.67984,0.36228,0.78538
+Eared_Grebe_0053_34084,the bird has a long throat that is black and a red eyering,1.0,0.70711,0.51471,0.40638,0.5721,0.29246,0.24597
+American_Three_Toed_Woodpecker_0004_179908,this bird has a white and black speckled breast and belly wit a yellow crown and white and black nape,0.7,0.50783,0.30601,0.20262,0.47822,0.26601,0.02957
+Black_And_White_Warbler_0095_160406,the bird had a white head with a black crown and speckled body,0.92308,0.5547,0.38246,5e-05,0.45924,0.26379,0.11703
+Song_Sparrow_0061_120891,bird with brown and black feathers brown legs and long tail feathers,0.75,0.52223,0.0,0.0,0.44721,0.22916,0.359
+Fish_Crow_0028_25968,this imposing bird is all black including its eyes feet and sharp pointed bill and it has longer tail feathers,0.5429,0.35955,0.23511,0.16218,0.47656,0.24873,0.1319
+Black_Billed_Cuckoo_0090_26311,a small brown bird with a white throat and a flat beak,0.83333,0.6742,0.51471,0.35084,0.60697,0.28633,0.11682
+Philadelphia_Vireo_0085_794757,bird with small wing span very long pointed beak and large round eyes,0.53846,0.29957,0.0,0.0,0.32232,0.2259,0.07494
+Red_Cockaded_Woodpecker_0029_794724,this is a bird with brown and white feathers and a white face,0.92308,0.62017,0.41199,5e-05,0.48349,0.22449,0.05693
+Tree_Sparrow_0057_123665,a small brown bird with a gray underbelly,0.75,0.56695,0.47496,0.3826,0.33152,0.15094,0.0929
+Chuck_Will_Widow_0053_796953,this bird has a very large head and its feathers look to be very speckled with brown and black,0.68421,0.51583,0.36077,0.23275,0.41822,0.28931,0.15967
+American_Pipit_0002_100023,this small brown bird looks like your average sparrow with beady black eyes and brown wood patterned feathers,0.47027,0.26504,0.0,0.0,0.39869,0.22755,0.04116
+Black_Throated_Blue_Warbler_0060_161644,this bird has a blue head black throat a light gray belly black coverts a short break and black legs,0.65,0.45306,0.28359,0.19138,0.48606,0.23225,0.11191
+Great_Grey_Shrike_0042_797056,this bird matches his perch of pussy willows in tones of grays and whites with his stand out wings of black,0.33333,0.1291,0.0,0.0,0.3187,0.18046,0.00333
+Black_Capped_Vireo_0010_155832,a small bird with a white belly and black and yellow feathers on the top of its body,0.77778,0.70941,0.63133,0.56326,0.69397,0.32328,0.17618
+Mourning_Warbler_0078_795377,a small bird with a gray head and gray nape with yellow and gray covering the rest of its body the bill is short and pointed,0.84615,0.73589,0.6088,0.49256,0.57457,0.33801,0.20271
+Brewer_Sparrow_0076_107393,the bird has a tiny bill that is yellow as well as a white breast,0.6,0.35857,0.21465,3e-05,0.3618,0.19821,0.00399
+Lincoln_Sparrow_0032_117747,the bird has a small bill that is light brown,0.9,0.7746,0.60822,0.50353,0.6,0.31258,0.3544
+Swainson_Warbler_0038_794882,a medium sized bird with a white and yellow breast and small bill eats a moth on a tree,0.63158,0.32444,0.18363,2e-05,0.42021,0.25625,0.00669
+Cedar_Waxwing_0092_179123,the bird is brown and gray with a yellow tip on the tail and black eye markings,0.70588,0.46967,0.245,3e-05,0.45963,0.27044,0.16133
+Crested_Auklet_0003_794962,this small black bird has webbed feet white eyes and orange on its beak,0.78571,0.54973,0.29311,4e-05,0.55455,0.36294,0.33098
+Fox_Sparrow_0104_114908,a small bird with a tan white belly and tan and brown markings on the rest of its body with pink feet and a small bill,0.73077,0.45234,0.20429,2e-05,0.42288,0.2644,0.03286
+Orchard_Oriole_0095_91345,a small sized bird with a brown belly and black head,0.90909,0.6742,0.36964,5e-05,0.63636,0.32801,0.14978
+Bohemian_Waxwing_0095_177709,a striking gray bird with red crown black cheek patch and throat and yellow white and red wings and tail feather,0.57143,0.47809,0.39181,0.31643,0.50455,0.29156,0.39808
+Gray_Catbird_0074_19601,the bird has sharp and pointed beak with gray wings throat breast belly and abdomen it has brown tarsus and feet,0.47619,0.26726,0.15549,2e-05,0.34463,0.23388,0.02419
+Western_Gull_0124_53838,the yellow bill of the bird is curved with the orange feet are webbed,0.71429,0.406,0.0,0.0,0.27416,0.20018,0.22868
+Palm_Warbler_0092_170604,this small bird has a short bill with gray yellow white and black coloring throughout its body with a mostly white flank,0.78182,0.56584,0.39406,0.23553,0.44983,0.29635,0.14054
+Scott_Oriole_0068_795804,a small black bird with a yellow breast and white streak on the wing,0.78571,0.60219,0.49444,0.32377,0.5,0.24602,0.24596
+Loggerhead_Shrike_0032_106521,this cute little bird has a plain white belly black eyebrows and little dark brown spots along it's otherwise light brown body,0.5,0.30861,0.16824,2e-05,0.43339,0.23023,0.0246
+Savannah_Sparrow_0022_118989,this small brown bird has a long tail and a white breast,0.91667,0.76376,0.66318,0.50457,0.47193,0.24959,0.24073
+Ivory_Gull_0107_49186,a bird with gray and white mottled chest a bill that is pink with a black tip and a long black undertail coverts,0.52174,0.40744,0.0,0.0,0.37693,0.25787,0.0044
+Hooded_Oriole_0096_90311,this yellow bird has a large body and black wings and chin with white wingbars,0.81077,0.69828,0.55982,0.40668,0.60099,0.279,0.156
+House_Sparrow_0092_111413,this bird has a light gray belly white wingbar brown secondaries and primaries a black bill and black eyes and tan feet,0.60809,0.37195,0.23645,0.16058,0.51834,0.28844,0.02951
+Black_And_White_Warbler_0078_160365,a very round bird that is brown with a cream colored speckled belly,0.61538,0.39223,0.0,0.0,0.32232,0.20953,0.02478
+Savannah_Sparrow_0124_118820,a bird has a brown crown a brown spotted breast and belly and long brown outer rectrices,0.58824,0.42875,0.0,0.0,0.39397,0.25753,0.14123
+Scissor_Tailed_Flycatcher_0085_41830,this multicolored bird has a black bill with a white belly and breast black wings and an orange flank and abdomen,0.85714,0.71714,0.47662,0.27849,0.57204,0.33352,0.07346
+Worm_Eating_Warbler_0085_795540,this is a small yellow bird that has black stripes on its head,1.0,0.6455,0.42313,0.29502,0.53846,0.26067,0.47453
+Artic_Tern_0032_141313,this striking bird is black and white and the black is on the crown and nape and the white covers the rest of the body he has orange feet tarsus and a long downward curved bill that is pointy,0.61538,0.40242,0.23592,2e-05,0.34692,0.2859,0.00956
+California_Gull_0074_41358,this medium size bird has white gray and black feathers and a yellow beak that slightly curves downward,0.83333,0.66421,0.47957,0.29283,0.47563,0.3286,0.36355
+White_Pelican_0079_97380,this bird is almost completely white with a rust colored crown and speckles on it's back,0.5,0.36515,0.21197,3e-05,0.47235,0.19879,0.04329
+Red_Eyed_Vireo_0030_156987,this is a bird with a white belly yellow tail and a yellow cheek patch,0.53333,0.43644,0.3083,4e-05,0.44341,0.22959,0.04722
+Clay_Colored_Sparrow_0062_110908,this plain colored bird has a white belly light brown back black eyes black tan and orange bill and tan feet,0.59026,0.41091,0.29403,0.2278,0.51549,0.3345,0.08056
+White_Throated_Sparrow_0020_129007,the small bird has brown stripes around the crown and a white belly with brown speckles,0.8125,0.57009,0.28527,4e-05,0.51322,0.28378,0.08011
+Summer_Tanager_0006_140137,this bird is bright red with a fat black beak,0.81435,0.63982,0.51789,0.36606,0.69459,0.30323,0.84374
+Florida_Jay_0054_65046,bird tail is blue with a little black in it wings are blue head is blue with a little gray and beak is short and blck,0.69231,0.40762,0.19059,2e-05,0.42668,0.25888,0.10605
+Lazuli_Bunting_0031_15018,this bird has a blue head and back an orange breast and cream wingbars lined with black coverts,0.83333,0.62622,0.49671,0.39567,0.54222,0.2893,0.49878
+Groove_Billed_Ani_0091_1728,the bird is black with a thick black beak and black feet and tarsals,0.92857,0.84515,0.70949,0.60031,0.47978,0.29526,0.49041
+Ovenbird_0034_93006,a small bird with black and light brown markings and beak,0.74708,0.58402,0.41057,5e-05,0.61507,0.32887,0.09596
+Dark_Eyed_Junco_0099_67868,the bird has a brown head and a white body with a long gray tail,0.8,0.53452,0.35292,4e-05,0.41448,0.25165,0.16043
+Whip_Poor_Will_0046_796440,this is a large brown and white spotted bird with a downward pointing beak,0.71429,0.46881,0.26359,4e-05,0.40885,0.22326,0.06222
+Great_Crested_Flycatcher_0108_29712,a bird with a triangular pointed bill and a mottled gray and white breast,0.85714,0.62897,0.46245,0.30793,0.5,0.27037,0.09266
+Green_Violetear_0047_795677,this neon green and blue bird has a very long and thin black beak,0.92857,0.84515,0.70949,0.55865,0.59869,0.34066,0.92038
+Great_Crested_Flycatcher_0049_29474,a green bird with a gray small foot and a black eyering,0.83333,0.6742,0.44964,6e-05,0.44721,0.22861,0.15707
+Nighthawk_0057_82640,the bird has very small beak when compared to its body brown and white wings with two wingbars,0.72222,0.41223,0.0,0.0,0.30808,0.27961,0.06335
+Wilson_Warbler_0129_175256,this is a small yellow bird with some orange on its supercilliary and black crown,0.81077,0.69828,0.51969,0.38462,0.58968,0.3564,0.26366
+Horned_Puffin_0052_100977,the bird has two large gray wingbars and orange feet,0.49124,0.29896,0.0,0.0,0.42479,0.18036,0.13065
+Pine_Grosbeak_0115_38330,this is a gray bird with a pink breast and head,0.81818,0.57208,0.41741,0.30878,0.43008,0.18802,0.02655
+Golden_Winged_Warbler_0060_164368,the bird has a gray body and a yellow head with black cheek patches,0.85714,0.62897,0.50899,0.3935,0.527,0.25837,0.39555
+Northern_Flicker_0096_28623,this is a white bird with black spots and a red cheek patch,0.92308,0.7338,0.58069,7e-05,0.62693,0.29873,0.48115
+Elegant_Tern_0050_150521,white body with black head tail and feathers with a medium sized orange beak,0.71429,0.52414,0.28395,4e-05,0.47978,0.2983,0.49669
+White_Crowned_Sparrow_0113_128095,this is a short bird with a long neck and a short orange beak,0.78571,0.54973,0.3693,5e-05,0.54604,0.2627,0.07158
+Evening_Grosbeak_0132_38025,this bird has a unique head with the pattern appearing as if it has a mask on,0.61009,0.37922,0.26246,0.1868,0.4372,0.15199,0.00057

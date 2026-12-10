@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.7139075392547131,
+    "bleu2": 0.5004348294440092,
+    "bleu3": 0.3301913712884479,
+    "bleu4": 0.20868836942247007,
+    "rouge_l": 0.46536378173814547,
+    "meteor": 0.25311892467474184,
+    "cider": 0.173008566091457,
+    "n_images": 5794
+  },
+  "diagnostics": {
+    "n_captions": 5794,
+    "unique_captions": 3056,
+    "unique_ratio": 0.5274421815671384,
+    "avg_length": 16.168967897825336,
+    "vocab_used": 1248,
+    "most_common": "small brown bird with black spots across the back of its feathers but has a white body and orange feet",
+    "most_common_share": 0.0015533310321021747,
+    "copied_from_train": 1.0
+  }
+}

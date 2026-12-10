@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.4321274472118293,
+    "bleu2": 0.2545934549666553,
+    "bleu3": 0.1488924635312506,
+    "bleu4": 0.0746831966392357,
+    "rouge_l": 0.32271246083473687,
+    "meteor": 0.13071412579649275,
+    "cider": 0.03424279776128071,
+    "n_images": 5794
+  },
+  "diagnostics": {
+    "n_captions": 5794,
+    "unique_captions": 1449,
+    "unique_ratio": 0.25008629616845013,
+    "avg_length": 8.09958577839144,
+    "vocab_used": 320,
+    "most_common": "a small bird perched on a branch of a tree",
+    "most_common_share": 0.09302726958923024,
+    "copied_from_train": 0.0
+  }
+}

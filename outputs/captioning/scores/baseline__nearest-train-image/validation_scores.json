@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.7067014198504213,
+    "bleu2": 0.49635064943831514,
+    "bleu3": 0.3254317759020044,
+    "bleu4": 0.20433426412686387,
+    "rouge_l": 0.4623184583742953,
+    "meteor": 0.2514164373468745,
+    "cider": 0.1713253120558788,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 795,
+    "unique_ratio": 0.8843159065628476,
+    "avg_length": 16.216907675194662,
+    "vocab_used": 635,
+    "most_common": "the bird is black with a thick belly and the eye is red",
+    "most_common_share": 0.004449388209121246,
+    "copied_from_train": 1.0
+  }
+}

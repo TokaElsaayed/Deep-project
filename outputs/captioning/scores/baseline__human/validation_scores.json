@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.7358967354186083,
+    "bleu2": 0.5308653138125419,
+    "bleu3": 0.36277924390528554,
+    "bleu4": 0.2386845412909197,
+    "rouge_l": 0.48434003563137823,
+    "meteor": 0.27126230205517066,
+    "cider": 0.23400921648100947,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 899,
+    "unique_ratio": 1.0,
+    "avg_length": 16.28698553948832,
+    "vocab_used": 722,
+    "most_common": "the bird has a tiny throat and a breast that is white",
+    "most_common_share": 0.0011123470522803114,
+    "copied_from_train": 0.013348164627363738
+  }
+}
