@@ -138,7 +138,7 @@ def main(argv=None) -> None:
     notes = (f"zero-shot, beams {args.beams}, BLIP processor 384x384 full image (ours: 128x128 crop)"
              + (f", random subset of {len(predictions)} (seed {cfg['seed']})" if limit else ""))
     tracker = get_tracker(args.tracker, experiment=tracking_experiment(cfg))
-    with tracker.run(f"captioning/m3/{run}/{split}", tags={"task": "captioning", "type": "benchmark",
+    with tracker.run(f"caption/m3/{run}/{split}", tags={"task": "captioning", "type": "benchmark",
                                                            "smoke": str(args.smoke)}):
         tracker.log_params({"model": args.model, "split": split, "num_beams": args.beams, "limit": limit,
                             "max_new_tokens": args.max_new_tokens, "prompt": args.prompt})

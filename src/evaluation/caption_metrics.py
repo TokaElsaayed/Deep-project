@@ -348,7 +348,7 @@ def run_baselines(cfg: dict, splits: Sequence[str], tracker_backend: str = "none
             runs["baseline/nearest-train-image"] = (nn_preds, refs, "caption 1 of the nearest train image "
                                                                      "(cosine, pooled frozen encoder features)")
         for run, (predictions, run_refs, notes) in runs.items():
-            with tracker.run(f"captioning/m3/{run}/{split}", tags={"task": "captioning", "type": "baseline",
+            with tracker.run(f"caption/m3/{run}/{split}", tags={"task": "captioning", "type": "baseline",
                                                                     "smoke": str(cfg.get("smoke"))}):
                 tracker.log_params({"run": run, "split": split, "notes": notes})
                 entries[run] = score_and_record(cfg, run, split, predictions, run_refs, train_captions, notes,
