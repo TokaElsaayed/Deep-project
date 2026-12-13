@@ -1,0 +1,900 @@
+image_id,prediction,bleu1,bleu2,bleu3,bleu4,rouge_l,meteor,cider
+Yellow_Throated_Vireo_0032_159632,this bird has wings that are black and white and has a yellow belly,1.0,0.91987,0.82627,0.74478,0.85806,0.48201,1.29773
+Red_Headed_Woodpecker_0078_183427,this bird has a white belly and breast with a black crown and a long pointy bill,0.88235,0.74261,0.63608,0.4846,0.55996,0.31911,0.12335
+Red_Winged_Blackbird_0054_4625,this bird has a black crown a black bill and a black belly,0.84615,0.75107,0.53583,6e-05,0.54257,0.31663,0.11384
+Sayornis_0010_98611,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.62131,0.29524,4e-05,0.65662,0.30859,0.16208
+Blue_Grosbeak_0107_36696,this bird is blue with black and has a very short beak,1.0,0.90453,0.83045,0.75105,0.91667,0.50168,1.86833
+Crested_Auklet_0077_785257,this bird has a black crown and a black bill and a white belly,0.92857,0.70711,0.59282,0.48823,0.5501,0.22914,0.14456
+Caspian_Tern_0006_145594,this bird has a white belly and breast with a black crown and long pointy bill,0.93941,0.80447,0.73113,0.6416,0.67478,0.33458,0.32864
+Pine_Grosbeak_0003_38437,this bird has a brown crown a white belly and a brown back,0.92308,0.78446,0.5516,0.35993,0.59739,0.28403,0.11899
+Yellow_Breasted_Chat_0094_21693,this bird has a yellow belly and breast with a gray crown and short pointy bill,1.0,0.85635,0.63981,0.37675,0.70276,0.40317,0.80809
+Blue_Winged_Warbler_0044_161760,this bird has wings that are gray and has a yellow belly,1.0,1.0,1.0,0.9036,0.96408,0.56928,1.34471
+Chestnut_Sided_Warbler_0121_164125,this bird has a yellow belly and breast with a black crown and a long pointy bill,0.82353,0.60025,0.45801,0.34228,0.63212,0.33255,0.37072
+Long_Tailed_Jaeger_0032_61177,this bird has a black crown a long bill and a white belly,1.0,0.86603,0.69857,0.56551,0.64465,0.33803,0.39893
+Western_Grebe_0061_36181,this bird has a long neck and a long neck with a long neck and a long neck,0.72222,0.65179,0.57069,0.47184,0.61616,0.28434,0.31967
+Brandt_Cormorant_0072_23069,this bird is all black with a long neck and a long beak,1.0,0.8165,0.56652,0.36721,0.54162,0.31916,0.21643
+Yellow_Warbler_0087_176591,this bird has a yellow belly and breast with a black crown and black bill,0.86667,0.65828,0.46416,0.3593,0.54042,0.25687,0.36826
+Black_Capped_Vireo_0041_797452,this bird has a black crown with a yellow throat and a black cheek patch,0.93333,0.7746,0.56941,0.41882,0.55708,0.25059,0.24952
+Horned_Lark_0091_74087,this bird has a black crown as well as a white belly,0.75,0.69085,0.62027,0.53107,0.75,0.41096,0.17704
+Prothonotary_Warbler_0096_174372,this bird has a yellow belly and breast with a black crown and black bill,0.93333,0.7746,0.51734,0.38976,0.63294,0.35714,0.86186
+Black_Tern_0066_144541,this bird has a long black bill with a white breast,1.0,0.89443,0.70844,0.54602,0.57344,0.27396,0.35741
+Chipping_Sparrow_0071_108735,this bird has a red crown a short bill and a red breast,0.92308,0.62017,0.47161,0.32003,0.60621,0.25602,0.46995
+Red_Faced_Cormorant_0030_796325,this bird has a black crown a long bill and a black throat,0.84615,0.75107,0.58976,0.45005,0.56407,0.33594,0.75518
+Sooty_Albatross_0057_796354,this bird has wings that are gray and has a black bill,1.0,0.90453,0.74235,0.60768,0.8737,0.44037,0.51782
+Cerulean_Warbler_0060_797209,this bird has a black crown and a black bill,0.81435,0.70088,0.60573,0.48959,0.56656,0.27224,0.13166
+Black_Footed_Albatross_0039_796132,this bird has a long curved bill a white breast and a long neck,0.73155,0.6056,0.52205,0.43598,0.60805,0.28706,0.14686
+Least_Auklet_0040_795100,this bird has wings that are black and has a white belly,1.0,0.95346,0.89929,0.83445,0.78879,0.43501,0.2654
+Ringed_Kingfisher_0108_73169,this bird has a white belly and breast with a black crown and a short pointy bill,0.77648,0.56595,0.34276,0.2282,0.48751,0.24771,0.04464
+Vesper_Sparrow_0076_125737,this bird has a white belly and breast with a short pointy bill,1.0,1.0,1.0,0.94574,0.92308,0.51618,0.91414
+Brewer_Sparrow_0022_107440,this bird has a brown crown a white belly and a brown and white spotted breast,0.8125,0.69821,0.55839,0.44771,0.58654,0.34214,0.3481
+Least_Tern_0122_153012,this bird has a white belly and breast with a black crown and a pointy bill,1.0,0.93095,0.87978,0.80457,0.65357,0.33403,0.22203
+Parakeet_Auklet_0004_795921,this bird has a white belly and breast with a black crown and a short pointy bill,0.94118,0.8044,0.72951,0.6863,0.78794,0.47548,0.34448
+Gadwall_0042_31411,this bird has a brown crown a black bill and a brown belly,0.84615,0.70256,0.56408,0.43528,0.51423,0.2639,0.07508
+Palm_Warbler_0133_169575,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.6865,0.58303,0.81971,0.46407,0.49322
+Western_Gull_0022_54607,this bird has a white body gray wings and a yellow bill,0.91667,0.8165,0.64366,0.49339,0.6785,0.30389,0.28083
+Downy_Woodpecker_0007_184051,this bird has a black crown black primaries and a white belly,0.91667,0.76376,0.55934,0.37342,0.61409,0.25255,0.07055
+Clark_Nutcracker_0058_85384,this bird has a gray crown a black bill and a white belly,0.92308,0.78446,0.5516,0.35993,0.64465,0.38065,0.30153
+Indigo_Bunting_0017_11574,this bird has a blue crown with a blue and black bill,0.91667,0.76376,0.55934,0.37342,0.56037,0.28438,0.74673
+Frigatebird_0045_42823,this bird has wings that are black and has a long bill,1.0,1.0,1.0,1.0,1.0,1.0,1.09888
+Gray_Crowned_Rosy_Finch_0075_27165,this bird has a brown crown brown primaries and a brown belly,0.7054,0.52097,0.41001,0.28375,0.41781,0.15535,0.04312
+Chestnut_Sided_Warbler_0097_163750,this bird has wings that are black and white and has a yellow belly,1.0,0.87706,0.76558,0.63557,0.78005,0.40009,0.69319
+Tennessee_Warbler_0062_174949,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.62131,0.42581,5e-05,0.57277,0.256,0.42775
+Pine_Warbler_0126_171282,this bird has wings that are black and has a yellow belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,1.99211
+Fox_Sparrow_0110_115172,this bird has a brown crown a white belly and a brown bill,1.0,0.76376,0.64244,0.40353,0.59739,0.32719,0.36947
+Western_Wood_Pewee_0054_97982,this bird has a gray crown a white belly and a black bill,0.92308,0.87706,0.7045,0.43242,0.59606,0.33594,0.51193
+Common_Raven_0121_101744,this bird has wings that are black and has a thick bill,1.0,1.0,1.0,1.0,1.0,1.0,2.43667
+Western_Gull_0051_54320,this bird has a white belly and breast with a gray crown and long pointy bill,1.0,0.85635,0.59394,0.46892,0.61964,0.39693,0.403
+Spotted_Catbird_0024_796791,this bird has wings that are green and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,1.91352
+Black_And_White_Warbler_0098_160808,this bird has a black crown white throat and black and white striped wings,0.79805,0.63253,0.53742,0.40261,0.58795,0.30899,0.06817
+Cedar_Waxwing_0031_178929,this bird has a white belly and breast with a short pointy bill,0.84615,0.65044,0.48684,0.38976,0.54162,0.25035,0.05559
+Purple_Finch_0032_27305,this bird has a red crown a short bill and a brown belly,0.92308,0.62017,0.51908,0.34389,0.51508,0.33619,1.27758
+Red_Breasted_Merganser_0040_79207,this bird has a long neck with a long neck and a long pointed bill,0.73333,0.60553,0.43902,0.34461,0.53635,0.23252,0.04832
+Clark_Nutcracker_0063_84869,this bird has a gray belly and breast with a black crown and black bill,0.93333,0.7746,0.51734,0.32775,0.63294,0.32774,0.23635
+Rose_Breasted_Grosbeak_0019_39274,this bird has a white belly and breast with a black crown and white wingbars,0.93333,0.8165,0.67511,0.56591,0.63294,0.35074,0.21928
+American_Goldfinch_0014_32154,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,1.93881
+Clay_Colored_Sparrow_0043_110685,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.9592
+Clay_Colored_Sparrow_0098_110735,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.74261,0.60422,0.50105,0.65154,0.40769,0.30477
+Anna_Hummingbird_0118_55773,this bird has a long pointed bill with a white belly,1.0,0.83666,0.61564,7e-05,0.51768,0.29746,0.18989
+Ruby_Throated_Hummingbird_0042_57431,this bird has a white belly and breast with a long black bill and a long black bill,0.83333,0.62622,0.46111,0.33813,0.51711,0.27552,0.10574
+Blue_Jay_0027_63133,this bird has a blue crown and a white belly,0.81873,0.81873,0.74387,0.55704,0.71554,0.3522,0.91232
+Black_Tern_0053_143882,this bird has a black crown a black bill and a black breast,0.92308,0.87706,0.74864,0.64006,0.72523,0.36137,0.45324
+Ivory_Gull_0067_49659,this bird has a white body with a black crown and a long hooked bill,0.93333,0.7746,0.65181,0.4635,0.71206,0.40697,0.11055
+Eastern_Towhee_0002_22318,this bird has a black crown a white belly and a black back,0.84615,0.75107,0.7107,0.65089,0.67694,0.33594,0.23024
+Chuck_Will_Widow_0050_22750,this bird has a brown crown with a brown and white spotted belly,0.84615,0.79663,0.61337,0.38976,0.61538,0.35383,0.27337
+Brewer_Blackbird_0139_2567,this bird is black with blue and has a long pointy beak,0.83333,0.6742,0.44964,6e-05,0.64844,0.32806,0.20382
+Horned_Lark_0059_74144,this bird has a yellow belly and breast with a black crown and brown wings,1.0,0.70711,0.42529,5e-05,0.43049,0.32995,0.77463
+Hooded_Warbler_0041_164807,this bird has a yellow belly and breast with a black crown and black cheek patch,0.82199,0.68067,0.6015,0.5008,0.70276,0.38623,0.51054
+Cliff_Swallow_0005_133696,this bird has wings that are black and has a red belly,0.91667,0.8165,0.69336,0.57735,0.66667,0.30826,0.23083
+Blue_Grosbeak_0043_37200,this bird is blue with black and has a very short beak,1.0,0.90453,0.83045,0.78608,0.83333,0.42385,2.19308
+Laysan_Albatross_0040_472,this bird has wings that are gray and has a white belly,0.91667,0.86603,0.80671,0.73489,0.91667,0.49516,0.5995
+Pileated_Woodpecker_0088_180054,this bird has a long pointed bill with a white breast,0.83009,0.61561,0.48679,0.33874,0.46983,0.29304,0.14026
+White_Eyed_Vireo_0050_158829,this bird has a yellow belly and breast with a gray crown and yellow bill,0.93333,0.8165,0.6353,0.50317,0.72361,0.34461,0.29981
+Great_Grey_Shrike_0070_106547,this bird has a white belly and breast with a black crown and black cheek patch,0.82199,0.68067,0.57137,0.4052,0.63249,0.32112,0.07484
+Boat_Tailed_Grackle_0085_33384,this bird is all black and has a long pointy beak,1.0,1.0,1.0,1.0,1.0,1.0,1.04544
+Mockingbird_0057_79643,this bird has a white belly and breast with a gray crown and black wings,0.93333,0.7303,0.58976,0.47587,0.71206,0.37963,0.33473
+Rock_Wren_0021_189175,this bird has wings that are brown and has a short bill,1.0,0.8528,0.75849,0.66362,0.75,0.32847,0.48886
+Florida_Jay_0093_64675,this bird has a blue crown a white belly and a blue back,1.0,0.8165,0.62353,7e-05,0.59606,0.33594,0.97651
+Least_Flycatcher_0026_30434,this bird has wings that are gray and has a white belly,1.0,0.90453,0.83045,0.7103,0.68284,0.33285,0.4312
+Worm_Eating_Warbler_0057_176006,this bird has a brown crown a white belly and a small bill,0.92308,0.78446,0.60712,0.45995,0.5721,0.27392,0.23471
+Nashville_Warbler_0102_167195,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.82353,0.78591,0.62748,0.47968,0.57698,0.28558,0.6399
+Carolina_Wren_0043_186286,this bird has a brown crown with a brown and white belly,1.0,0.79772,0.63376,0.53971,0.71484,0.31364,0.26149
+Cliff_Swallow_0065_133858,this bird has wings that are black and has a white belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,0.19903
+Black_Tern_0020_144163,this bird has wings that are black and has a long bill,1.0,1.0,0.96549,0.91469,0.78205,0.38429,0.40801
+Sage_Thrasher_0096_155449,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.70256,0.51251,0.34062,0.51508,0.23044,0.29031
+Horned_Lark_0133_73882,this bird has a brown crown a black bill and a white belly,0.92308,0.78446,0.654,0.48634,0.67703,0.31072,0.26063
+Common_Tern_0098_148785,this bird has a white belly and breast with a gray crown and long pointy bill,0.875,0.72457,0.57236,0.41212,0.54604,0.29159,0.18439
+Pine_Warbler_0102_171147,this bird has wings that are black and has a yellow belly,0.83333,0.6742,0.56652,0.37701,0.56037,0.30049,0.68069
+Tennessee_Warbler_0023_174977,this bird has wings that are yellow and has a yellow belly,1.0,0.90453,0.83045,0.7103,0.75871,0.35599,0.58658
+Cedar_Waxwing_0101_179707,this bird has a brown crown a white belly and a brown throat,1.0,0.6455,0.42313,0.29502,0.58591,0.19713,0.06647
+Cerulean_Warbler_0039_163420,this bird has a blue crown a short bill and a brown belly,0.92308,0.7338,0.58069,0.49231,0.64474,0.30037,1.10292
+Western_Wood_Pewee_0016_98082,this bird has a brown crown as well as a brown belly,0.66667,0.49237,0.36464,0.27092,0.50833,0.22414,0.12607
+Bronzed_Cowbird_0074_24045,this bird is black with a red eye and a short pointy beak,0.71228,0.46888,0.0,0.0,0.51508,0.24972,0.61192
+Boat_Tailed_Grackle_0028_33777,this bird has a long black bill a blue crown and a black throat,0.85714,0.72627,0.60348,0.5317,0.62404,0.32239,0.46454
+Slaty_Backed_Gull_0038_796044,this bird has a white belly and breast with a gray crown and a long pointy bill,0.88235,0.7045,0.54897,0.32971,0.63212,0.39461,0.44691
+Tennessee_Warbler_0019_174786,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.66421,0.52783,0.32014,0.54647,0.31823,0.39492
+Frigatebird_0114_42807,this bird has a long bill that is black and white,0.90909,0.79772,0.70709,0.60341,0.5201,0.28184,0.11485
+Louisiana_Waterthrush_0045_795274,this bird has a black crown with a white belly and a black bill,0.71429,0.66299,0.5679,0.47275,0.57839,0.33374,0.21551
+American_Goldfinch_0121_32725,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94118,0.87447,0.77129,0.63624,0.63067,0.4983,0.87958
+Green_Kingfisher_0011_71183,this bird has a black crown a long bill and a white belly,1.0,1.0,0.96873,0.92347,0.84615,0.48889,1.01768
+Rusty_Blackbird_0032_6611,this bird is black with blue and has a very short beak,1.0,0.90453,0.83045,0.7103,0.87644,0.49268,0.31142
+Chuck_Will_Widow_0043_797001,this bird has a brown crown brown primaries and a brown belly,0.75,0.58387,0.40853,5e-05,0.5,0.20605,0.08759
+Indigo_Bunting_0034_12464,this bird is blue with black and has a very short beak,0.91667,0.70711,0.5848,0.45915,0.70115,0.38821,1.5076
+Pacific_Loon_0006_75386,this bird has a black crown with a black bill and a black crown,0.92857,0.75593,0.57537,0.36275,0.62404,0.27184,0.16607
+Seaside_Sparrow_0050_796508,this bird has a brown crown a short bill and a white belly,0.92308,0.7338,0.46089,0.31456,0.48349,0.25299,0.18888
+Scott_Oriole_0045_92237,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94118,0.72761,0.56091,0.47386,0.58533,0.34867,0.77019
+White_Throated_Sparrow_0128_128956,this bird has a yellow belly and breast with a brown crown and white wingbars,1.0,0.84515,0.65008,0.51193,0.68156,0.31473,0.3621
+Yellow_Throated_Vireo_0006_159693,this bird has wings that are black and has a yellow belly,1.0,0.95346,0.86014,0.7711,0.91667,0.49516,1.24492
+Scarlet_Tanager_0042_138287,this bird has wings that are black and has a red belly,1.0,1.0,0.96549,0.94574,0.91667,0.54286,1.49317
+Vermilion_Flycatcher_0007_42214,this bird has wings that are black and has a red belly,0.83333,0.6742,0.51471,0.35084,0.47843,0.28627,1.05787
+Frigatebird_0049_43044,this bird has a long black bill with a black crown and a long neck,0.93333,0.68313,0.52365,0.33074,0.56175,0.29931,0.20836
+Pomarine_Jaeger_0060_795756,this bird has a long black bill with a white belly,1.0,0.83666,0.6776,0.5281,0.57938,0.35046,0.13689
+Philadelphia_Vireo_0001_156554,this bird has a yellow belly and breast with a gray crown and a short pointy bill,1.0,0.82916,0.71574,0.56892,0.75091,0.38631,1.15621
+Baird_Sparrow_0034_794589,this bird has a brown crown with a white belly and a brown and white striped wing,0.88235,0.7045,0.50962,0.37082,0.58533,0.33862,0.16304
+Northern_Waterthrush_0055_177114,this bird has a brown crown with a brown and white spotted belly,0.92308,0.62017,0.41199,0.28918,0.59606,0.31918,0.15711
+Yellow_Billed_Cuckoo_0038_26912,this bird has a white belly and breast with a brown crown and a short pointy bill,0.94118,0.8044,0.63729,0.48529,0.64061,0.35499,0.3689
+Ovenbird_0046_92821,this bird has a brown crown a white belly and a brown back,1.0,0.8165,0.62353,7e-05,0.54162,0.29009,0.16702
+Caspian_Tern_0123_145774,this bird has a black crown a white belly and a black crown,0.92308,0.83205,0.63143,0.4737,0.59739,0.26062,0.07756
+Ring_Billed_Gull_0114_50214,this bird has a white belly and breast with a black crown and long pointy bill,0.9375,0.82916,0.70051,0.603,0.75,0.39693,0.53671
+Prairie_Warbler_0025_165306,this bird has wings that are black and has a yellow belly,0.75,0.6396,0.49695,6e-05,0.58333,0.26246,0.72065
+Nighthawk_0032_795333,this bird has wings that are black and has a white belly,0.83333,0.6742,0.44964,6e-05,0.5,0.22471,0.0441
+Gray_Crowned_Rosy_Finch_0074_27156,this bird has wings that are brown and has a white belly,1.0,0.8528,0.71377,0.59005,0.83333,0.44037,0.65751
+Mallard_0014_76166,this bird has a green head with a long neck and a long bill,0.86456,0.70382,0.57707,0.42469,0.57337,0.28017,1.73753
+Least_Tern_0036_153658,this bird has a white belly and breast with a black crown and a short pointy bill,0.94118,0.8044,0.72951,0.61022,0.65849,0.36597,0.43408
+Red_Headed_Woodpecker_0052_182702,this bird has a white belly and breast with a black crown and long pointy bill,0.9375,0.86603,0.72112,0.61626,0.61964,0.39693,0.33179
+Swainson_Warbler_0024_794885,this bird has a white belly and breast with a brown crown and a short pointy bill,0.83195,0.66426,0.55004,0.48654,0.61834,0.31911,0.20721
+Prairie_Warbler_0082_172783,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.77648,0.64173,0.50584,0.30556,0.55608,0.31911,0.65907
+Geococcyx_0038_104266,this bird has a brown crown with a long bill and a white belly,0.92857,0.88641,0.73239,0.51697,0.62404,0.33374,0.49292
+Belted_Kingfisher_0024_70538,this bird has a white belly and breast with a black crown and white wingbars,0.93333,0.7303,0.58976,0.47587,0.57888,0.33899,0.16219
+Red_Winged_Blackbird_0091_4096,this bird has a black crown a black bill and a red breast,0.92308,0.83205,0.50116,0.33495,0.6276,0.32384,0.64117
+European_Goldfinch_0046_33307,this bird has a yellow belly and breast with a black crown and black cheek patch,0.875,0.68313,0.51087,0.37845,0.53982,0.29143,0.331
+Orchard_Oriole_0019_91338,this bird has wings that are black and has a red belly,0.75,0.58387,0.40853,5e-05,0.5,0.27814,0.2689
+Brandt_Cormorant_0038_23110,this bird has a black crown a long black bill and a black throat,1.0,0.91987,0.79029,0.60572,0.76091,0.40686,0.41453
+Rufous_Hummingbird_0095_60360,this bird has a long pointed bill with a white throat and breast,0.76923,0.56614,0.4438,0.30577,0.48349,0.26488,0.12804
+Red_Winged_Blackbird_0060_4688,this bird has a black crown a black bill and a black belly,0.84615,0.65044,0.42529,5e-05,0.54257,0.25088,0.03341
+Ovenbird_0124_93103,this bird has wings that are brown and has a white belly,0.83333,0.72822,0.54185,6e-05,0.48744,0.23735,0.10568
+American_Crow_0025_25522,this bird has wings that are black and has a yellow bill,0.91667,0.86603,0.84343,0.82652,0.91667,0.49516,0.22766
+Mourning_Warbler_0062_166531,this bird has wings that are brown and has a yellow belly,0.91667,0.86603,0.76631,0.62233,0.75,0.38429,0.39022
+Horned_Grebe_0019_34811,this bird has a brown crown a long neck and a red eye,1.0,0.8165,0.56652,0.43668,0.51508,0.23661,0.3078
+Winter_Wren_0051_189990,this bird has a brown crown with a white belly and brown and black wings,0.86667,0.60945,0.38517,0.26269,0.60471,0.26515,0.29461
+Warbling_Vireo_0076_158500,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.54487,0.32786,0.58343,0.31834,0.37318
+Mallard_0141_76977,this bird has a green head and blue body with a green head,0.85473,0.77045,0.66929,0.5372,0.67684,0.32347,0.97987
+Horned_Grebe_0102_34448,this bird has a black crown a white throat and a black bill,0.84615,0.53109,0.42529,0.35219,0.54162,0.27307,0.03949
+White_Necked_Raven_0026_797357,this bird has a black crown a black bill and a black back,0.84615,0.59377,0.45813,6e-05,0.51508,0.36159,0.1083
+Rusty_Blackbird_0086_6658,this bird has a black crown and a black bill,1.0,0.88192,0.72992,0.63894,0.71554,0.35619,0.28901
+Crested_Auklet_0001_794941,this bird has a black crown a white belly and a long orange bill,1.0,0.7338,0.44771,0.30054,0.60805,0.41312,0.47889
+White_Pelican_0024_96554,this bird has a long orange bill and a white body,1.0,1.0,0.82207,0.61047,0.67072,0.34427,0.66787
+Least_Flycatcher_0063_30190,this bird has a white belly and breast with a gray crown and a short pointy bill,0.94118,0.84017,0.75098,0.67836,0.85315,0.4584,0.32723
+Pacific_Loon_0034_75438,this bird has a black crown a long bill and a brown crown,0.92308,0.7338,0.52759,0.34811,0.54162,0.26488,0.19188
+Savannah_Sparrow_0137_119757,this bird has a brown crown as well as a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.02434
+Magnolia_Warbler_0137_165507,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,0.95313,0.52039,0.85143
+Pacific_Loon_0066_75547,this bird has a long black bill with a black crown and white throat,1.0,0.83205,0.48684,0.32003,0.65875,0.33762,0.11626
+Ringed_Kingfisher_0077_72872,this bird has a long black bill with a white belly and a black crown,1.0,0.75593,0.56022,0.41374,0.55518,0.29542,0.32761
+Magnolia_Warbler_0030_165782,this bird has wings that are yellow and has a white belly,1.0,0.8528,0.71377,0.59005,0.83333,0.44037,0.51214
+Pied_Billed_Grebe_0063_35529,this bird has a brown crown a long neck and a long neck,0.69231,0.63549,0.56833,0.43773,0.64465,0.33594,0.83444
+Cape_Glossy_Starling_0088_129437,this bird is all black with a red eye and a short pointy beak,0.78571,0.65044,0.41313,5e-05,0.62404,0.30872,0.10776
+Golden_Winged_Warbler_0054_794847,this bird has a yellow crown a black cheek patch and a yellow throat,1.0,0.83205,0.66074,0.52961,0.68539,0.3522,1.17147
+Clark_Nutcracker_0098_85105,this bird has a white belly and breast with a gray crown and a long pointy bill,0.94118,0.84017,0.61736,0.42818,0.56943,0.34661,0.359
+Laysan_Albatross_0073_927,this bird has a white belly and breast with a gray crown and long pointy bill,0.82199,0.68067,0.57137,0.50952,0.61929,0.34043,0.30039
+Blue_Winged_Warbler_0035_161741,this bird has wings that are black and has a yellow belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,1.79729
+Fish_Crow_0069_26008,this bird is all black and has a long pointy beak,0.81818,0.70065,0.60201,0.48327,0.60396,0.37957,0.10784
+Nighthawk_0061_82509,this bird has wings that are brown and has a white belly,0.84337,0.65057,0.42705,5e-05,0.45914,0.22603,0.15389
+Orange_Crowned_Warbler_0087_168439,this bird has a yellow belly and breast with a gray crown and yellow wingbars,0.73333,0.60553,0.52051,0.43332,0.54042,0.33968,0.34303
+Rock_Wren_0003_189167,this bird has a brown crown a white belly and a brown and white spotted belly,0.75,0.59161,0.3684,4e-05,0.51322,0.26543,0.0927
+Green_Kingfisher_0099_70942,this bird has a black crown a white belly and a long black bill,0.92857,0.92582,0.82983,0.7139,0.64286,0.40119,0.80712
+Yellow_Warbler_0004_176947,this bird has wings that are black and has a yellow belly,0.91667,0.57735,0.40548,5e-05,0.5,0.22223,0.66676
+American_Three_Toed_Woodpecker_0039_796168,this bird has a black crown and a white belly and a black bill,1.0,0.83205,0.7728,0.64006,0.78005,0.46988,0.54285
+Cactus_Wren_0025_185696,this bird has wings that are black and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.54608
+Cardinal_0104_17122,this bird has a red crown a red bill and a red belly,1.0,0.8165,0.4949,6e-05,0.51304,0.24517,0.44573
+Dark_Eyed_Junco_0062_68198,this bird has a white belly and breast with a gray crown and a short pointy bill,0.94118,0.8044,0.59971,0.49824,0.73817,0.42825,0.32573
+Bronzed_Cowbird_0029_796256,this bird is black with a black eye and has a very short beak,1.0,1.0,0.87358,0.74194,0.85806,0.48944,0.66286
+California_Gull_0135_41383,this bird has a white body gray wings and a yellow beak,1.0,0.95346,0.86014,0.72926,0.75,0.47423,1.04816
+Lincoln_Sparrow_0022_117759,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.45993,0.33755,0.24903,0.48349,0.26548,0.04101
+Philadelphia_Vireo_0047_156521,this bird has a white belly and breast with a gray crown and a short pointy bill,0.94118,0.8044,0.67089,0.54196,0.67403,0.3559,0.39126
+Palm_Warbler_0118_170081,this bird has a brown crown a white belly and a small bill,0.84615,0.65044,0.48684,0.32775,0.58866,0.24864,0.04833
+Red_Legged_Kittiwake_0016_795460,this bird has a white body and gray wings with a black crown and orange beak,0.8125,0.65828,0.49841,0.3715,0.67478,0.33641,0.65658
+Red_Breasted_Merganser_0032_79280,this bird has a long orange bill with a black crown and white throat,0.85714,0.812,0.69081,0.41608,0.57685,0.34383,0.34427
+Red_Faced_Cormorant_0034_23425,this bird has a black crown a black bill and a black crown,0.69231,0.53709,0.37432,0.26911,0.48947,0.22267,0.00592
+Savannah_Sparrow_0033_118871,this bird has a brown crown as well as a white belly,0.75,0.6396,0.49695,0.34172,0.52586,0.28082,0.08362
+Least_Flycatcher_0010_30149,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.58695,0.41226,0.50841,0.31911,0.17798
+Black_Billed_Cuckoo_0066_26303,this bird has a white belly and breast with a brown crown and brown crown,0.86667,0.8252,0.67989,0.52944,0.54042,0.36266,0.29053
+Bay_Breasted_Warbler_0105_797143,this bird has wings that are black and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.37052
+Boat_Tailed_Grackle_0100_33985,this bird has a black crown and a black bill,0.90484,0.7388,0.57001,0.46778,0.69459,0.33036,0.09375
+Purple_Finch_0088_28076,this bird has a red crown a short bill and a red breast,1.0,0.8165,0.62353,0.39459,0.5721,0.28724,1.27045
+Vesper_Sparrow_0002_125454,this bird has a white belly and breast with a brown crown and a short pointy bill,0.94118,0.8044,0.67089,0.45574,0.60263,0.3274,0.35651
+Yellow_Headed_Blackbird_0056_8455,this bird has a yellow belly and breast with a black crown and black cheek patch,0.875,0.76376,0.59282,0.42312,0.6875,0.35306,0.3071
+Bronzed_Cowbird_0044_24145,this bird has a black bill and a black crown,0.9,0.7746,0.66943,0.54108,0.6261,0.34658,0.09147
+Common_Tern_0043_147753,this bird has a white belly and breast with a black crown and long pointy bill,0.9375,0.79057,0.60661,0.4764,0.58654,0.35684,0.31665
+Bohemian_Waxwing_0113_177823,this bird has a black crown with a black throat and a white belly,1.0,0.78446,0.6353,0.46467,0.63526,0.281,0.0447
+Bay_Breasted_Warbler_0097_159974,this bird has a black crown with a black throat and a yellow belly,0.86456,0.70382,0.53571,0.33775,0.60634,0.28144,0.14658
+Black_And_White_Warbler_0102_160073,this bird has a speckled belly and breast with a short pointy bill,0.76923,0.50637,0.35991,0.2613,0.46769,0.24873,0.09059
+Northern_Fulmar_0066_43714,this bird has a white body gray wings and a long hooked bill,0.92308,0.7338,0.58069,0.44485,0.56754,0.33388,0.07932
+Ring_Billed_Gull_0055_51156,this bird has a white belly and breast with gray wings and a black crown,1.0,0.84515,0.69081,0.5358,0.55383,0.37963,0.42578
+Acadian_Flycatcher_0068_795590,this bird has a yellow belly and breast with a gray crown and white wingbars,0.93333,0.57735,0.37153,0.25568,0.58968,0.25367,0.10127
+Blue_Jay_0038_62784,this bird has a blue crown a black bill and a black eyering,0.84615,0.65044,0.48684,0.32775,0.59606,0.26062,1.11514
+Harris_Sparrow_0025_116648,this bird has a white belly and breast with a black crown and black wings,0.93333,0.8165,0.6353,0.50317,0.72197,0.35515,0.2905
+Green_Violetear_0030_795736,this bird has a long black bill with a blue crown and a blue throat,0.93333,0.63246,0.45194,0.35219,0.53666,0.31098,0.33512
+Purple_Finch_0036_27641,this bird has a red crown a short bill and a brown crown,0.92308,0.78446,0.60712,0.38677,0.53846,0.26488,0.43957
+Common_Yellowthroat_0087_190414,this bird has wings that are brown and has a yellow belly,0.91667,0.70711,0.3684,5e-05,0.47656,0.33467,0.37157
+Bank_Swallow_0068_129806,this bird has a brown crown a white belly and a brown back,0.84615,0.70256,0.56408,0.48171,0.60932,0.30377,0.33056
+Pacific_Loon_0021_75859,this bird has wings that are black and has a long bill,0.83333,0.61546,0.48436,0.33521,0.58333,0.33482,0.25469
+Cactus_Wren_0060_185950,this bird has a speckled belly and breast with a long pointy bill,0.84615,0.65044,0.53583,0.35219,0.59606,0.3136,0.29126
+Shiny_Cowbird_0069_24351,this bird is all black and has a long pointy beak,0.90909,0.8528,0.82702,0.7711,0.81818,0.39705,1.21252
+Palm_Warbler_0061_169954,this bird has wings that are brown and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,2.05179
+Blue_Winged_Warbler_0077_162021,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,0.83562,0.41887,1.17182
+House_Wren_0134_188077,this bird has a brown crown a brown bill and a brown belly,0.84615,0.53109,0.37153,0.2676,0.59606,0.25088,0.21217
+Canada_Warbler_0048_162326,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94118,0.84017,0.75098,0.70139,0.75591,0.359,0.8623
+Northern_Fulmar_0023_43809,this bird has wings that are brown and has a black bill,0.91667,0.8165,0.69336,0.57735,0.83333,0.44037,0.06787
+Rhinoceros_Auklet_0029_797520,this bird has a gray body with a long neck and a long beak,0.85714,0.72627,0.60348,0.4471,0.67115,0.36632,0.37182
+American_Crow_0081_25837,this bird is all black and has a long pointy beak,1.0,1.0,1.0,1.0,1.0,1.0,1.94608
+Belted_Kingfisher_0075_70873,this bird has a white belly and breast with a black crown and black wings,1.0,0.96362,0.82983,0.69853,0.62457,0.35771,0.30392
+Mangrove_Cuckoo_0006_794626,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.83195,0.62627,0.41976,0.26566,0.63212,0.28388,0.18623
+Barn_Swallow_0064_132688,this bird has a yellow belly and breast with a brown crown and a long pointy bill,0.88235,0.66421,0.38891,0.2546,0.53118,0.29374,0.15
+Field_Sparrow_0127_114087,this bird has a brown crown a white belly and a brown back,0.84615,0.70256,0.56408,0.43528,0.67703,0.31098,0.14737
+Pileated_Woodpecker_0087_179959,this bird has a black crown a long bill and a red crown,0.92308,0.87706,0.74864,0.59564,0.64474,0.34978,1.10319
+Geococcyx_0010_104197,this bird has a long pointed bill with a white breast,0.90909,0.8528,0.68629,0.53317,0.61102,0.29245,0.24388
+Wilson_Warbler_0065_175924,this bird has wings that are black and has a yellow belly,0.75,0.58387,0.46765,6e-05,0.44721,0.2421,0.42
+Scissor_Tailed_Flycatcher_0068_41835,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.65661,0.56389,0.56816,0.25446,0.08415
+Tree_Swallow_0064_136322,this bird has a black crown a black bill and a white belly,0.92308,0.78446,0.60712,0.45995,0.56407,0.34593,0.13929
+Rufous_Hummingbird_0024_59636,this bird has a long pointed beak with a green body and a white belly,0.93333,0.85635,0.6969,0.48735,0.58387,0.34852,0.56352
+White_Necked_Raven_0044_797348,this bird is black with a long pointy beak and a long neck,0.84615,0.70256,0.51251,0.40507,0.66719,0.32661,0.35229
+Horned_Puffin_0001_100973,this bird has a white belly and breast with a white crown and a yellow bill,1.0,0.7746,0.59841,0.47157,0.6073,0.34775,0.14831
+Cedar_Waxwing_0029_179569,this bird has a black crown a yellow belly and a black bill,1.0,0.91287,0.80942,0.57067,0.67694,0.3317,0.26265
+Brown_Thrasher_0105_155187,this bird has a brown crown a long bill and a brown breast,1.0,0.8165,0.62353,0.39459,0.51423,0.27816,0.32018
+Lazuli_Bunting_0034_14864,this bird has a blue crown a short bill and a blue belly,0.84615,0.65044,0.53583,0.4635,0.72523,0.38277,1.26276
+Pied_Billed_Grebe_0120_35764,this bird has a brown crown a long neck and a long bill,0.76923,0.71611,0.61543,0.51424,0.7052,0.32922,0.39256
+Yellow_Headed_Blackbird_0070_8583,this bird has a yellow belly and breast with a black crown and black bill,1.0,0.80178,0.62764,0.45055,0.69247,0.35359,0.59036
+Red_Headed_Woodpecker_0066_183322,this bird has a red crown a black bill and a white belly,1.0,0.91287,0.76888,0.65299,0.66224,0.38277,1.4141
+Forsters_Tern_0075_152258,this bird has a white belly and breast with a black crown and a long pointy bill,1.0,0.90139,0.78703,0.64596,0.64061,0.39461,0.41094
+White_Crowned_Sparrow_0119_126932,this bird has a white belly and breast with a black crown and a short pointy bill,0.94118,0.76696,0.53931,0.38691,0.49825,0.29251,0.15649
+Nashville_Warbler_0081_167234,this bird has a yellow belly and breast with a gray crown and short pointy bill,0.9375,0.86603,0.83838,0.82053,0.84362,0.50936,1.12826
+White_Pelican_0026_95832,this bird has a long orange bill and a white body,0.9131,0.8167,0.69683,0.4433,0.60396,0.36959,0.48637
+Northern_Waterthrush_0016_177345,this bird has wings that are brown and has a white belly,1.0,0.90453,0.86825,0.84469,0.91667,0.49516,0.55911
+Grasshopper_Sparrow_0110_115644,this bird has a brown crown a white belly and a brown back,0.92308,0.78446,0.69497,0.60533,0.61538,0.32313,0.37119
+Pileated_Woodpecker_0078_180236,this bird has a white belly and breast with a black crown and long pointy bill,1.0,0.8165,0.57537,0.34792,0.60387,0.31783,0.24513
+Pomarine_Jaeger_0038_61446,this bird has a black crown and a white belly,0.9,0.83666,0.75915,0.65804,0.71554,0.3522,0.32299
+Anna_Hummingbird_0128_57047,this bird has a green crown and a long bill,0.90484,0.79799,0.66046,0.43929,0.66099,0.28452,1.1356
+Horned_Puffin_0024_100620,this bird has a black crown and a white throat and breast,0.91667,0.86603,0.66943,0.50813,0.55708,0.21834,0.09446
+Cardinal_0052_18334,this bird is red with black and has a very short beak,0.91667,0.70711,0.46416,6e-05,0.49977,0.28099,0.74546
+Red_Breasted_Merganser_0049_79432,this bird has a long orange bill a black crown and a white throat,1.0,0.7338,0.51251,0.39553,0.69013,0.34624,0.23458
+Hooded_Merganser_0075_78977,this bird has a black crown a white throat and a black crown,0.92308,0.83205,0.68018,0.55431,0.64465,0.33698,0.24207
+Field_Sparrow_0066_114109,this bird has a brown crown a brown and white belly and a brown and white striped wing,0.77778,0.56592,0.431,0.32144,0.57439,0.24021,0.13171
+Eared_Grebe_0051_34209,this bird has a long neck with a long neck and a long neck,0.71429,0.66299,0.60348,0.4948,0.5,0.21438,0.18781
+Herring_Gull_0114_46956,this bird has a white crown gray primaries and a white belly,0.83333,0.6742,0.56652,0.44834,0.66667,0.33817,0.15222
+Lincoln_Sparrow_0044_117687,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.70256,0.51251,6e-05,0.46769,0.23761,0.11016
+Groove_Billed_Ani_0002_1670,this bird has wings that are black and has a thick bill,1.0,1.0,1.0,1.0,1.0,1.0,1.02093
+Glaucous_Winged_Gull_0045_44906,this bird has a white belly and breast with a black crown and white wingbars,0.93333,0.7746,0.45194,0.29615,0.59005,0.22785,0.12518
+Red_Faced_Cormorant_0028_796322,this bird has a black crown a long neck and a long black bill,1.0,0.91987,0.70645,0.50317,0.64286,0.37083,1.36634
+Laysan_Albatross_0099_869,this bird has a white belly and breast with a gray crown and long pointy bill,0.8807,0.70456,0.58466,0.51838,0.68156,0.34865,0.42883
+Seaside_Sparrow_0066_120791,this bird has a brown crown a yellow throat and a brown belly,0.84615,0.70256,0.60764,0.54733,0.69231,0.35227,0.3346
+Olive_Sided_Flycatcher_0035_30799,this bird has a black crown and a black bill,0.81873,0.77191,0.71523,0.59858,0.72812,0.37081,0.20129
+Bobolink_0131_9578,this bird has a black crown a white belly and a black bill,1.0,0.76376,0.54185,0.42235,0.64465,0.25661,0.06798
+Magnolia_Warbler_0053_165682,this bird has wings that are black and has a yellow belly,0.83333,0.72822,0.54185,6e-05,0.63542,0.30368,1.02349
+Horned_Lark_0095_74640,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.94118,0.68599,0.50065,0.36591,0.55996,0.27768,0.43977
+Yellow_Billed_Cuckoo_0081_26429,this bird has a brown crown a long bill and a brown belly,1.0,0.8165,0.67168,0.59005,0.69231,0.35227,0.43616
+Common_Yellowthroat_0069_190400,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.83195,0.70019,0.49768,0.35896,0.62535,0.26978,0.38198
+Western_Grebe_0001_36481,this bird has a long neck and a long neck with a long neck and a long beak,0.66667,0.59409,0.53649,0.41921,0.61616,0.2776,0.22745
+Ivory_Gull_0098_49810,this bird has a white body with a gray beak and a black eye,0.85714,0.72627,0.44465,5e-05,0.6322,0.33814,0.1939
+Artic_Tern_0133_141069,this bird has a black crown and a white belly and breast,1.0,1.0,0.96549,0.88011,0.69635,0.37055,0.64398
+Baltimore_Oriole_0069_87839,this bird has a black crown a yellow bill and a black throat,1.0,0.8165,0.62353,0.51931,0.71241,0.41862,0.75112
+Nelson_Sharp_Tailed_Sparrow_0071_796946,this bird has wings that are black and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.06517
+American_Redstart_0045_102823,this bird has wings that are black and has a yellow belly,1.0,0.95346,0.9353,0.85939,0.71484,0.37476,0.1395
+Evening_Grosbeak_0075_37302,this bird has a yellow belly and breast with a black crown and yellow wing,1.0,0.80178,0.58265,0.42611,0.57888,0.2965,0.35351
+Ivory_Gull_0065_49566,this bird has a white belly and breast with a black crown and long pointy bill,0.875,0.68313,0.51087,0.41882,0.57239,0.34865,0.26528
+Heermann_Gull_0135_45283,this bird has a white belly and breast with a gray crown and black bill,1.0,0.80178,0.58265,0.42611,0.72974,0.34614,0.30327
+Sayornis_0011_98610,this bird has a black crown a white belly and a gray back,0.84615,0.75107,0.6353,0.47587,0.59223,0.33594,0.28204
+Henslow_Sparrow_0059_796569,this bird has wings that are brown and has a white belly,1.0,1.0,0.96549,0.88011,0.75871,0.35599,0.53268
+Elegant_Tern_0076_150519,this bird has a white body and black wings with a black crown and a long orange beak,0.94444,0.8165,0.66318,0.44408,0.61616,0.37198,0.52535
+Gray_Kingbird_0038_70118,this bird has a black crown a white belly and a black bill,1.0,0.86603,0.6485,0.40638,0.64465,0.36935,0.21808
+Tennessee_Warbler_0095_174903,this bird has a gray crown with a gray belly and a small black bill,0.86667,0.65828,0.46416,0.30214,0.53333,0.21401,0.07224
+Prairie_Warbler_0135_172745,this bird has a yellow belly and breast with a gray crown and a short pointy bill,1.0,0.96825,0.90856,0.80911,0.85361,0.48513,1.06602
+Cape_Glossy_Starling_0039_129469,this bird has wings that are black and has a yellow bill,1.0,0.90453,0.86825,0.84469,0.78879,0.43501,0.38828
+Field_Sparrow_0106_113350,this bird has a white belly and breast with a brown crown and black wings,0.93333,0.85635,0.73364,0.63689,0.62457,0.39807,0.87771
+Black_Throated_Blue_Warbler_0043_161438,this bird has a blue crown black primaries and a white belly,0.91667,0.8165,0.73681,0.60428,0.75,0.4053,1.55672
+Sooty_Albatross_0079_796389,this bird has a black crown a long bill and a white belly,0.92308,0.78446,0.5516,0.35993,0.60932,0.29547,0.25103
+Northern_Flicker_0011_28466,this bird has a brown crown with a brown and white spotted belly,0.84615,0.70256,0.51251,0.34062,0.48349,0.27859,0.62088
+Swainson_Warbler_0054_174689,this bird has wings that are black and has a yellow belly,0.75,0.6396,0.49695,0.34172,0.43822,0.28822,0.66968
+White_Throated_Sparrow_0119_128827,this bird has a yellow belly and breast with a brown crown and white wingbars,1.0,0.75593,0.44465,5e-05,0.51314,0.27061,0.33726
+Orange_Crowned_Warbler_0001_167660,this bird has wings that are brown and has a yellow belly,0.83333,0.7785,0.67168,0.56376,0.78879,0.4468,0.46645
+Spotted_Catbird_0036_19406,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.59377,0.40021,0.28296,0.58866,0.19692,0.12
+Artic_Tern_0012_143410,this bird has a white belly and breast with a gray crown and orange feet,0.93333,0.68313,0.41562,0.27812,0.62094,0.25066,0.47209
+Summer_Tanager_0119_140617,this bird is red with black and has a very short beak,0.91667,0.70711,0.46416,6e-05,0.65357,0.32411,0.96705
+European_Goldfinch_0006_794661,this bird has a red crown black primaries and a white belly,1.0,0.95346,0.86014,0.67865,0.63542,0.31013,0.40468
+Cape_Glossy_Starling_0048_129397,this bird has a blue crown blue primaries and a blue belly,0.66667,0.55048,0.4949,0.34066,0.58333,0.25255,0.4845
+Fox_Sparrow_0119_115512,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.75107,0.58976,7e-05,0.50763,0.26549,0.32866
+Pied_Kingfisher_0128_72775,this bird has a long black bill with a black and white speckled body,1.0,0.91987,0.82627,0.74478,0.69013,0.37194,0.30909
+Gadwall_0034_31212,this bird has a black crown a long black bill and a brown crown,0.78571,0.69535,0.58623,0.36788,0.46803,0.31299,0.58233
+Harris_Sparrow_0052_116544,this bird has a white belly and breast with a black crown and short pointy bill,0.9375,0.79057,0.6786,0.51821,0.58404,0.32563,0.2411
+Laysan_Albatross_0071_792,this bird has wings that are brown and has a white belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,0.71557
+Vesper_Sparrow_0070_125555,this bird has a white belly and breast with a brown crown and a short pointy bill,0.94118,0.76696,0.61736,0.53841,0.63212,0.33443,0.27412
+Gray_Kingbird_0040_70313,this bird has a white belly and breast with a gray crown and a long pointy bill,0.94118,0.87447,0.79885,0.73467,0.74585,0.34722,0.42733
+Red_Eyed_Vireo_0058_156965,this bird has a white belly and breast with a brown crown and brown wings,0.93333,0.8165,0.7107,0.49457,0.53711,0.37963,0.4172
+Chipping_Sparrow_0001_108638,this bird has a white belly and breast with a black crown and black cheek patch,0.875,0.76376,0.62996,0.55685,0.62195,0.24808,0.04285
+Bronzed_Cowbird_0092_796215,this bird has wings that are black and has a thick bill,0.83333,0.82572,0.78149,0.75105,0.78879,0.43501,0.10687
+California_Gull_0055_41218,this bird has a white belly and breast with a black crown and orange bill,0.93333,0.68313,0.52365,0.43528,0.52912,0.3051,0.27771
+Tropical_Kingbird_0041_69954,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88741,0.75845,0.63256,0.54032,0.66304,0.33995,1.0036
+Geococcyx_0084_104574,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.59377,0.40021,0.28296,0.56407,0.23508,0.29173
+Common_Tern_0049_149159,this bird has a white body with black wings and a black crown,1.0,0.91287,0.76888,0.65299,0.62356,0.30614,0.29728
+Brewer_Sparrow_0023_107489,this bird has a brown crown a white belly and a brown back,0.92308,0.83205,0.7228,0.52423,0.69231,0.37072,0.52062
+White_Throated_Sparrow_0042_128899,this bird has a white belly and breast with a black crown and a short pointy bill,0.83195,0.62627,0.49768,0.35896,0.56943,0.27768,0.15331
+White_Breasted_Kingfisher_0062_73425,this bird has a red crown a long bill and a brown belly,1.0,0.86603,0.6485,0.48327,0.64465,0.37503,0.97817
+Rufous_Hummingbird_0006_59621,this bird has a long pointed bill with a white breast,0.9131,0.86624,0.77014,0.56825,0.54814,0.33145,0.33628
+Barn_Swallow_0066_130214,this bird has a black crown and a black bill,0.81873,0.77191,0.71523,0.68012,0.56631,0.28786,0.28349
+Caspian_Tern_0011_146058,this bird has a white body and a black head with a orange beak,0.92857,0.84515,0.66766,0.48231,0.70205,0.3318,0.78091
+Seaside_Sparrow_0051_796522,this bird has a brown crown brown primaries and a brown belly,0.75,0.52223,0.37924,0.27902,0.52586,0.26242,0.10422
+Brown_Creeper_0007_24902,this bird has a white belly and breast with a black and white striped crown and a long pointy bill,0.75,0.65895,0.52504,0.30376,0.52361,0.37909,0.13635
+Green_Jay_0086_65847,this bird has a white belly and breast with a blue crown and black cheek patch,0.9375,0.79057,0.56312,0.40712,0.54604,0.29159,0.81505
+Bronzed_Cowbird_0027_24022,this bird has a black crown and a black bill,0.90484,0.79799,0.71146,0.61131,0.61772,0.24218,0.03266
+Brown_Pelican_0125_93461,this bird has a long bill and a long neck,0.90484,0.79799,0.66046,8e-05,0.53083,0.29126,0.37177
+White_Breasted_Kingfisher_0032_73248,this bird has a long orange bill with a white belly and a black crown,1.0,0.80178,0.62764,0.45055,0.62564,0.27549,0.25721
+Least_Auklet_0007_795123,this bird has a black crown with a red eye and a white throat,0.92857,0.84515,0.70949,0.55865,0.78571,0.36054,0.59293
+Clark_Nutcracker_0060_84862,this bird has a gray belly and breast with a black crown and black feet,0.93333,0.8165,0.7107,0.62189,0.63542,0.35565,0.629
+Olive_Sided_Flycatcher_0001_30669,this bird has a gray crown brown primaries and a gray belly,0.91667,0.8165,0.64366,0.41489,0.69635,0.29013,0.28893
+Yellow_Headed_Blackbird_0072_8606,this bird has a yellow belly and breast with a black crown and black wings,1.0,0.88641,0.71311,0.49583,0.54042,0.33512,0.89819
+Brandt_Cormorant_0082_22978,this bird has a long black bill with a white throat and a black crown,0.86667,0.70373,0.53413,0.3992,0.52912,0.30031,0.37027
+Boat_Tailed_Grackle_0067_34032,this bird is all black with a short pointy beak,0.73686,0.63419,0.34527,5e-05,0.71554,0.32661,0.11152
+American_Pipit_0089_100260,this bird has a gray belly and breast with a gray crown and a short pointy bill,0.83195,0.66426,0.51761,0.40913,0.54647,0.32799,0.25393
+Red_Bellied_Woodpecker_0009_180961,this bird has a long pointed bill with a red crown,0.90909,0.79772,0.65641,0.51566,0.69024,0.38223,0.93608
+Tree_Sparrow_0032_123489,this bird has a brown crown a white belly and a black bill,1.0,1.0,0.76888,0.65299,0.61538,0.30704,0.90907
+White_Breasted_Nuthatch_0065_85829,this bird has a white belly and breast with a black crown and black and white wings,0.88741,0.79217,0.68082,0.53997,0.54647,0.32141,0.27329
+Eared_Grebe_0029_34258,this bird has a black crown a long neck and a long bill,0.92308,0.83205,0.63143,0.4737,0.54257,0.28627,0.24687
+Tree_Sparrow_0086_123751,this bird has a brown crown a black bill and a white belly,1.0,0.8165,0.62353,0.39459,0.64465,0.33594,0.72089
+Olive_Sided_Flycatcher_0012_796876,this bird has wings that are brown and has a yellow belly,0.83333,0.7785,0.71377,0.63405,0.75,0.37182,0.16908
+Prairie_Warbler_0063_172682,this bird has a brown crown a brown and white belly and a brown back,0.73333,0.51177,0.34283,0.24072,0.58968,0.27516,0.12631
+Glaucous_Winged_Gull_0134_44743,this bird has wings that are white and has a white belly,0.83333,0.87039,0.88015,0.85336,0.83333,0.45195,0.73474
+Great_Crested_Flycatcher_0009_29831,this bird has wings that are brown and has a white belly,0.91667,0.91287,0.7937,0.68659,0.78879,0.41664,0.41321
+Yellow_Warbler_0097_176538,this bird has wings that are yellow and has a yellow belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,0.51187
+Rhinoceros_Auklet_0050_797534,this bird has a black crown a white belly and a yellow bill,0.92308,0.87706,0.78811,0.61904,0.64474,0.2663,0.20234
+Chuck_Will_Widow_0001_796975,this bird has wings that are brown and has a short bill,1.0,1.0,0.96549,0.91469,0.83333,0.45195,0.73216
+Artic_Tern_0090_143583,this bird has a white belly and breast with a gray crown and orange feet,0.93333,0.7746,0.56941,0.41882,0.56175,0.3063,0.71736
+Olive_Sided_Flycatcher_0022_30551,this bird has wings that are brown and has a white belly,0.91667,0.86603,0.80671,0.73489,0.91667,0.49516,0.607
+Bewick_Wren_0004_185202,this bird has a brown crown a white belly and a brown back,0.92308,0.87706,0.74864,0.64006,0.64465,0.40281,0.56115
+Baltimore_Oriole_0071_89611,this bird has a black crown and a yellow belly,0.67032,0.59117,0.44454,0.36015,0.50955,0.30349,0.35684
+Pied_Kingfisher_0109_72082,this bird has a long black bill with a black crown and white throat,0.92857,0.80178,0.64462,0.55865,0.64286,0.36348,0.55681
+American_Crow_0124_25356,this bird is all black with a long pointy beak,0.9,0.7746,0.72112,0.63316,0.7,0.36577,0.58004
+Tree_Swallow_0015_134790,this bird has a blue crown black primaries and a white belly,0.91667,0.76376,0.61564,0.47719,0.66667,0.34094,0.7235
+Florida_Jay_0037_64515,this bird has a gray crown and a gray belly,0.8,0.7303,0.69336,0.55552,0.65617,0.29566,0.49728
+Yellow_Breasted_Chat_0106_22032,this bird has wings that are black and has a yellow belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,1.46165
+Brown_Pelican_0140_93438,this bird has a long bill and a long neck,0.81873,0.66849,0.56768,0.38246,0.53666,0.31801,0.30567
+Scissor_Tailed_Flycatcher_0088_41700,this bird has a white belly and breast with a black crown and long pointy bill,1.0,0.68313,0.51087,0.41882,0.58654,0.39693,0.26047
+Bewick_Wren_0010_185142,this bird has a brown crown a white belly and a brown back,0.84615,0.75107,0.53583,6e-05,0.59606,0.33594,0.36361
+Pelagic_Cormorant_0038_23643,this bird has a long black bill with a black crown,0.81818,0.80904,0.71377,0.60768,0.57938,0.28291,0.20391
+Kentucky_Warbler_0025_165304,this bird has a yellow belly and breast with a black crown and black wings,1.0,0.84515,0.65008,0.46258,0.5782,0.29514,0.65406
+American_Crow_0093_25694,this bird is all black with a long pointy beak,0.9,0.70711,0.5,7e-05,0.53666,0.266,0.12429
+Bewick_Wren_0039_184989,this bird has a brown crown a white belly and a brown back,0.84615,0.83972,0.80043,0.7116,0.75776,0.43197,0.47296
+Tree_Sparrow_0046_125344,this bird has a white belly and breast with a brown crown and white wingbars,0.93333,0.8165,0.67511,0.52664,0.62053,0.32731,0.31345
+Golden_Winged_Warbler_0014_164464,this bird has a black crown with a yellow throat and black and white secondaries,1.0,0.88641,0.566,0.3506,0.51314,0.30728,0.47332
+House_Sparrow_0046_112845,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88741,0.82452,0.72722,0.62787,0.85275,0.44529,0.52755
+Red_Breasted_Merganser_0075_79169,this bird has a black crown a long bill and a white belly,0.92308,0.78446,0.48187,6e-05,0.64465,0.33594,0.30246
+Clark_Nutcracker_0026_84945,this bird has a white belly and breast with a black crown and a short pointy bill,0.94118,0.8044,0.59971,0.46366,0.7514,0.40012,0.39054
+Pileated_Woodpecker_0011_180519,this bird has wings that are black and has a red crown,1.0,1.0,1.0,1.0,1.0,1.0,1.70468
+Yellow_Billed_Cuckoo_0002_26715,this bird has a brown crown as well as a white belly,0.75,0.69085,0.52315,0.35515,0.58333,0.33197,0.11208
+Nelson_Sharp_Tailed_Sparrow_0079_796934,this bird has a brown crown a brown bill and a brown belly,0.92308,0.62017,0.41199,5e-05,0.54162,0.23049,0.14759
+Bewick_Wren_0054_184902,this bird has a brown crown a white belly and a long black bill,1.0,0.91987,0.52051,6e-05,0.46803,0.27279,0.28039
+Louisiana_Waterthrush_0020_795265,this bird has a brown crown a yellow bill and a white belly,0.92308,0.83205,0.7228,0.52423,0.7052,0.33594,0.37911
+Yellow_Throated_Vireo_0017_794988,this bird has a yellow belly and breast with a gray crown and yellow and black wings,0.94118,0.90749,0.64991,0.3742,0.59096,0.33206,0.6736
+Common_Raven_0002_102582,this bird has a black crown a black bill and a black belly,1.0,0.95743,0.83555,0.69502,0.75776,0.3882,0.47537
+Green_Jay_0095_65881,this bird has wings that are green and has a yellow belly,0.75,0.69085,0.57581,0.38163,0.70115,0.37146,1.0759
+Whip_Poor_Will_0048_796417,this bird has a brown and white speckled body with a short pointy beak,0.92857,0.75593,0.57537,0.43139,0.67115,0.37894,0.52385
+Song_Sparrow_0135_121261,this bird has a brown crown brown primaries and a brown belly,0.83333,0.55048,0.3928,5e-05,0.59306,0.25255,0.11581
+Black_Footed_Albatross_0060_796076,this bird has a black crown a white throat and a black bill,0.92308,0.5547,0.0,0.0,0.48556,0.24195,0.00854
+Rose_Breasted_Grosbeak_0001_39801,this bird has a white belly and breast with a black crown and white wingbars,0.86667,0.74642,0.59841,0.51697,0.69397,0.32386,0.11144
+Northern_Fulmar_0047_43698,this bird has wings that are gray and has a white belly,1.0,0.90453,0.83045,0.75105,0.79881,0.38975,0.6112
+Northern_Waterthrush_0066_177110,this bird has a brown crown with a brown and white spotted belly,1.0,0.8165,0.56652,0.36721,0.56407,0.33594,0.88704
+Forsters_Tern_0089_152372,this bird has a white belly and breast with a black crown and black and white wingbars,0.76471,0.61835,0.50325,0.43684,0.49825,0.25833,0.08921
+Chuck_Will_Widow_0006_796986,this bird has wings that are brown and has a short bill,0.83333,0.7785,0.62353,0.40512,0.64697,0.41366,0.59861
+Hooded_Warbler_0135_164824,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.88235,0.77886,0.6865,0.58303,0.65849,0.33476,0.85395
+European_Goldfinch_0107_794655,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.88235,0.62131,0.37198,0.24624,0.61478,0.3049,0.09123
+Shiny_Cowbird_0076_24363,this bird has a black crown blue primaries and a white belly,0.91667,0.86603,0.80671,0.73489,0.83333,0.40646,0.99115
+American_Three_Toed_Woodpecker_0031_796172,this bird has a black crown with a white belly and a black bill,1.0,0.83205,0.55729,0.42118,0.60634,0.31309,0.18868
+Vesper_Sparrow_0094_125602,this bird has a white belly and breast with a brown crown and a short pointy bill,0.82353,0.68061,0.45249,5e-05,0.5253,0.2968,0.21287
+Sayornis_0129_98924,this bird has a gray crown a white belly and a gray back,0.92308,0.7338,0.58069,0.44485,0.56754,0.21738,0.27068
+Brewer_Blackbird_0131_2289,this bird has a black crown and a black eyering,0.9,0.83666,0.64029,0.52332,0.56631,0.22735,0.00874
+Least_Tern_0075_153691,this bird has a white belly and breast with a black crown and a long orange bill,0.88235,0.77886,0.65661,0.56389,0.62535,0.30513,0.61269
+Gray_Catbird_0118_20476,this bird has a black crown and a black eyering,0.81435,0.75704,0.76843,0.64767,0.61772,0.29566,0.36073
+White_Breasted_Kingfisher_0084_73247,this bird has a long pointed bill with a brown breast and blue wings,0.92857,0.75593,0.57537,0.36275,0.4775,0.37902,1.01018
+Glaucous_Winged_Gull_0060_44215,this bird has a white body with gray wings and a long black beak,1.0,0.78446,0.58976,0.43946,0.62404,0.39698,0.5804
+Pelagic_Cormorant_0085_23821,this bird has a black crown and a long black bill,0.81818,0.75679,0.57581,0.39304,0.63636,0.27895,0.21718
+Ruby_Throated_Hummingbird_0096_57505,this bird has a long black bill a black crown and a white belly,0.85714,0.77033,0.58265,7e-05,0.527,0.28068,0.25299
+Painted_Bunting_0055_15208,this bird has wings that are gray and has a yellow belly,1.0,0.95346,0.86014,0.7711,0.83333,0.41101,0.92262
+Acadian_Flycatcher_0066_29190,this bird has wings that are black and has a white belly,1.0,0.95346,0.86014,0.7711,0.91667,0.49516,0.49271
+Bank_Swallow_0044_129687,this bird has a white belly and breast with a gray crown and a long pointy bill,0.88235,0.81349,0.735,0.66751,0.66313,0.37527,0.35966
+Groove_Billed_Ani_0051_1650,this bird is all black and has a long pointy beak,0.72727,0.60302,0.4949,0.35084,0.63636,0.38095,0.02752
+Warbling_Vireo_0067_158283,this bird has a gray crown a white belly and a small bill,1.0,0.91287,0.76888,0.60768,0.62356,0.35592,0.87127
+Heermann_Gull_0079_45468,this bird has a white belly and breast with a gray crown and black wings,0.93333,0.63246,0.3948,0.2676,0.48578,0.30439,0.22876
+Mourning_Warbler_0059_795365,this bird has a gray crown and a yellow belly,0.90484,0.79799,0.66046,0.52241,0.71554,0.32311,0.59775
+House_Wren_0094_187226,this bird has a brown crown a brown bill and a brown belly,0.76923,0.62017,0.41199,0.28918,0.54162,0.36159,0.31499
+Western_Wood_Pewee_0011_98205,this bird has a gray crown a gray bill and a gray belly,0.84615,0.53109,0.37153,0.2676,0.56407,0.24646,0.08994
+Sooty_Albatross_0025_796361,this bird has wings that are gray and has a long bill,0.58333,0.51493,0.43007,0.30661,0.58333,0.31155,0.25166
+Anna_Hummingbird_0098_56388,this bird has a long pointed bill with a brown crown,0.90909,0.79772,0.52099,0.36463,0.55578,0.29304,0.15266
+Orange_Crowned_Warbler_0079_168372,this bird has a yellow belly and breast with a short pointy bill,0.92308,0.78446,0.69497,0.56332,0.53846,0.29699,0.94829
+Dark_Eyed_Junco_0043_68689,this bird has a gray belly and breast with a gray crown and a short pointy bill,0.82353,0.68061,0.5701,0.47968,0.65662,0.29296,0.28302
+Long_Tailed_Jaeger_0070_797090,this bird has a white belly and breast with a black crown and a short pointy bill,0.88235,0.84671,0.80709,0.78282,0.88497,0.52583,0.43992
+American_Three_Toed_Woodpecker_0041_796150,this bird has a black crown and a black bill,0.90484,0.90484,0.77363,0.65095,0.58779,0.26445,0.13503
+Rufous_Hummingbird_0123_58546,this bird has a brown crown brown primaries and a brown belly,0.66667,0.49237,0.36464,0.27092,0.47193,0.16128,0.01009
+White_Crowned_Sparrow_0099_127213,this bird has a gray crown a black bill and a gray belly,1.0,0.76376,0.54185,0.42235,0.59606,0.27482,0.26839
+Gray_Crowned_Rosy_Finch_0025_797274,this bird has a brown crown a white belly and a small orange bill,0.85714,0.67937,0.53583,0.45259,0.54831,0.21677,0.41702
+Cape_Glossy_Starling_0067_129380,this bird has a blue crown a black bill and a blue crown,0.84615,0.75107,0.6353,0.52664,0.69231,0.42303,0.65303
+Prothonotary_Warbler_0058_173440,this bird has wings that are black and has a yellow belly,1.0,0.95346,0.86014,0.7711,0.91667,0.49516,1.00903
+Painted_Bunting_0083_16587,this bird has wings that are black and has a red belly,0.83333,0.6742,0.56652,0.37701,0.45522,0.23675,1.19491
+Marsh_Wren_0094_188710,this bird has a brown crown a white belly and a brown back,1.0,0.8165,0.67168,0.5491,0.72523,0.43197,0.43873
+Western_Meadowlark_0069_78587,this bird has a black and white speckled belly and breast with a short pointy bill,0.875,0.72457,0.53133,0.32775,0.5,0.27617,0.12441
+Blue_Jay_0035_63560,this bird has a blue crown a white belly and a blue back,0.92308,0.78446,0.60712,0.45995,0.6276,0.34898,0.46944
+Black_And_White_Warbler_0119_160898,this bird has a white belly and breast with a black crown and black and white wings,1.0,0.82916,0.6503,0.4452,0.55996,0.42314,0.32523
+Kentucky_Warbler_0072_165305,this bird has a yellow belly and breast with a black crown and yellow bill,1.0,0.84515,0.76034,0.7116,0.79597,0.43624,0.64092
+Bohemian_Waxwing_0021_796625,this bird has wings that are black and has a white belly,0.91667,0.70711,0.53133,0.3593,0.5,0.23838,0.07355
+Long_Tailed_Jaeger_0021_797083,this bird has a black crown and a black bill,0.73686,0.685,0.66048,0.50952,0.50975,0.31177,0.36589
+Summer_Tanager_0035_139561,this bird has wings that are red and has a red bill,1.0,0.95346,0.9353,0.89315,0.91667,0.49516,3.26834
+Cactus_Wren_0044_185492,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.65044,0.42529,0.29615,0.5721,0.24873,0.17907
+Baird_Sparrow_0022_794570,this bird has a brown crown brown primaries and a brown belly,1.0,0.95346,0.9353,0.92347,0.91667,0.55605,0.95484
+White_Breasted_Nuthatch_0104_85969,this bird has a gray crown and a black bill,0.90484,0.7388,0.57001,0.39335,0.59972,0.23266,0.14467
+Least_Tern_0082_154396,this bird has a white belly and breast with a black crown and a short pointy bill,0.82353,0.68061,0.45249,0.28522,0.53118,0.30689,0.2076
+Common_Yellowthroat_0009_190578,this bird has wings that are brown and has a yellow belly,1.0,1.0,0.96549,0.94574,0.91667,0.54286,1.5748
+Dark_Eyed_Junco_0081_67223,this bird has wings that are black and has a white belly,0.83333,0.6742,0.44964,6e-05,0.53109,0.22603,0.11661
+Blue_Jay_0017_62854,this bird has a blue crown a white belly and a blue back,1.0,0.86603,0.78149,0.69893,0.75776,0.46171,1.42928
+Blue_Winged_Warbler_0028_161787,this bird has wings that are black and has a yellow belly,0.75,0.6396,0.54697,0.36721,0.5,0.33417,0.78647
+Pigeon_Guillemot_0090_40090,this bird has a black crown a black bill and a black eyering,0.76923,0.62017,0.47161,0.38058,0.56416,0.28687,0.0927
+Brewer_Sparrow_0004_107496,this bird has a brown crown a white belly and a small bill,0.92308,0.7338,0.58069,0.49231,0.61538,0.35383,0.53574
+Pine_Grosbeak_0012_38466,this bird has a red crown a short bill and a brown crown,0.76923,0.62017,0.51908,0.45259,0.64465,0.29193,0.88061
+Ringed_Kingfisher_0014_72798,this bird has a brown crown a long bill and a red belly,0.92596,0.80191,0.64685,0.39788,0.56429,0.28177,0.50865
+Green_Tailed_Towhee_0018_154825,this bird has a gray crown a gray belly and a small black bill,1.0,0.87706,0.68436,0.49133,0.72189,0.38698,0.26137
+Cardinal_0054_19334,this bird has a red crown a short bill and a red breast,0.92308,0.78446,0.60712,0.38677,0.59242,0.29575,0.71398
+Red_Breasted_Merganser_0063_79238,this bird has a brown crown a long neck and a long neck,0.71228,0.57426,0.38149,0.26777,0.51508,0.18372,0.04131
+Blue_Grosbeak_0031_37173,this bird is blue with black and has a very short beak,1.0,0.79772,0.63376,0.41009,0.55599,0.26823,1.14573
+Lazuli_Bunting_0089_14598,this bird has a blue crown a white belly and a blue head,1.0,0.91287,0.84626,0.70169,0.76923,0.34495,0.98821
+Le_Conte_Sparrow_0040_117088,this bird has a white belly and breast with a brown crown and a short pointy bill,0.94118,0.8044,0.63729,0.52148,0.58343,0.37584,0.22874
+Painted_Bunting_0099_16525,this bird has wings that are blue and has a red belly,1.0,0.8528,0.75849,0.66362,0.75,0.36508,0.91163
+Le_Conte_Sparrow_0071_795185,this bird has a brown crown with a brown and yellow belly,0.83333,0.6742,0.56652,0.44834,0.5,0.2142,0.24289
+Loggerhead_Shrike_0109_105710,this bird has a black crown and a white belly,1.0,0.94281,0.87358,0.66063,0.59972,0.29833,0.23751
+White_Breasted_Kingfisher_0088_73386,this bird has a long orange bill with a blue crown and a white throat,0.81683,0.63914,0.47914,0.35591,0.58937,0.28492,0.21019
+Eastern_Towhee_0117_22741,this bird has a black crown a black bill and a black belly,0.84615,0.59377,0.45813,0.31314,0.51508,0.27442,0.16318
+Sage_Thrasher_0092_155482,this bird has a brown crown with a white belly and brown and white wingbars,0.8,0.71714,0.49143,6e-05,0.51016,0.30274,0.11449
+Rusty_Blackbird_0001_6548,this bird has a brown crown brown primaries and a brown belly,0.83333,0.72822,0.59639,0.51566,0.58937,0.22105,0.1214
+Nashville_Warbler_0103_167455,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.94118,0.84017,0.72207,0.53294,0.61478,0.37853,0.67334
+Ring_Billed_Gull_0074_52258,this bird has a white body gray wings and a long hooked bill,0.92308,0.7338,0.52759,0.41398,0.62336,0.32117,0.12853
+Baird_Sparrow_0014_794549,this bird has a white belly and breast with a brown crown and a short pointy bill,0.70588,0.5145,0.37549,0.24798,0.48751,0.28448,0.28142
+Pigeon_Guillemot_0105_40078,this bird is black with white and has a very short beak,0.83333,0.61546,0.33584,5e-05,0.63542,0.28076,0.05411
+Warbling_Vireo_0079_158791,this bird has a white belly and breast with a gray crown and yellow wing,0.86667,0.7868,0.69336,0.61047,0.63294,0.32731,0.4677
+European_Goldfinch_0014_794672,this bird has a red crown a white belly and a black and white striped wing,0.9375,0.82916,0.62619,0.44086,0.66719,0.4011,0.65946
+Scissor_Tailed_Flycatcher_0126_41905,this bird has a brown crown a white belly and a brown back,1.0,0.76376,0.54185,0.35515,0.63468,0.28202,0.12912
+Eastern_Towhee_0093_22621,this bird has a black crown a white belly and a black bill,1.0,1.0,0.89929,0.77655,0.69231,0.526,0.87805
+Brewer_Blackbird_0070_2325,this bird has a brown crown a long bill and a brown belly,1.0,0.70711,0.44964,0.30878,0.51423,0.22457,0.05081
+Great_Grey_Shrike_0022_797057,this bird has a white belly and breast with a gray crown and black wings,1.0,0.88641,0.75071,0.61281,0.75926,0.37642,0.27901
+Tree_Swallow_0019_137073,this bird has a blue crown a white belly and a blue back,0.92308,0.67937,0.50116,6e-05,0.56423,0.29226,0.48001
+Florida_Jay_0095_64707,this bird has a blue crown a long bill and a blue belly,1.0,0.76376,0.64244,0.47988,0.61538,0.31483,1.03787
+Red_Legged_Kittiwake_0063_795453,this bird has wings that are white and has a white belly,0.91667,0.86603,0.80671,0.73489,0.91667,0.49516,0.35957
+White_Pelican_0039_97363,this bird has a white body and a long orange bill,1.0,0.94868,0.8879,0.81329,0.62644,0.31776,1.05549
+Scissor_Tailed_Flycatcher_0089_41810,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.62372,0.47752,0.5253,0.27961,0.20604
+Cape_May_Warbler_0023_163133,this bird has wings that are black and has a yellow belly,0.92004,0.6795,0.43961,5e-05,0.45522,0.23972,0.4822
+Downy_Woodpecker_0075_184346,this bird has a black crown and a white belly,0.9,0.83666,0.75915,0.5946,0.76462,0.32089,0.24833
+White_Necked_Raven_0067_102630,this bird is all black with a long pointy beak,0.53626,0.44688,0.36889,0.31313,0.56631,0.21629,0.43992
+Chipping_Sparrow_0008_107810,this bird has a white belly and breast with a brown crown and a short pointy bill,0.76471,0.72508,0.70506,0.68897,0.73905,0.36722,0.31787
+Scarlet_Tanager_0016_138008,this bird has wings that are red and has a red belly,0.83333,0.72822,0.54185,6e-05,0.5,0.25112,0.9192
+Herring_Gull_0095_48058,this bird has a white body with gray wings and a yellow beak,1.0,1.0,0.9353,0.75636,0.71612,0.3525,0.86847
+Winter_Wren_0033_189635,this bird has a brown crown a brown bill and a brown belly,0.84615,0.59377,0.45813,0.37239,0.5721,0.26062,0.11919
+Ring_Billed_Gull_0052_51357,this bird has a white body gray wings and a black beak,0.91667,0.8165,0.5848,0.45915,0.64844,0.30389,0.20437
+Painted_Bunting_0073_16737,this bird has wings that are black and has a red belly,0.92004,0.92004,0.92004,0.86402,0.77215,0.39675,0.47519
+Gray_Kingbird_0063_70287,this bird has a gray crown brown primaries and a white belly,0.91667,0.8165,0.69336,0.43869,0.66667,0.33817,0.45568
+Dark_Eyed_Junco_0089_68498,this bird has a white belly and breast with a gray crown and a short pointy bill,0.94118,0.8044,0.59971,0.41897,0.4814,0.37265,0.19256
+Baird_Sparrow_0043_794555,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.93781
+Green_Jay_0066_65902,this bird has wings that are yellow and has a black bill,0.66667,0.65134,0.55364,0.37056,0.56661,0.33447,0.41149
+Black_Throated_Sparrow_0020_106971,this bird has a white belly and breast with a black crown and a short pointy bill,0.88235,0.77886,0.65661,0.49628,0.56943,0.33877,0.37901
+Groove_Billed_Ani_0007_1615,this bird has a black crown a long bill and a black breast,0.92308,0.7338,0.52759,0.34811,0.56407,0.28428,0.07552
+Rusty_Blackbird_0121_6637,this bird has a blue crown a black bill and a black belly,0.76923,0.66986,0.49648,6e-05,0.56407,0.34377,0.22811
+Black_Throated_Sparrow_0091_107346,this bird has a black crown with a white belly and a black eyering,0.78571,0.73753,0.6479,0.52187,0.59658,0.30544,0.14729
+Scott_Oriole_0040_795839,this bird has a black crown a black bill and a yellow belly,1.0,0.86603,0.69857,0.42969,0.53846,0.34716,1.17121
+Indigo_Bunting_0022_12781,this bird is blue with black and has a very short beak,0.91667,0.70711,0.46416,0.32467,0.53109,0.30913,0.99206
+Kentucky_Warbler_0013_165228,this bird has wings that are black and has a yellow belly,0.91667,0.8165,0.69336,0.43869,0.50473,0.25112,0.76243
+Grasshopper_Sparrow_0064_116106,this bird has a white belly and breast with a gray crown and a short pointy bill,0.82353,0.68061,0.49803,0.40336,0.53118,0.27456,0.14884
+Black_Capped_Vireo_0009_797493,this bird has a white belly and breast with a brown crown and a short pointy bill,0.76471,0.65586,0.5234,0.37831,0.51207,0.26789,0.09605
+Evening_Grosbeak_0057_37392,this bird has wings that are yellow and has a yellow belly,0.91667,0.86603,0.80671,0.73489,0.83458,0.42888,0.82178
+Mourning_Warbler_0029_166530,this bird has a yellow belly and breast with a gray crown and a long pointy bill,1.0,0.82916,0.51614,0.31481,0.51207,0.28822,0.43408
+Brown_Creeper_0058_24933,this bird has a white belly and breast with a black crown and white wingbars,0.86667,0.65828,0.51087,0.3861,0.48578,0.27477,0.06962
+White_Eyed_Vireo_0118_159036,this bird has a yellow belly and breast with a gray crown and yellow wingbars,0.93333,0.7746,0.56941,6e-05,0.57888,0.27069,0.65399
+Olive_Sided_Flycatcher_0054_30732,this bird has a gray crown a gray belly and a gray bill,0.92308,0.87706,0.78811,0.6652,0.76923,0.46076,0.8072
+Pomarine_Jaeger_0075_61349,this bird has wings that are brown and has a white belly,0.83333,0.61546,0.48436,0.33521,0.58937,0.28322,0.1917
+Harris_Sparrow_0072_116662,this bird has a white belly and breast with a gray crown and white wingbars,0.86667,0.7868,0.72492,0.66063,0.65125,0.3021,0.32522
+Slaty_Backed_Gull_0030_796003,this bird has a white belly and breast with a gray crown and a long black bill,0.88235,0.66421,0.49,0.36006,0.56943,0.35268,0.30814
+Winter_Wren_0075_189578,this bird has wings that are brown and has a white belly,0.91667,0.86603,0.84343,0.82652,0.91667,0.49516,0.48066
+Magnolia_Warbler_0104_165696,this bird has a yellow belly and breast with a black crown and white wingbars,0.81077,0.77198,0.72809,0.65184,0.76972,0.39194,0.73894
+Red_Cockaded_Woodpecker_0021_182647,this bird has wings that are brown and has a white belly,0.91667,0.8165,0.73681,0.64934,0.79427,0.36831,0.08671
+Louisiana_Waterthrush_0080_177379,this bird has a white belly and breast with a black crown and black and white wingbars,0.94118,0.8044,0.63729,0.52148,0.55996,0.35042,0.12087
+Hooded_Warbler_0039_164928,this bird has a yellow belly and breast with a gray crown and yellow wing,0.93551,0.79065,0.68033,0.61951,0.79597,0.40882,0.91881
+Fish_Crow_0010_25836,this bird is all black and has a long pointy beak,1.0,1.0,1.0,1.0,1.0,1.0,2.18589
+Pomarine_Jaeger_0036_61410,this bird has a brown crown a long bill and a white belly,0.84615,0.75107,0.53583,0.35219,0.64465,0.33594,0.54948
+Le_Conte_Sparrow_0089_795154,this bird has a brown crown brown primaries and a brown belly,0.66667,0.49237,0.36464,5e-05,0.58333,0.25255,0.08743
+Forsters_Tern_0017_152696,this bird has a white belly and breast with a black crown and orange bill,1.0,0.88641,0.71311,0.58964,0.69122,0.35183,0.72541
+Warbling_Vireo_0056_21117,this bird has a gray crown a white belly and a small bill,0.92308,0.87706,0.59419,0.38058,0.56423,0.29906,0.32073
+Sage_Thrasher_0071_155642,this bird has a brown crown brown primaries and a brown belly,0.75,0.6396,0.49695,6e-05,0.53109,0.25078,0.23073
+American_Redstart_0013_103677,this bird has wings that are black and has a red belly,0.91667,0.76376,0.66318,0.55839,0.75,0.38429,0.04002
+Red_Eyed_Vireo_0045_157252,this bird has a brown crown a white belly and a brown back,0.92308,0.7338,0.58069,0.44485,0.67694,0.27442,0.11376
+Green_Violetear_0009_795647,this bird has a blue crown and a long black bill,0.9131,0.76395,0.66649,0.42875,0.69024,0.36187,1.08436
+Parakeet_Auklet_0062_795958,this bird has a white belly and breast with a black crown and a long orange bill,1.0,0.86603,0.66943,0.50353,0.69534,0.35775,0.41808
+Yellow_Headed_Blackbird_0041_8264,this bird has a yellow body with a black crown and a long pointy beak,0.93333,0.7746,0.61337,0.44285,0.61772,0.32471,0.30407
+Nashville_Warbler_0118_167350,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.84671,0.78185,0.64277,0.6822,0.38397,0.86538
+Spotted_Catbird_0011_796815,this bird has wings that are green and has a white belly,0.83333,0.61546,0.33584,5e-05,0.61351,0.271,1.27454
+Cape_May_Warbler_0068_163147,this bird has a yellow belly and breast with a black crown and a short pointy bill,1.0,0.86603,0.70473,0.56234,0.65849,0.32033,0.60626
+Red_Legged_Kittiwake_0030_73818,this bird has a white body with gray wings and a yellow beak,0.92308,0.87706,0.78811,0.61904,0.58874,0.29646,0.40445
+Orange_Crowned_Warbler_0068_167585,this bird has a yellow belly and breast with a short pointy bill,1.0,1.0,0.96873,0.92347,0.92308,0.51618,1.333
+Chipping_Sparrow_0032_108882,this bird has a white belly and breast with a brown crown and brown wings,1.0,0.96362,0.86305,0.78254,0.70855,0.32639,0.52077
+Yellow_Bellied_Flycatcher_0008_42703,this bird has a brown crown a white belly and a brown back,1.0,0.76376,0.59639,0.38163,0.56407,0.23344,0.16588
+Rhinoceros_Auklet_0043_2096,this bird has a black crown a black bill and a black eyering,0.76923,0.66986,0.49648,0.3326,0.53846,0.25863,0.03074
+Nelson_Sharp_Tailed_Sparrow_0038_796920,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.59377,0.40021,0.28296,0.5721,0.28558,0.25071
+Green_Tailed_Towhee_0076_154999,this bird has a brown crown a white belly and a red throat,0.92308,0.91987,0.88464,0.86268,0.80941,0.4467,0.92278
+Eared_Grebe_0056_34098,this bird has a black crown and a long neck with a long neck and red eyes,0.82353,0.78591,0.62748,0.43344,0.58533,0.33903,0.33264
+Indigo_Bunting_0050_11811,this bird is blue with black and has a very short beak,0.91667,0.76376,0.55934,0.37342,0.61483,0.36408,1.51621
+Northern_Waterthrush_0043_177070,this bird has a white belly and breast with a black crown and a short pointy bill,0.94118,0.87447,0.74159,0.58426,0.81971,0.46407,0.59273
+Bewick_Wren_0097_185358,this bird has a brown crown a white belly and a brown back,0.84615,0.65044,0.42529,5e-05,0.56407,0.28371,0.13891
+Cerulean_Warbler_0047_797211,this bird has a blue crown a black bill and a black eyering,0.84615,0.65044,0.53583,0.41882,0.49024,0.25631,0.93364
+Canada_Warbler_0024_162218,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94118,0.76696,0.64991,0.49248,0.5253,0.33148,0.6637
+Myrtle_Warbler_0073_166798,this bird has a white belly and breast with a gray crown and white wingbars,0.86667,0.70373,0.42394,5e-05,0.50975,0.23465,0.05437
+Kentucky_Warbler_0062_795897,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.94118,0.76696,0.61736,0.47386,0.61572,0.29796,0.65237
+Vermilion_Flycatcher_0040_42398,this bird has a red crown a black bill and a red breast,1.0,0.76376,0.54185,0.35515,0.59739,0.27313,0.68233
+Brown_Pelican_0056_95229,this bird has a long neck and a long bill,0.90484,0.90484,0.90484,0.87063,0.74592,0.30326,0.62701
+Mangrove_Cuckoo_0014_26388,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.81349,0.67593,0.54502,0.65662,0.29103,0.29119
+Pigeon_Guillemot_0077_39885,this bird has a black crown and a long orange bill,0.90909,0.8528,0.73928,0.47406,0.70013,0.2842,0.23525
+Sooty_Albatross_0016_1075,this bird has a white head and breast with a gray bill and a long hooked bill,0.88235,0.74261,0.56859,0.4455,0.51728,0.2516,0.43197
+Spotted_Catbird_0008_796789,this bird has wings that are green and has a yellow belly,1.0,0.95346,0.89929,0.86724,0.83333,0.45195,2.63
+Cliff_Swallow_0023_134314,this bird has wings that are brown and has a white belly,0.83333,0.6742,0.56652,7e-05,0.53109,0.28797,0.41907
+Whip_Poor_Will_0037_796405,this bird has a speckled belly and breast with a short pointy bill,0.76923,0.56614,0.30772,4e-05,0.40291,0.23761,0.17886
+Barn_Swallow_0026_132386,this bird has a brown crown a long bill and a brown belly,0.84615,0.65044,0.42529,5e-05,0.40622,0.26284,0.33188
+American_Redstart_0036_103231,this bird has a yellow belly and breast with a black crown and yellow bill,0.93333,0.8165,0.6353,0.50317,0.63763,0.34324,0.34355
+Brown_Thrasher_0079_155394,this bird has a brown crown a white belly and a brown back,1.0,0.86603,0.69857,0.56551,0.69231,0.34303,0.44215
+Henslow_Sparrow_0113_116801,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.74261,0.52783,6e-05,0.55996,0.32234,0.25637
+Lazuli_Bunting_0041_15152,this bird has a blue crown a white belly and a blue head,0.92308,0.83205,0.76091,0.60295,0.62356,0.33594,1.01305
+Carolina_Wren_0142_186443,this bird has a brown crown brown primaries and a brown belly,0.58333,0.51493,0.3757,0.27706,0.52586,0.22105,0.10576
+Brown_Creeper_0032_24800,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.66421,0.49,0.39847,0.66304,0.31981,0.28884
+Palm_Warbler_0112_169595,this bird has a yellow belly and breast with a short pointy bill,1.0,1.0,0.9353,0.83705,0.92308,0.51618,0.83049
+Northern_Flicker_0118_28500,this bird has a black crown with a black and white belly and a black bill,0.875,0.76376,0.5,6e-05,0.64894,0.29854,0.11205
+Yellow_Warbler_0095_176202,this bird has wings that are yellow and has a yellow belly,1.0,0.90453,0.74235,0.65299,0.66667,0.32211,0.50983
+Green_Kingfisher_0091_71248,this bird has a long black bill a white throat and a long black bill,0.86667,0.74642,0.6359,0.50353,0.53666,0.24283,0.11087
+Scarlet_Tanager_0024_137712,this bird has wings that are black and has a red belly,0.91667,0.76376,0.55934,0.37342,0.44721,0.26627,0.8419
+Yellow_Billed_Cuckoo_0022_26423,this bird has a brown crown a white belly and a brown back,0.84615,0.79663,0.70214,0.61,0.63468,0.30732,0.35023
+Common_Tern_0113_147949,this bird has a white belly and breast with a black crown and white wingbars,0.86667,0.8252,0.71574,0.59127,0.63294,0.37153,0.41227
+Cape_May_Warbler_0077_162979,this bird has wings that are yellow and has a white belly,0.83333,0.55048,0.31177,4e-05,0.47193,0.21774,0.38877
+Crested_Auklet_0063_794901,this bird has a black crown a white belly and a long orange bill,0.78571,0.65044,0.41313,0.28296,0.5,0.26073,0.41447
+Geococcyx_0006_104523,this bird has a long pointed bill with a brown crown,0.81818,0.6396,0.51471,0.36133,0.54545,0.31983,0.6551
+Blue_Headed_Vireo_0097_156272,this bird has wings that are brown and has a white belly,0.83333,0.6742,0.56652,0.37701,0.5,0.27814,0.20762
+Frigatebird_0059_42838,this bird has a black body with a black head and a long beak,0.85714,0.67937,0.48684,6e-05,0.52186,0.24453,0.03487
+Green_Tailed_Towhee_0074_154915,this bird has a gray crown a brown throat and a white belly,1.0,0.8165,0.56652,7e-05,0.56407,0.28202,0.26606
+Brown_Creeper_0103_24632,this bird has a speckled belly and breast with a short pointy bill,1.0,0.70711,0.51471,0.34172,0.51508,0.24873,0.23084
+Pied_Billed_Grebe_0015_35289,this bird has a brown crown a brown bill and a brown throat,0.84615,0.65044,0.53583,0.41882,0.61538,0.28701,0.21711
+Blue_Headed_Vireo_0096_155969,this bird has a white belly and breast with a gray crown and yellow wing,1.0,0.96362,0.92276,0.8228,0.65125,0.31129,0.70231
+Great_Grey_Shrike_0003_106552,this bird has a white belly and breast with a black crown and black wings,1.0,0.75593,0.44465,0.29256,0.51314,0.2996,0.17404
+Gray_Catbird_0129_20987,this bird has a gray crown a gray bill and a gray belly,0.76923,0.66986,0.54645,0.42503,0.59223,0.25359,0.15225
+Red_Cockaded_Woodpecker_0052_794752,this bird has a black crown with a white belly and a black bill,0.92857,0.80178,0.64462,0.51989,0.64286,0.2967,0.35058
+Heermann_Gull_0035_45754,this bird has a white belly and breast with a gray crown and long pointy bill,0.75,0.59161,0.42172,0.32775,0.65986,0.32203,0.21116
+Cliff_Swallow_0075_134516,this bird has a white belly and breast with a brown crown and a long pointy bill,0.82353,0.71743,0.59048,0.49248,0.68309,0.36306,0.33383
+Heermann_Gull_0102_45904,this bird has a white belly and breast with a gray crown and a long pointy bill,0.94118,0.76696,0.61736,0.53841,0.60787,0.30642,0.17175
+Henslow_Sparrow_0106_796580,this bird has a brown crown with a brown and white spotted belly,0.84615,0.75107,0.6353,0.56591,0.60621,0.26312,0.23022
+Gray_Crowned_Rosy_Finch_0015_797291,this bird has a gray crown with a black eyering and a yellow belly,0.79805,0.71722,0.49288,6e-05,0.50247,0.20859,0.10536
+Glaucous_Winged_Gull_0002_44612,this bird has a gray body with a black beak and a white eye ring,0.8,0.75593,0.56022,0.34792,0.55383,0.33295,0.06992
+Song_Sparrow_0088_121615,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.15744
+American_Pipit_0011_99630,this bird has wings that are brown and has a white belly,0.75,0.69085,0.57581,0.38163,0.58333,0.25259,0.55347
+American_Goldfinch_0053_32359,this bird has wings that are black and has a yellow belly,0.83333,0.72822,0.59639,0.39182,0.56037,0.29086,0.92748
+Loggerhead_Shrike_0129_106389,this bird has a white belly and breast with a gray crown and black wings,1.0,0.88641,0.78488,0.70121,0.6803,0.39275,0.57367
+Common_Yellowthroat_0092_190573,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94118,0.76696,0.49,0.30277,0.55996,0.3203,0.56454
+Yellow_Bellied_Flycatcher_0003_795487,this bird has a brown crown a white belly and a small bill,1.0,0.86603,0.69857,8e-05,0.58866,0.35011,0.3388
+Hooded_Oriole_0049_89955,this bird has a yellow belly and breast with a black crown and black wings,1.0,0.75593,0.56022,0.45788,0.65125,0.34614,0.9428
+Florida_Jay_0092_64924,this bird has a black crown and a long black bill,0.90909,0.73855,0.4949,0.35084,0.60396,0.25768,0.16782
+Common_Raven_0117_101833,this bird is all black with a short pointy beak,0.9,0.83666,0.70473,8e-05,0.63731,0.36577,0.15145
+Yellow_Bellied_Flycatcher_0048_795505,this bird has wings that are gray and has a yellow belly,0.91667,0.86603,0.80671,0.73489,0.91667,0.49516,1.2693
+Black_Throated_Sparrow_0035_107185,this bird has a black crown with a white belly and a black crown,0.85714,0.77033,0.62764,0.46046,0.62404,0.33705,0.18731
+Rock_Wren_0118_188964,this bird has a white belly and breast with a long pointy bill,1.0,0.86603,0.69857,0.511,0.54162,0.3033,0.21221
+Henslow_Sparrow_0070_796571,this bird has a brown crown a yellow belly and a brown back,0.84615,0.65044,0.42529,5e-05,0.51275,0.18271,0.13012
+Bank_Swallow_0058_129756,this bird has a white belly and breast with a gray crown and white wingbars,0.8,0.75593,0.64129,0.45788,0.54042,0.28269,0.16869
+American_Three_Toed_Woodpecker_0049_796191,this bird has a black crown a white belly and a black bill,0.92308,0.83205,0.68018,0.55431,0.72523,0.43197,0.30178
+Song_Sparrow_0090_121057,this bird has a brown crown a brown and white belly and a brown and white striped wing,0.66667,0.56011,0.42805,0.26891,0.51711,0.30901,0.06709
+Bobolink_0104_10273,this bird has wings that are black and has a white belly,1.0,0.95346,0.9353,0.92347,0.91667,0.54286,1.23988
+Pine_Warbler_0032_172080,this bird has wings that are gray and has a yellow belly,0.7667,0.66999,0.49853,6e-05,0.53109,0.25746,0.44428
+Carolina_Wren_0065_186517,this bird has a brown crown a short bill and a brown belly,0.92308,0.7338,0.52759,0.34811,0.67703,0.33053,0.41198
+Mallard_0111_76722,this bird has a green head with a long orange bill and orange feet,0.92857,0.80178,0.59841,0.37359,0.5501,0.23402,0.04072
+Magnolia_Warbler_0114_165467,this bird has wings that are gray and has a yellow belly,0.83333,0.72822,0.59639,0.39182,0.58937,0.27222,0.77048
+Black_Tern_0097_144724,this bird has a black crown and a black bill and a black eyering,0.78571,0.65044,0.52051,0.40016,0.65875,0.28272,0.09068
+Grasshopper_Sparrow_0026_115915,this bird has a brown and white speckled body with a short pointy bill,0.92857,0.84515,0.70949,0.5048,0.70205,0.32943,0.41471
+Laysan_Albatross_0029_482,this bird has a white head and breast with a gray crown and a long orange bill,0.88235,0.84671,0.75487,0.62606,0.65662,0.31019,0.68005
+Mockingbird_0038_81299,this bird has a gray crown with a black bill and a white belly,1.0,0.96077,0.7728,0.53822,0.62635,0.40943,0.56402
+Yellow_Breasted_Chat_0026_21845,this bird has a yellow belly and breast with a gray crown and a long pointy bill,0.88235,0.7045,0.54897,0.43392,0.69211,0.33577,0.46173
+Yellow_Throated_Vireo_0077_159581,this bird has a yellow belly and breast with a gray crown and black wings,1.0,0.75593,0.60348,0.52026,0.66667,0.31098,0.81942
+Frigatebird_0119_43042,this bird has a black body and a long black beak,1.0,0.83666,0.72992,0.55839,0.57938,0.24842,0.17385
+Cactus_Wren_0097_186015,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.59377,0.40021,0.28296,0.48349,0.27012,0.23467
+Downy_Woodpecker_0138_184385,this bird has a white belly and black wings with a black crown,1.0,0.95743,0.7937,0.66874,0.69231,0.38964,0.32622
+Barn_Swallow_0045_130244,this bird has a brown crown a white belly and a brown back,0.76923,0.62017,0.47161,0.38058,0.53431,0.22785,0.09353
+Green_Kingfisher_0069_71053,this bird has a long pointed bill with a red breast,0.90909,0.73855,0.56652,0.38827,0.54814,0.25878,0.36866
+Slaty_Backed_Gull_0087_786374,this bird has a white body with gray wings and a yellow beak,1.0,0.95743,0.87358,0.79527,0.78122,0.42687,0.64258
+Loggerhead_Shrike_0019_106132,this bird has a white belly and breast with a black crown and white wingbars,0.93333,0.85635,0.6088,0.44037,0.55518,0.33957,0.12139
+Forsters_Tern_0027_151456,this bird has a white belly and breast with a gray crown and orange bill,0.93551,0.75007,0.68675,0.6484,0.79379,0.35756,0.57406
+Black_Capped_Vireo_0040_797463,this bird has a black crown with a white belly and a black eyering,0.92857,0.80178,0.72112,0.60768,0.64286,0.39487,0.18004
+Western_Gull_0062_53538,this bird has a white belly and breast with a gray crown and orange bill,1.0,0.84515,0.72724,0.59838,0.61483,0.37418,0.31954
+Shiny_Cowbird_0036_24274,this bird has wings that are black and has a short bill,1.0,0.95346,0.89929,0.86724,0.83333,0.47952,0.28412
+Rose_Breasted_Grosbeak_0106_39714,this bird has a white belly and breast with a black crown and a short pointy bill,0.88235,0.74261,0.60422,0.46628,0.54845,0.3357,0.09305
+Pelagic_Cormorant_0083_23557,this bird has wings that are black and has a long neck,1.0,1.0,1.0,1.0,1.0,1.0,2.56227
+Ring_Billed_Gull_0018_51505,this bird has a white belly and breast with a gray crown and a long pointy bill,0.94118,0.72761,0.56091,0.39847,0.58343,0.31911,0.33601
+Downy_Woodpecker_0011_183934,this bird has a white belly and breast with a black crown and black and white wingbars,0.82353,0.84887,0.75616,0.62686,0.6687,0.37165,0.20655
+Mockingbird_0047_80819,this bird has a gray belly and breast with a gray crown and a short pointy bill,0.82353,0.60025,0.36352,0.24203,0.55781,0.23824,0.32621
+Red_Headed_Woodpecker_0098_182732,this bird has a red crown a white belly and a brown back,0.92308,0.78446,0.60712,0.45995,0.65816,0.29226,1.14395
+Baird_Sparrow_0051_787319,this bird has a brown crown with a white belly and brown feet,0.92308,0.7338,0.52759,0.34811,0.56407,0.36503,0.21269
+Sage_Thrasher_0014_155541,this bird has a brown crown a white belly and a brown back,0.92308,0.7338,0.52759,6e-05,0.60621,0.33594,0.29177
+American_Crow_0002_25122,this bird is all black and has a long pointy beak,0.90909,0.73855,0.56652,0.38827,0.63636,0.32406,0.45378
+White_Breasted_Nuthatch_0111_86621,this bird has a black crown a white belly and a black bill,0.92308,0.87706,0.59419,7e-05,0.62356,0.33594,0.24013
+Field_Sparrow_0095_113842,this bird has wings that are brown and has a white belly,0.91667,0.8165,0.77566,0.74684,0.75,0.42935,0.91721
+White_Necked_Raven_0014_102687,this bird is all black and has a long pointy beak,0.83009,0.67437,0.51729,0.35453,0.51768,0.30157,0.20486
+Vermilion_Flycatcher_0061_42397,this bird has wings that are black and has a red crown,0.91667,0.91287,0.90856,0.9036,0.91667,0.54286,1.61476
+Horned_Puffin_0016_100993,this bird has a white belly and breast with a black crown and a long pointy bill,0.83672,0.68184,0.51648,0.4025,0.58533,0.39461,0.23913
+Eastern_Towhee_0052_22558,this bird has a black crown a white belly and a black bill,1.0,0.86603,0.69857,0.511,0.60932,0.30328,0.20382
+Brown_Pelican_0010_94370,this bird has a long orange bill with a long neck and a long neck,0.73333,0.68661,0.6885,0.63558,0.68156,0.35588,1.53769
+Gadwall_0084_31135,this bird has a brown crown a white belly and a long bill,0.84615,0.83972,0.72724,0.58282,0.56407,0.32316,0.4774
+Winter_Wren_0081_190049,this bird has a brown crown a long bill and a brown belly,0.84615,0.53109,0.37153,0.2676,0.56407,0.25088,0.10708
+Henslow_Sparrow_0018_116834,this bird has a brown crown a brown and white belly and a brown back,0.8,0.75593,0.64129,0.45788,0.57729,0.26447,0.40552
+Pied_Kingfisher_0011_72143,this bird has a black crown white belly and black and white wings,1.0,0.8165,0.62353,0.39459,0.70834,0.32709,0.09764
+Sayornis_0038_98441,this bird has a gray belly and breast with a gray crown and a short pointy bill,0.76471,0.65586,0.5234,0.31812,0.60263,0.29372,0.3145
+Hooded_Merganser_0089_796740,this bird has a black crown and a long black bill,1.0,0.7746,0.51087,0.3593,0.57344,0.27994,0.18371
+Ruby_Throated_Hummingbird_0111_58141,this bird has a long thin bill with a green and white belly,0.92308,0.83205,0.63143,7e-05,0.54162,0.33594,0.44121
+Geococcyx_0009_104372,this bird has a brown crown a black bill and a brown belly,1.0,0.76376,0.47335,0.32091,0.62356,0.29375,0.26017
+Great_Crested_Flycatcher_0038_29533,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.82353,0.64169,0.51583,0.44501,0.55996,0.30319,0.34319
+Purple_Finch_0071_27443,this bird has a red crown a short bill and a red breast,1.0,0.91287,0.80942,0.63156,0.67703,0.34058,1.08932
+Scott_Oriole_0025_92207,this bird has a black crown a black bill and a yellow belly,1.0,0.76376,0.59639,0.45384,0.5721,0.31017,0.96572
+Loggerhead_Shrike_0103_105137,this bird has a white belly and breast with a gray crown and short pointy bill,0.9375,0.66144,0.39685,0.26332,0.58404,0.32424,0.22681
+Hooded_Oriole_0076_90895,this bird has wings that are black and has a yellow belly,0.83333,0.61546,0.42313,5e-05,0.53209,0.29385,0.75422
+Brandt_Cormorant_0075_22970,this bird has wings that are black and has a long bill,0.75,0.58387,0.46765,0.3265,0.58937,0.30429,0.42977
+California_Gull_0021_41471,this bird has a white belly and breast with a gray crown and a long yellow bill,0.94118,0.90749,0.79058,0.72895,0.78794,0.43978,0.53805
+Western_Grebe_0028_36196,this bird has a long neck and a long neck with a long neck,0.85714,0.72627,0.67511,0.64006,0.527,0.24392,0.47925
+Yellow_Billed_Cuckoo_0032_26616,this bird has a white belly and breast with a gray crown and a pointy bill,0.9375,0.79057,0.64462,0.49862,0.60277,0.32522,0.23026
+Heermann_Gull_0142_45798,this bird has a white belly and breast with a black crown and long hooked bill,0.875,0.68313,0.55032,0.47587,0.63626,0.29159,0.04137
+Green_Tailed_Towhee_0094_797396,this bird has a gray crown with a gray belly and a black bill,0.92857,0.65465,0.41491,0.28387,0.55581,0.26,0.20142
+Pine_Warbler_0037_171649,this bird has wings that are yellow and has a black bill,0.75,0.6396,0.49695,6e-05,0.5,0.32508,0.61777
+Parakeet_Auklet_0045_795953,this bird has a black crown a white belly and a black bill,0.92308,0.78446,0.654,0.53822,0.62356,0.33594,0.23333
+Carolina_Wren_0024_186377,this bird has a brown crown a brown belly and a brown back,0.76923,0.66986,0.54645,0.47037,0.56407,0.21637,0.13799
+Brown_Thrasher_0093_155309,this bird has a brown crown with a brown and white spotted belly,0.85473,0.62907,0.40539,0.28026,0.51797,0.24704,0.11789
+House_Sparrow_0059_111164,this bird has a brown crown a gray belly and a small bill,1.0,0.86603,0.6485,0.40638,0.51508,0.34571,0.49872
+Worm_Eating_Warbler_0097_176010,this bird has a yellow belly and breast with a black crown and black cheek patch,0.8125,0.80623,0.74761,0.68872,0.77872,0.41813,0.31071
+White_Crowned_Sparrow_0078_127603,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.57522,0.35335,0.23693,0.53118,0.32234,0.24439
+Scarlet_Tanager_0060_138384,this bird has wings that are black and has a red belly,0.75,0.52223,0.30101,4e-05,0.58333,0.28388,1.46145
+Whip_Poor_Will_0043_796442,this bird has a speckled belly and breast with a short pointy bill,0.76923,0.43853,0.327,0.24317,0.51508,0.23761,0.05315
+Belted_Kingfisher_0056_70516,this bird has wings that are black and has a long bill,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,0.90737
+Black_Billed_Cuckoo_0077_26222,this bird has a brown crown with a white belly and a black bill,0.92857,0.84515,0.66766,0.48231,0.57839,0.38242,0.73452
+American_Pipit_0008_100390,this bird has wings that are brown and has a white belly,0.91667,0.76376,0.66318,0.55839,0.83333,0.38429,0.7107
+Common_Tern_0054_148028,this bird has a black crown and a white belly and breast,1.0,1.0,0.96549,0.91469,0.57911,0.39241,0.97933
+Hooded_Warbler_0134_164708,this bird has a yellow belly and breast with a black crown and yellow wingbars,0.93333,0.8165,0.7107,0.62189,0.59328,0.29665,0.38906
+Lazuli_Bunting_0107_14705,this bird has a blue crown a white belly and a black throat,0.84615,0.75107,0.58976,0.45005,0.54162,0.33423,1.0131
+Rhinoceros_Auklet_0033_2169,this bird has a black crown and a yellow bill,1.0,0.94281,0.82207,0.69853,0.67967,0.33958,0.6664
+Spotted_Catbird_0019_796788,this bird has wings that are green and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,1.51125
+Rusty_Blackbird_0108_6867,this bird has a brown crown brown primaries and a brown belly,0.75,0.6396,0.54697,0.48327,0.52586,0.24733,0.15728
+Nighthawk_0014_82624,this bird has a brown crown a white belly and a brown and white spotted back,0.8125,0.65828,0.49841,0.31239,0.54604,0.34076,0.31927
+Tropical_Kingbird_0010_69583,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.82353,0.68061,0.53649,0.4583,0.63212,0.31995,0.81998
+Western_Meadowlark_0120_77834,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.76471,0.69133,0.54211,0.42984,0.54647,0.29747,0.56497
+Wilson_Warbler_0107_175320,this bird has wings that are black and has a yellow belly,1.0,0.95346,0.86014,0.72926,0.83333,0.41101,1.16309
+Tropical_Kingbird_0102_69654,this bird has a yellow belly and breast with a gray crown and a long pointy bill,0.82353,0.75245,0.60954,0.46935,0.57277,0.31911,0.50258
+Prothonotary_Warbler_0020_174122,this bird has wings that are black and has a yellow belly,1.0,0.90453,0.78886,0.68345,0.83333,0.41101,0.91532
+Baltimore_Oriole_0027_87561,this bird has a black crown and a yellow belly and breast,1.0,0.90453,0.83045,0.7103,0.71484,0.39804,1.38164
+Fox_Sparrow_0092_114774,this bird has a speckled belly and breast with a short pointy bill,0.92308,0.62017,0.41199,0.28918,0.48365,0.24594,0.02822
+Mockingbird_0019_81296,this bird has a gray belly and breast with a gray crown and a short pointy bill,0.88235,0.7045,0.58337,0.51602,0.69534,0.35104,0.33172
+Eastern_Towhee_0075_22588,this bird has a black crown orange bill and orange feet,0.72727,0.60302,0.4949,0.41723,0.54814,0.26567,0.28691
+Lincoln_Sparrow_0009_117535,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,2.18652
+Red_Cockaded_Woodpecker_0040_182502,this bird has a white belly and breast with a black crown and black and white wings,0.94118,0.93934,0.86493,0.77979,0.75855,0.43163,0.40267
+Bay_Breasted_Warbler_0005_159739,this bird has a brown crown black primaries and a white belly,1.0,0.95346,0.89929,0.83445,0.91045,0.51355,0.62068
+House_Wren_0133_187101,this bird has a brown crown a white belly and a brown back,1.0,0.6455,0.42313,0.29502,0.6276,0.284,0.28751
+Yellow_Bellied_Flycatcher_0045_42575,this bird has a yellow belly and breast with a gray crown and yellow bill,1.0,0.88641,0.78488,0.58964,0.60471,0.30331,1.02078
+Black_Billed_Cuckoo_0088_26217,this bird has a brown crown a white belly and a long bill,0.92308,0.87706,0.78811,0.70337,0.72523,0.40413,0.95972
+Rhinoceros_Auklet_0049_797543,this bird has a black crown a black bill and a black eyering,0.61538,0.5547,0.38246,5e-05,0.48349,0.25088,0.02141
+Cape_May_Warbler_0103_162972,this bird has wings that are yellow and has a yellow belly,0.91667,0.86603,0.76631,0.66874,0.75871,0.35599,0.38246
+Sayornis_0076_98941,this bird has a gray crown a black bill and a gray belly,0.92308,0.7338,0.52759,6e-05,0.56407,0.28836,0.23032
+Downy_Woodpecker_0073_184430,this bird has a white belly and breast with a black crown and black and white wingbars,0.88741,0.82452,0.72722,0.59989,0.55005,0.33862,0.28498
+Bank_Swallow_0036_129567,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.74261,0.60422,0.50105,0.66145,0.36428,0.3238
+Canada_Warbler_0075_162428,this bird has wings that are black and has a yellow bill,1.0,0.8528,0.75849,0.66362,0.83333,0.41101,0.53781
+Mockingbird_0097_79951,this bird has wings that are gray and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.33052
+Cape_Glossy_Starling_0080_129362,this bird has a long black bill and a blue crown,1.0,0.83666,0.6776,0.44408,0.6568,0.31542,0.93636
+Western_Grebe_0080_36310,this bird has a long neck with a long neck and a long bill,0.78571,0.69535,0.62296,7e-05,0.57685,0.24877,0.36273
+Brown_Creeper_0121_24574,this bird has a speckled belly and breast with a short pointy bill,1.0,1.0,1.0,1.0,1.0,1.0,1.04556
+Blue_Jay_0102_61494,this bird has a blue crown a white belly and a long black bill,1.0,0.83205,0.48684,0.32003,0.61685,0.31778,1.29283
+Yellow_Headed_Blackbird_0007_8366,this bird has a black crown with a yellow breast and black and white wingbars,0.81077,0.73605,0.48904,0.30901,0.63763,0.32713,0.38932
+Green_Jay_0094_65775,this bird has a blue crown and a yellow belly and a blue head,1.0,0.83205,0.70214,0.55431,0.59658,0.28638,0.70757
+Winter_Wren_0117_189999,this bird has a brown crown a short bill and a brown belly,0.92308,0.67937,0.5516,0.42803,0.56407,0.25088,0.32649
+Barn_Swallow_0042_132043,this bird has a white belly and breast with a black crown and a short pointy bill,0.88235,0.81349,0.7067,0.59585,0.72228,0.37324,0.36608
+Blue_Headed_Vireo_0110_155952,this bird has wings that are brown and has a yellow belly,0.83333,0.61546,0.42313,5e-05,0.52586,0.30049,0.46079
+Louisiana_Waterthrush_0082_177596,this bird has a brown crown a white belly and a brown back,0.84615,0.65044,0.42529,0.29615,0.56416,0.25088,0.24234
+Blue_Winged_Warbler_0027_161795,this bird has wings that are black and has a yellow belly,0.83333,0.61546,0.42313,0.3029,0.47656,0.25528,0.75391
+Belted_Kingfisher_0072_70924,this bird has a blue crown a black bill and a blue crown,0.92308,0.83205,0.68018,0.50087,0.53861,0.24479,0.35207
+Herring_Gull_0105_46113,this bird has wings that are gray and has a white belly,0.91667,0.70711,0.53133,6e-05,0.66667,0.30089,0.25318
+Orange_Crowned_Warbler_0066_167949,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.94118,0.76696,0.58096,0.45275,0.61834,0.33862,0.78817
+Red_Eyed_Vireo_0071_156967,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.76471,0.5355,0.38564,0.25299,0.45963,0.254,0.07486
+Great_Crested_Flycatcher_0087_29252,this bird has wings that are brown and has a yellow belly,0.83333,0.72822,0.47335,6e-05,0.45522,0.22061,0.46311
+Northern_Flicker_0111_28402,this bird has a brown crown a black bill and a spotted belly,0.84615,0.70256,0.44771,5e-05,0.48556,0.22641,0.18489
+Western_Grebe_0056_36216,this bird has a long neck and a long neck with a long neck and a long neck,0.66667,0.56011,0.46111,0.40211,0.62245,0.34363,0.27637
+Red_Bellied_Woodpecker_0022_181969,this bird has a white belly and breast with a black crown and black and white wings,1.0,0.79057,0.55032,0.39281,0.60396,0.31811,0.14017
+Black_Throated_Blue_Warbler_0137_161207,this bird has a white belly and breast with a black crown and black bill,1.0,0.92582,0.7728,0.58282,0.71345,0.37418,0.41258
+Canada_Warbler_0004_162224,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,2.5919
+Gadwall_0049_30936,this bird has a black crown a black bill and a black crown,0.76923,0.66986,0.58864,0.37791,0.50763,0.28202,0.26331
+Hooded_Merganser_0061_796723,this bird has a black crown and a white throat and breast,0.92004,0.83221,0.72579,0.52876,0.71484,0.40765,0.30137
+Worm_Eating_Warbler_0055_795555,this bird has a white belly and breast with a brown crown and a short pointy bill,1.0,0.70711,0.55032,0.39281,0.53472,0.27887,0.20309
+Northern_Fulmar_0006_43753,this bird has a black crown a white belly and a long bill,0.69231,0.53709,0.37432,0.26911,0.56407,0.24721,0.04349
+Grasshopper_Sparrow_0073_115996,this bird has a brown crown a white belly and a brown and white striped wing,0.8125,0.69821,0.55839,0.34019,0.58654,0.29159,0.17075
+White_Necked_Raven_0027_797355,this bird has a black crown and a black bill,1.0,0.88192,0.78628,0.6756,0.80499,0.37649,0.21896
+Yellow_Breasted_Chat_0098_21987,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.94118,0.87447,0.82464,0.79555,0.82176,0.50694,0.94786
+Groove_Billed_Ani_0023_1485,this bird has wings that are black and has a thick bill,1.0,1.0,1.0,1.0,1.0,1.0,1.15605
+Whip_Poor_Will_0026_100456,this bird has a brown crown with a brown and white spotted belly,0.84615,0.75107,0.6353,0.47587,0.53846,0.30037,0.2891
+Western_Meadowlark_0052_77781,this bird has a yellow belly and breast with a black crown and a long pointy bill,0.88235,0.74261,0.63608,0.52073,0.67729,0.37425,0.91518
+Least_Auklet_0042_1874,this bird has a black crown and a white belly and a black bill,1.0,0.83205,0.73916,0.57608,0.6754,0.35531,0.50237
+Myrtle_Warbler_0037_166690,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.14506
+Blue_Grosbeak_0045_36672,this bird has a black crown and a black bill,0.65498,0.4882,0.29001,4e-05,0.6261,0.26302,0.01842
+Black_Footed_Albatross_0009_34,this bird has wings that are brown and has a white belly,0.91667,0.86603,0.72112,0.5946,0.71484,0.29435,0.31308
+Orchard_Oriole_0006_91724,this bird has a brown crown black primaries and a brown belly,0.83333,0.6742,0.56652,0.44834,0.56037,0.31013,0.35938
+Cape_May_Warbler_0001_139008,this bird has wings that are gray and has a yellow belly,1.0,0.8528,0.75849,0.66362,0.83333,0.41101,0.34993
+Ringed_Kingfisher_0041_72853,this bird has a black crown a long bill and a black throat,0.92308,0.62017,0.41199,0.28918,0.53431,0.31396,0.08874
+Boat_Tailed_Grackle_0011_34020,this bird has a black body and a long black beak,0.9131,0.76395,0.61871,0.40549,0.63483,0.31553,0.42984
+Red_Faced_Cormorant_0002_796275,this bird has a black crown a black bill and a black crown,0.69231,0.58835,0.50116,0.39833,0.48349,0.30235,0.04301
+Black_Footed_Albatross_0067_170,this bird has a brown crown a brown bill and a brown belly,0.84615,0.53109,0.37153,5e-05,0.42302,0.22357,0.15839
+Myrtle_Warbler_0043_166708,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.88235,0.7045,0.40448,5e-05,0.5253,0.30935,0.54724
+Brewer_Blackbird_0109_2232,this bird is black with white and has a very short beak,1.0,0.79772,0.50301,0.34484,0.68594,0.29252,0.14927
+Elegant_Tern_0061_150524,this bird has a white belly and breast with a black crown and long orange bill,0.875,0.76376,0.55032,0.33649,0.72332,0.37218,1.46919
+Canada_Warbler_0039_162330,this bird has a yellow belly and breast with a black crown and black bill,1.0,0.80178,0.62764,0.45055,0.57295,0.27477,0.78058
+Indigo_Bunting_0082_11907,this bird has a blue crown a black bill and a blue belly,0.92308,0.78446,0.60712,0.45995,0.61538,0.32055,1.01416
+Pigeon_Guillemot_0053_39876,this bird has wings that are black and has a long bill,1.0,0.8528,0.6626,0.42401,0.63542,0.28822,0.265
+Summer_Tanager_0037_140330,this bird is red with black and has a very short beak,0.91667,0.70711,0.53133,0.3593,0.68594,0.29252,0.88754
+Fish_Crow_0068_25859,this bird has wings that are black and has a long bill,1.0,0.95346,0.9353,0.92347,0.91667,0.49516,0.51926
+Western_Wood_Pewee_0059_98262,this bird has wings that are brown and has a white belly,0.75,0.58387,0.46765,0.3265,0.43571,0.22166,0.10483
+Caspian_Tern_0015_145664,this bird has a black crown and a white belly and a black bill,1.0,0.91987,0.89007,0.84624,0.67033,0.4332,0.58014
+Mangrove_Cuckoo_0036_794606,this bird has a gray crown a yellow throat and a gray belly,0.84615,0.75107,0.58976,7e-05,0.51508,0.20062,0.19947
+Northern_Fulmar_0019_43853,this bird has wings that are gray and has a white belly,0.83333,0.61546,0.42313,0.3029,0.52586,0.32647,0.35094
+Cactus_Wren_0008_186083,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.65044,0.42529,0.29615,0.48349,0.26986,0.2345
+Elegant_Tern_0083_150829,this bird has a white body and black wings with a long orange beak,1.0,0.91987,0.59584,0.37239,0.62635,0.34723,0.94825
+White_Eyed_Vireo_0064_159286,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,2.15576
+Baltimore_Oriole_0133_87602,this bird has a black crown and a small bill,0.9,0.83666,0.70473,0.56234,0.59972,0.25419,0.26509
+White_Eyed_Vireo_0012_159495,this bird has wings that are black and white and has a yellow belly,0.85714,0.67937,0.42529,5e-05,0.52586,0.29581,0.5798
+Louisiana_Waterthrush_0042_177551,this bird has a speckled belly and breast with a short pointy bill,0.84615,0.65044,0.42529,5e-05,0.5721,0.29614,0.05999
+House_Wren_0046_187477,this bird has a brown crown a brown bill and a brown belly,0.92308,0.67937,0.50116,0.33495,0.62356,0.25088,0.18157
+Red_Bellied_Woodpecker_0066_182253,this bird has a red crown a white belly and a black and white striped back,1.0,0.96609,0.84343,0.72542,0.6875,0.39639,1.19736
+Tree_Swallow_0049_134740,this bird has wings that are brown and has a long bill,0.91667,0.86603,0.84343,0.82652,0.83333,0.45195,0.77512
+American_Redstart_0118_103033,this bird has a black crown a black bill and a white belly,0.69231,0.63549,0.56833,0.48443,0.51508,0.30913,0.06778
+Horned_Grebe_0006_34718,this bird has a brown crown brown primaries and a brown belly,0.66667,0.49237,0.36464,0.27092,0.49977,0.18963,0.05969
+Warbling_Vireo_0017_158271,this bird has a white belly and breast with a gray crown and a short pointy bill,1.0,0.82916,0.68458,0.55024,0.72228,0.40574,0.54098
+Ringed_Kingfisher_0029_73165,this bird has a brown belly and breast with a brown crown and a long pointy bill,0.88235,0.74261,0.56859,0.4455,0.72228,0.3569,0.22291
+Northern_Waterthrush_0105_176970,this bird has a speckled belly and breast with a short pointy bill,0.92308,0.7338,0.46089,0.31456,0.45924,0.21211,0.39168
+Bay_Breasted_Warbler_0033_159912,this bird has a brown crown a black bill and a brown belly,0.92308,0.78446,0.73162,0.6652,0.69231,0.32926,0.62099
+Blue_Headed_Vireo_0025_156439,this bird has a white belly and breast with a gray crown and black cheek patch,0.8125,0.69821,0.47097,0.2994,0.48221,0.24586,0.09236
+Pine_Warbler_0074_172061,this bird has wings that are gray and has a yellow belly,0.66667,0.60302,0.47782,6e-05,0.47214,0.22073,0.71032
+Red_Bellied_Woodpecker_0002_180879,this bird has a red crown with a black and white spotted belly and a black back,0.94118,0.84017,0.69063,0.51545,0.66005,0.33862,1.0916
+Slaty_Backed_Gull_0002_53238,this bird has a white belly and breast with a gray wing and white head,1.0,0.84515,0.69081,0.57576,0.58968,0.32731,0.26772
+Bobolink_0008_9289,this bird has a black crown black primaries and a white belly,0.91667,0.6455,0.0,0.0,0.4925,0.25124,0.04194
+Glaucous_Winged_Gull_0091_44848,this bird has wings that are gray and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.22429
+Horned_Grebe_0093_34720,this bird has a brown crown a long neck and a long neck,0.76923,0.71611,0.61543,0.51424,0.72523,0.33698,0.48049
+Slaty_Backed_Gull_0025_796047,this bird has a white belly and breast with a gray wing and a long hooked bill,0.82353,0.68061,0.49803,0.40336,0.55996,0.29894,0.10039
+Acadian_Flycatcher_0054_29113,this bird has a white belly and breast with a gray crown and white wingbars,1.0,1.0,1.0,0.97848,0.93333,0.96129,1.05292
+Black_Capped_Vireo_0012_797473,this bird has a black crown a black bill and a brown back,1.0,0.95743,0.83555,0.73489,0.70834,0.33594,0.41217
+Mallard_0077_75911,this bird has a brown crown a white throat and a long orange bill,0.85714,0.57417,0.38017,0.26585,0.43571,0.1814,0.13542
+Green_Tailed_Towhee_0068_154783,this bird has wings that are gray and has a white belly,0.91667,0.86603,0.84343,0.82652,0.83333,0.45195,0.74363
+Wilson_Warbler_0025_175859,this bird has wings that are yellow and has a yellow belly,0.91667,0.70711,0.53133,6e-05,0.50473,0.26426,0.28711
+Anna_Hummingbird_0024_55760,this bird has a long pointed bill with a brown crown,0.90909,0.8528,0.68629,0.44834,0.54814,0.33233,0.76177
+Pine_Grosbeak_0050_38475,this bird has a red crown a short bill and a brown back,0.84615,0.65044,0.33755,4e-05,0.38462,0.21139,0.43261
+Black_Throated_Blue_Warbler_0061_161667,this bird has a white belly and breast with a blue crown and black wings,1.0,0.84515,0.72724,0.59838,0.5828,0.37963,0.3419
+Scarlet_Tanager_0083_138500,this bird has wings that are black and has a red belly,0.91667,0.91287,0.90856,0.9036,0.91667,0.54286,2.0152
+Le_Conte_Sparrow_0070_795135,this bird has a yellow belly and breast with a brown crown and black superciliary,0.8,0.58554,0.4293,5e-05,0.48578,0.28391,0.2225
+Pileated_Woodpecker_0116_179948,this bird has a black crown a long bill and a black throat,1.0,0.76376,0.54185,0.35515,0.69231,0.35752,0.15999
+Clay_Colored_Sparrow_0099_110561,this bird has a brown crown a yellow bill and a brown belly,0.92308,0.78446,0.5516,0.35993,0.56407,0.28701,0.5838
+Evening_Grosbeak_0102_37927,this bird has wings that are black and has a yellow belly,0.91667,0.76376,0.55934,0.37342,0.50833,0.32009,0.75824
+Green_Violetear_0077_795696,this bird has wings that are blue and has a green belly,0.75,0.69085,0.57581,0.38163,0.60697,0.29086,1.46785
+Tree_Swallow_0041_136439,this bird has a white belly and breast with a black crown and a short pointy bill,0.83195,0.62627,0.49768,0.42688,0.63212,0.34401,0.15119
+Black_Throated_Blue_Warbler_0106_161523,this bird has a black crown blue primaries and a white belly,0.91667,0.70711,0.53133,0.3593,0.66667,0.33817,0.52498
+Horned_Lark_0097_74496,this bird has a yellow belly and breast with a black crown and black cheek patch,0.75,0.70711,0.62996,0.49009,0.63249,0.32778,0.26514
+Hooded_Merganser_0083_796773,this bird has a black crown white throat and a white throat,0.77594,0.69115,0.49503,0.32682,0.48086,0.25996,0.03924
+Long_Tailed_Jaeger_0005_797062,this bird has a white belly and breast with a gray head and a long pointy beak,0.94118,0.72761,0.56091,0.39847,0.53923,0.31911,0.12555
+Seaside_Sparrow_0041_796529,this bird has a brown crown a white belly and a brown back,0.76923,0.71611,0.57132,0.36954,0.53846,0.28202,0.16821
+Cedar_Waxwing_0037_179710,this bird has a white belly and breast with a gray crown and a short pointy bill,0.88235,0.66421,0.44519,0.28176,0.54647,0.27456,0.08715
+Chestnut_Sided_Warbler_0126_164090,this bird has a yellow belly and breast with a black crown and white wingbars,0.93333,0.85635,0.65581,0.46563,0.60471,0.31129,0.37042
+Black_Footed_Albatross_0077_796114,this bird has wings that are brown and has a long bill,0.91667,0.70711,0.53133,0.3593,0.58333,0.33482,0.54758
+Tennessee_Warbler_0071_175084,this bird has a white belly and breast with a gray crown and a short pointy bill,0.83195,0.76702,0.63732,0.47822,0.61834,0.37425,0.34157
+Yellow_Throated_Vireo_0080_794990,this bird has a yellow belly and breast with a brown crown and white wingbars,0.86667,0.70373,0.57537,0.50197,0.62053,0.34238,0.64924
+Acadian_Flycatcher_0014_795607,this bird has wings that are gray and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.57626
+Great_Grey_Shrike_0050_797012,this bird has a white belly and breast with a black crown and black cheek patch,1.0,0.93095,0.67644,0.46714,0.64894,0.32505,0.45204
+Cerulean_Warbler_0012_163417,this bird has a blue crown a black bill and a white belly,1.0,0.86603,0.74235,0.59188,0.54169,0.31498,0.84174
+Pelagic_Cormorant_0011_23667,this bird has a long black bill with a black crown,0.90909,0.79772,0.65641,8e-05,0.54814,0.3139,0.41873
+White_Throated_Sparrow_0118_129084,this bird has a brown crown a white belly and a brown back,0.76923,0.62017,0.41199,0.28918,0.59242,0.25088,0.15497
+Purple_Finch_0096_27688,this bird has wings that are brown and has a red belly,1.0,0.95346,0.9353,0.92347,0.91667,0.54286,1.45157
+Hooded_Oriole_0104_90264,this bird has wings that are black and has a yellow belly,0.83333,0.72822,0.64244,0.49269,0.66667,0.30089,0.82318
+Least_Auklet_0045_795069,this bird has a black and white body with a white eye and a short beak,0.875,0.80104,0.61195,0.47955,0.61964,0.34072,0.21642
+Shiny_Cowbird_0017_796853,this bird has a black crown and a black bill,0.73686,0.63419,0.49797,6e-05,0.67967,0.31516,0.12172
+Rock_Wren_0096_188966,this bird has a brown crown a white belly and a long black bill,0.85714,0.812,0.65008,0.52319,0.59658,0.3023,0.17702
+California_Gull_0059_40764,this bird has a white body gray wings and a yellow bill,1.0,0.90453,0.78886,0.63602,0.66667,0.36188,0.44832
+Harris_Sparrow_0034_116439,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.7045,0.40448,5e-05,0.53118,0.32635,0.39225
+Cardinal_0079_19044,this bird is red with black and has a very short beak,1.0,0.90453,0.54697,7e-05,0.55599,0.28605,0.81013
+Blue_Grosbeak_0009_36992,this bird has a blue crown a yellow belly and a blue crown,0.69231,0.63549,0.52759,0.45814,0.59223,0.29359,0.95301
+Nelson_Sharp_Tailed_Sparrow_0004_796941,this bird has a brown crown with a brown and white belly and a brown back,0.875,0.72457,0.53133,0.32775,0.54604,0.32522,0.25074
+Red_Bellied_Woodpecker_0077_182334,this bird has a red crown black and white primaries and a red belly,0.85714,0.72627,0.64129,0.51787,0.72189,0.38117,0.6699
+Blue_Headed_Vireo_0039_156397,this bird has a gray crown with a yellow throat and a black bill,0.86456,0.78689,0.5243,0.33234,0.58795,0.28144,0.40888
+Chestnut_Sided_Warbler_0014_163801,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.7045,0.50962,0.37082,0.57698,0.30319,0.58217
+House_Sparrow_0008_111204,this bird has a white belly and breast with a black crown and black wings,0.93551,0.82924,0.66712,0.51333,0.56656,0.32731,0.33649
+Vermilion_Flycatcher_0006_42564,this bird has wings that are black and has a red belly,0.83333,0.6742,0.51471,0.35084,0.5,0.30049,1.06434
+Red_Faced_Cormorant_0037_796305,this bird has a black crown a long black bill and a black breast,0.71429,0.62017,0.50424,0.32857,0.47978,0.20747,0.1636
+Pied_Billed_Grebe_0114_35493,this bird has a brown crown a long neck and a brown bill,1.0,0.70711,0.44964,0.30878,0.53846,0.36159,0.31761
+Marsh_Wren_0095_188371,this bird has a brown crown a brown bill and a brown belly,0.84615,0.70256,0.56408,0.48171,0.59606,0.25088,0.25083
+Gray_Kingbird_0060_795021,this bird has a gray belly and breast with a gray crown and a long black bill,1.0,0.86603,0.70473,0.47287,0.72228,0.40764,0.71042
+Bobolink_0065_9375,this bird has a black crown and a black bill,0.81435,0.70088,0.60573,0.48959,0.71554,0.33176,0.17736
+Parakeet_Auklet_0073_795939,this bird has a white belly and breast with a gray crown and a short pointy bill,0.94118,0.8044,0.63729,0.55139,0.71082,0.36175,0.22685
+Savannah_Sparrow_0011_119459,this bird has wings that are brown and has a white belly,0.66667,0.60302,0.41741,5e-05,0.59306,0.25944,0.36368
+European_Goldfinch_0068_33359,this bird has a red crown a white belly and a brown back,1.0,0.86603,0.6485,0.40638,0.65816,0.41536,0.77994
+Eared_Grebe_0034_34142,this bird has a black crown a long neck and a long neck,0.84615,0.83972,0.76558,0.68823,0.76923,0.39659,0.62433
+Hooded_Merganser_0084_78954,this bird has a brown crown brown primaries and a brown belly,0.75,0.58387,0.40853,5e-05,0.44721,0.18384,0.08655
+Golden_Winged_Warbler_0009_794813,this bird has a yellow belly and breast with a black crown and a short pointy bill,0.94287,0.84989,0.7135,0.5593,0.81971,0.46407,0.63071
+White_Breasted_Kingfisher_0121_73258,this bird has a long orange bill with a black crown and a white breast,1.0,0.92582,0.7728,0.62628,0.63763,0.37418,0.96065
+Gray_Crowned_Rosy_Finch_0021_797286,this bird has a brown crown a white belly and a brown back,0.92308,0.67937,0.5516,0.42803,0.59606,0.31259,0.44024
+Red_Winged_Blackbird_0020_4050,this bird is all black with a short pointy beak,0.81873,0.72205,0.54296,0.3699,0.65617,0.27701,0.07958
+Marsh_Wren_0040_188252,this bird has a brown crown with a brown belly and a brown back,0.92857,0.70711,0.5,6e-05,0.55455,0.28017,0.49413
+Swainson_Warbler_0018_174715,this bird has a brown crown a brown and white belly and a brown back,0.86667,0.74642,0.59841,0.4811,0.6803,0.34792,0.33606
+Tropical_Kingbird_0085_69737,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.94118,0.87447,0.74159,0.61778,0.59096,0.42245,1.06249
+Sage_Thrasher_0079_155718,this bird has a brown crown with a brown and white belly,1.0,0.79772,0.57581,7e-05,0.75,0.37173,0.57647
+Pomarine_Jaeger_0048_795771,this bird has a black crown with a white throat and a black throat,0.78571,0.73753,0.6479,7e-05,0.57839,0.33374,0.47784
+Least_Flycatcher_0011_30222,this bird has a gray crown a yellow bill and a white belly,0.84615,0.65044,0.53583,0.41882,0.64465,0.33594,0.27726
+Golden_Winged_Warbler_0071_164370,this bird has a gray crown with a black throat and yellow belly,1.0,0.86603,0.69857,0.511,0.65816,0.33157,0.81044
+White_Breasted_Nuthatch_0095_86425,this bird has a white belly and breast with a black crown and black wings,1.0,0.88641,0.67106,0.52427,0.65617,0.32731,0.18942
+Crested_Auklet_0073_785248,this bird has a black crown a long bill and a white belly,0.76923,0.66986,0.54645,0.42503,0.56416,0.30812,0.07854
+Mangrove_Cuckoo_0051_794627,this bird has wings that are black and has a yellow belly,0.83333,0.6742,0.51471,6e-05,0.58333,0.31236,1.0776
+Common_Raven_0095_101831,this bird has a black crown and a long bill that is curved,0.92308,0.67937,0.50116,0.33495,0.64465,0.37873,0.50865
+Myrtle_Warbler_0008_166927,this bird has a white belly and breast with a black crown and a short pointy bill,0.78442,0.66019,0.50548,0.42559,0.67302,0.31911,0.20437
+Pied_Kingfisher_0014_72119,this bird has a white belly and breast with a black crown and white wingbars,0.81077,0.69828,0.51969,0.32342,0.52912,0.25364,0.06015
+Orchard_Oriole_0075_91847,this bird has a black crown a black bill and a black belly,0.92308,0.62017,0.47161,0.32003,0.54257,0.33934,0.13401
+White_Pelican_0075_96422,this bird has a long orange bill with a white breast and belly,0.84615,0.70256,0.56408,0.36602,0.61538,0.29965,0.49415
+Marsh_Wren_0019_188460,this bird has a brown crown brown primaries and a brown belly,0.75,0.52223,0.37924,0.27902,0.58333,0.25255,0.16988
+Prothonotary_Warbler_0098_173913,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.84671,0.78185,0.72291,0.81971,0.46407,0.89919
+Chestnut_Sided_Warbler_0044_163975,this bird has a black crown a white belly and a black cheek patch,0.85714,0.67937,0.48684,0.32003,0.52586,0.29936,0.07027
+Ruby_Throated_Hummingbird_0079_58075,this bird has a brown crown a white belly and a long black bill,1.0,0.78446,0.67511,0.48634,0.67115,0.44805,0.63775
+Black_Throated_Sparrow_0001_107233,this bird has a white belly and breast with a black crown and black bill,0.93333,0.93095,0.90178,0.88416,0.83386,0.4117,0.57529
+Horned_Grebe_0070_34514,this bird has a long neck and a long neck with a long neck and a long neck,0.66667,0.52394,0.46867,0.3788,0.53792,0.18219,0.16103
+Rose_Breasted_Grosbeak_0012_39149,this bird has a black crown white breast and a black bill,1.0,0.79772,0.72547,0.64183,0.63322,0.27959,0.14212
+Parakeet_Auklet_0028_795944,this bird has a black crown a white belly and a black bill,0.84615,0.75107,0.6353,0.47587,0.56407,0.33594,0.18482
+Ovenbird_0003_92910,this bird has a white belly and breast with a brown crown and a short pointy bill,1.0,0.96825,0.88259,0.7657,0.81971,0.46407,0.61795
+Red_Legged_Kittiwake_0069_795435,this bird has a white belly and breast with a gray crown and black bill,1.0,0.88641,0.78488,0.70121,0.76337,0.37424,0.35814
+Nashville_Warbler_0129_167053,this bird has wings that are black and has a yellow belly,1.0,1.0,1.0,1.0,1.0,1.0,1.63767
+Field_Sparrow_0029_113434,this bird has wings that are brown and has a white belly,1.0,0.90453,0.83045,0.75105,0.91667,0.49516,0.77976
+Evening_Grosbeak_0122_37864,this bird has a yellow belly and breast with a black crown and black wings,0.93333,0.85635,0.73364,0.63689,0.8,0.38137,0.97401
+Western_Meadowlark_0015_78610,this bird has a yellow belly and breast with a brown crown and a short pointy bill,0.88235,0.74261,0.52783,0.42133,0.56943,0.31911,0.64439
+Gray_Catbird_0027_20968,this bird has a brown crown a brown belly and a brown back,0.69231,0.58835,0.53986,0.46611,0.53846,0.27386,0.17492
+Western_Gull_0115_54950,this bird has a white belly and breast with a gray crown and a long orange bill,0.88235,0.74261,0.47957,0.35429,0.63212,0.32234,0.35194
+American_Goldfinch_0056_32169,this bird has wings that are black and has a yellow belly,0.75,0.58387,0.32425,4e-05,0.42479,0.23803,0.35363
+Brown_Thrasher_0012_155121,this bird has a yellow bill with a brown crown and a white belly,0.92857,0.70711,0.5,0.3265,0.46803,0.28627,0.27134
+Philadelphia_Vireo_0002_156591,this bird has wings that are gray and has a white belly,1.0,0.90453,0.86825,0.84469,0.91667,0.49516,0.74045
+Brewer_Sparrow_0019_107452,this bird has a brown crown a short bill and a brown belly,0.92308,0.78446,0.69497,0.56332,0.64465,0.33594,0.63456
+Brewer_Blackbird_0097_2322,this bird is black with a black eye and a short pointy beak,1.0,0.8165,0.56652,7e-05,0.72523,0.37128,0.62642
+Hooded_Oriole_0060_90879,this bird has a yellow belly and breast with a black crown and black wings,1.0,0.80178,0.58265,0.42611,0.65125,0.34919,0.57745
+Bohemian_Waxwing_0002_177986,this bird has a black crown a yellow bill and a black throat,0.92308,0.67937,0.43781,0.30266,0.54162,0.23564,0.04128
+Philadelphia_Vireo_0007_156617,this bird has wings that are brown and has a white belly,0.83333,0.55048,0.3928,5e-05,0.5,0.2249,0.05933
+Herring_Gull_0052_46810,this bird has a white body with gray wings and a yellow beak,0.92308,0.83205,0.76091,0.64791,0.7052,0.36064,0.50441
+Eared_Grebe_0053_34084,this bird has a black crown brown primaries and a brown belly,0.83333,0.7785,0.67168,0.56376,0.68284,0.32142,0.24313
+American_Three_Toed_Woodpecker_0004_179908,this bird has a black crown and a black bill,1.0,0.94281,0.87358,0.78563,0.65617,0.28535,0.17167
+Black_And_White_Warbler_0095_160406,this bird has a black crown and a white belly,0.81873,0.77191,0.67305,0.57191,0.80499,0.39238,0.29183
+Song_Sparrow_0061_120891,this bird has wings that are brown and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.42496
+Fish_Crow_0028_25968,this bird is black with a white belly and a small beak,0.91667,0.70711,0.46416,6e-05,0.61351,0.29406,0.0937
+Black_Billed_Cuckoo_0090_26311,this bird has a brown crown a white belly and a brown back,0.92308,0.83205,0.68018,0.42118,0.64465,0.29226,0.2967
+Philadelphia_Vireo_0085_794757,this bird has a black crown and a white belly,0.90484,0.79799,0.66046,0.43929,0.71554,0.3522,0.23028
+Red_Cockaded_Woodpecker_0029_794724,this bird has a black crown with a white belly and black and white wings,1.0,0.92582,0.84033,0.6669,0.7541,0.3491,0.2063
+Tree_Sparrow_0057_123665,this bird has a brown crown a white belly and a brown back,0.92308,0.83205,0.7228,0.62342,0.69231,0.33594,0.5146
+Chuck_Will_Widow_0053_796953,this bird has wings that are brown and has a short bill,0.91667,0.70711,0.53133,6e-05,0.58333,0.33482,0.41805
+American_Pipit_0002_100023,this bird has a brown crown a short bill and a brown belly,0.76923,0.56614,0.4438,0.36362,0.59223,0.27186,0.47758
+Black_Throated_Blue_Warbler_0060_161644,this bird has a black crown a white belly and a black bill,0.92308,0.83205,0.68018,0.50087,0.73583,0.33594,0.54061
+Great_Grey_Shrike_0042_797056,this bird has a white belly and breast with a gray crown and black wings,1.0,1.0,0.81355,0.60572,0.66395,0.34732,0.34592
+Black_Capped_Vireo_0010_155832,this bird has a black crown with a white belly and a black crown,0.92857,0.84515,0.7469,0.5806,0.71429,0.34991,0.39828
+Mourning_Warbler_0078_795377,this bird has wings that are gray and has a yellow belly,1.0,0.90453,0.83045,0.7103,0.75,0.44037,1.25715
+Brewer_Sparrow_0076_107393,this bird has a speckled belly and breast with a short pointy bill,0.76923,0.56614,0.3877,0.27629,0.43396,0.24873,0.08269
+Lincoln_Sparrow_0032_117747,this bird has a brown crown brown primaries and a brown belly,1.0,1.0,1.0,1.0,1.0,1.0,1.31127
+Swainson_Warbler_0038_794882,this bird has a brown crown a brown breast and a brown belly,0.76923,0.50637,0.35991,0.2613,0.46154,0.23532,0.01542
+Cedar_Waxwing_0092_179123,this bird has a yellow belly and breast with a black crown and black bill,1.0,0.84515,0.72724,0.63271,0.5828,0.30569,0.83772
+Crested_Auklet_0003_794962,this bird has wings that are gray and has a black bill,0.75,0.6396,0.43413,5e-05,0.46212,0.26201,0.12774
+Fox_Sparrow_0104_114908,this bird has a white belly and breast with a brown crown and a short pointy bill,0.82353,0.60025,0.41613,0.26785,0.53118,0.32939,0.14557
+Orchard_Oriole_0095_91345,this bird has a black crown a black bill and a red belly,1.0,0.86603,0.74235,0.59188,0.64465,0.33594,1.04963
+Bohemian_Waxwing_0095_177709,this bird has a black crown with a yellow throat and a black crown,0.78571,0.65044,0.47292,0.31314,0.47656,0.19903,0.11815
+Gray_Catbird_0074_19601,this bird has a black crown and a black bill,1.0,1.0,1.0,0.86944,0.64721,0.35456,0.79571
+Western_Gull_0124_53838,this bird has wings that are gray and has a white belly,1.0,1.0,1.0,1.0,1.0,1.0,1.47419
+Palm_Warbler_0092_170604,this bird has a black crown with a white belly and black and white wings,1.0,0.80178,0.52938,0.33345,0.48849,0.22038,0.04035
+Scott_Oriole_0068_795804,this bird has a yellow belly and breast with a black crown and black bill,0.86667,0.70373,0.57537,0.42211,0.6,0.34324,1.10342
+Loggerhead_Shrike_0032_106521,this bird has a white belly and breast with a gray crown and black wings,0.93333,0.85635,0.79775,0.76274,0.76972,0.38851,0.46304
+Savannah_Sparrow_0022_118989,this bird has a brown crown with a white belly and brown spots,0.84615,0.70256,0.51251,0.34062,0.56423,0.25857,0.15839
+Ivory_Gull_0107_49186,this bird has a white body with gray wings and a long beak,0.92308,0.7338,0.46089,0.31456,0.50763,0.29348,0.07869
+Hooded_Oriole_0096_90311,this bird has a yellow belly and breast with a black crown and black wings,0.93551,0.82924,0.62778,0.52704,0.64143,0.31235,0.40689
+House_Sparrow_0092_111413,this bird has a brown crown a brown and white belly and a brown back,0.93333,0.7746,0.56941,0.35219,0.56175,0.32731,0.16509
+Black_And_White_Warbler_0078_160365,this bird has a gray crown a white belly and a gray bill,0.84615,0.70256,0.56408,0.43528,0.67694,0.27137,0.10658
+Savannah_Sparrow_0124_118820,this bird has a speckled belly and breast with a short pointy bill,0.76923,0.56614,0.30772,4e-05,0.42302,0.19737,0.03501
+Scissor_Tailed_Flycatcher_0085_41830,this bird has a white belly and breast with a gray crown and black wings,0.93333,0.8165,0.6353,0.45467,0.50652,0.37963,0.36018
+Worm_Eating_Warbler_0085_795540,this bird has wings that are brown and has a white belly,0.91667,0.86603,0.84343,0.82652,0.91667,0.49516,0.4912
+Artic_Tern_0032_141313,this bird has a white belly and breast with a gray crown and a long pointy bill,1.0,0.86603,0.76631,0.68872,0.88497,0.4954,0.59958
+California_Gull_0074_41358,this bird has a white body with gray wings and a yellow beak,1.0,1.0,0.96873,0.92347,0.73014,0.38456,0.65461
+White_Pelican_0079_97380,this bird has a long orange bill with a white belly,1.0,0.89443,0.70844,0.54602,0.53709,0.30501,0.49738
+Red_Eyed_Vireo_0030_156987,this bird has a brown crown a white belly and a brown back,0.92308,0.83205,0.68018,0.55431,0.68122,0.33594,0.41717
+Clay_Colored_Sparrow_0062_110908,this bird has a white belly and breast with a brown crown and short pointy bill,0.9375,0.70711,0.56312,0.45055,0.71383,0.40339,0.45476
+White_Throated_Sparrow_0020_129007,this bird has a white belly and breast with a brown crown and a short pointy bill,0.88235,0.81349,0.735,0.61365,0.67033,0.34267,0.40255
+Summer_Tanager_0006_140137,this bird has a red crown a short orange bill and a red breast,0.78571,0.69535,0.54421,0.45788,0.74572,0.36464,0.76105
+Florida_Jay_0054_65046,this bird has a blue crown a white belly and a blue back,1.0,0.91287,0.72354,0.52463,0.68927,0.40478,0.88498
+Lazuli_Bunting_0031_15018,this bird has a blue crown a white belly and a blue crown,0.92308,0.83205,0.7228,0.52423,0.56416,0.25438,0.80891
+Groove_Billed_Ani_0091_1728,this bird is all black and has a long pointy beak,0.81818,0.6396,0.51471,0.36133,0.62644,0.30157,0.05791
+Ovenbird_0034_93006,this bird has a speckled belly and breast with a short pointy bill,0.92308,0.67937,0.50116,0.33495,0.54162,0.20263,0.04542
+Dark_Eyed_Junco_0099_67868,this bird has a white belly and breast with a gray crown and brown wings,0.93333,0.7303,0.54748,0.34197,0.53666,0.27712,0.30526
+Whip_Poor_Will_0046_796440,this bird has a brown crown with a brown and white spotted belly,1.0,0.8165,0.67168,0.5491,0.65816,0.28994,0.19336
+Great_Crested_Flycatcher_0108_29712,this bird has a yellow belly and breast with a gray crown and a short pointy bill,0.88235,0.77886,0.54487,0.43149,0.64061,0.36597,0.57936
+Green_Violetear_0047_795677,this bird has a long pointed bill with a green and blue body,1.0,0.91287,0.67168,0.41723,0.63468,0.35446,1.62552
+Great_Crested_Flycatcher_0049_29474,this bird has wings that are black and has a yellow belly,0.83333,0.6742,0.56652,0.37701,0.47656,0.2311,0.87042
+Nighthawk_0057_82640,this bird has wings that are brown and has a short bill,1.0,1.0,1.0,1.0,1.0,1.0,1.16773
+Wilson_Warbler_0129_175256,this bird has wings that are yellow and has a yellow belly,0.91667,0.91287,0.87358,0.84858,0.83333,0.45195,1.13005
+Horned_Puffin_0052_100977,this bird has a white belly and breast with a gray crown and a long pointy bill,0.76471,0.57841,0.40598,0.31268,0.50841,0.26013,0.03504
+Pine_Grosbeak_0115_38330,this bird has a red crown and a gray belly,1.0,0.88192,0.83555,0.75984,0.77014,0.38573,1.54268
+Golden_Winged_Warbler_0060_164368,this bird has a yellow belly and breast with a gray crown and black cheek patch,1.0,0.8165,0.57537,0.41374,0.69033,0.37692,0.61139
+Northern_Flicker_0096_28623,this bird has a brown crown with a brown and white spotted belly,0.92308,0.7338,0.46089,0.31456,0.53861,0.21313,0.03579
+Elegant_Tern_0050_150521,this bird has a white belly and breast with a black crown and long pointy bill,0.9375,0.90139,0.77433,0.61479,0.71383,0.38994,0.79015
+White_Crowned_Sparrow_0113_128095,this bird has a gray crown a white belly and a black bill,1.0,0.76376,0.54185,0.42235,0.56416,0.28553,0.15384
+Evening_Grosbeak_0132_38025,this bird has a yellow belly and breast with a black crown and yellow wingbars,0.93333,0.85635,0.6969,0.57956,0.53666,0.32772,0.48292

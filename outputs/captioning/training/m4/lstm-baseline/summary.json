@@ -1,0 +1,24 @@
+{
+ "run_name": "caption/m4/lstm-baseline",
+ "finished": true,
+ "best_epoch": 11,
+ "select_by": "val_cider",
+ "epochs_run": 16,
+ "best_metrics": {
+  "val_loss": 1.8412345128145147,
+  "val_perplexity": 6.304316218203064,
+  "val_bleu1": 0.8948028074865562,
+  "val_bleu2": 0.7651889994981504,
+  "val_bleu3": 0.6295086817433455,
+  "val_bleu4": 0.5049447721761029,
+  "val_rouge_l": 0.6282637833306314,
+  "val_cider": 0.4704567308729169,
+  "val_unique_ratio": 0.3548387096774194,
+  "val_avg_length": 13.312569521690767,
+  "val_vocab_used": 60,
+  "val_most_common_share": 0.04449388209121246
+ },
+ "features_folder": "c9f97ff032a5_128",
+ "features_sha256": "a323cbf24dd97c63b0587c91b0e785ea94dde45b3c72a28914df2868b3e9ccf8",
+ "git_commit": "29ff4ef6716ef3945a468910ded48cdd03e6ea77"
+}

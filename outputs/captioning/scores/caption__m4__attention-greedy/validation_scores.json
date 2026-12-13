@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.9075345126236802,
+    "bleu2": 0.8025519806622486,
+    "bleu3": 0.6859860152787076,
+    "bleu4": 0.572819491959974,
+    "rouge_l": 0.6678728285412854,
+    "meteor": 0.3326711753142859,
+    "cider": 0.5185877964968875,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 145,
+    "unique_ratio": 0.16129032258064516,
+    "avg_length": 12.595105672969966,
+    "vocab_used": 35,
+    "most_common": "this bird has a brown crown and a white belly",
+    "most_common_share": 0.08898776418242492,
+    "copied_from_train": 0.4838709677419355
+  }
+}

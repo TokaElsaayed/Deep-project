@@ -1,0 +1,24 @@
+{
+ "run_name": "caption/m4/attention-resnet50",
+ "finished": true,
+ "best_epoch": 8,
+ "select_by": "val_cider",
+ "epochs_run": 13,
+ "best_metrics": {
+  "val_loss": 1.8608794715717247,
+  "val_perplexity": 6.429388750316924,
+  "val_bleu1": 0.9072215422275881,
+  "val_bleu2": 0.779357071573713,
+  "val_bleu3": 0.6400902359765984,
+  "val_bleu4": 0.512586075708687,
+  "val_rouge_l": 0.6429347055680616,
+  "val_cider": 0.5014541371739683,
+  "val_unique_ratio": 0.43381535038932145,
+  "val_avg_length": 13.631813125695217,
+  "val_vocab_used": 58,
+  "val_most_common_share": 0.034482758620689655
+ },
+ "features_folder": "resnet50-11ad3fa6_224",
+ "features_sha256": "36007be68ab424583d80f8c1e5b835c421402f6e7b005453b4232f169a3d3849",
+ "git_commit": "29ff4ef6716ef3945a468910ded48cdd03e6ea77"
+}

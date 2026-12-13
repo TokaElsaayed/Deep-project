@@ -1,0 +1,17 @@
+{
+ "run": "caption/m4/attention",
+ "split": "validation",
+ "images": [
+  "Shiny_Cowbird_0036_24274",
+  "Whip_Poor_Will_0026_100456",
+  "Dark_Eyed_Junco_0043_68689",
+  "Least_Auklet_0045_795069",
+  "Gray_Crowned_Rosy_Finch_0025_797274",
+  "Cliff_Swallow_0065_133858"
+ ],
+ "attention_entropy": 0.9564518973854215,
+ "grid": [
+  8,
+  8
+ ]
+}
