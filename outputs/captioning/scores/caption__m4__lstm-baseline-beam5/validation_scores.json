@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.9185356811861984,
+    "bleu2": 0.8302108212133948,
+    "bleu3": 0.7407654237173076,
+    "bleu4": 0.6565294693596971,
+    "rouge_l": 0.7433061131759875,
+    "meteor": 0.3864760568501233,
+    "cider": 0.7363581238818491,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 64,
+    "unique_ratio": 0.07119021134593993,
+    "avg_length": 12.00222469410456,
+    "vocab_used": 35,
+    "most_common": "this bird has wings that are brown and has a white belly",
+    "most_common_share": 0.23915461624026696,
+    "copied_from_train": 0.9977753058954394
+  }
+}

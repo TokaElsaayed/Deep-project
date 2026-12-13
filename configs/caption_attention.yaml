@@ -1,0 +1,50 @@
+# Task 2.2 captioning, IMPROVED decoder: LSTM with soft attention over the 8 x 8 grid (Member 4).
+#   python -m src.training.train_caption --config configs/caption_attention.yaml --root /content/drive/MyDrive/dl_project
+#   python -m src.training.train_caption --config configs/caption_attention.yaml --root <Drive>/dl_project --smoke
+# The experiments are copies of configs/caption_attention.yaml that change ONE setting each
+# (features: input size or encoder). Paths are relative to the repository root unless absolute.
+
+task: caption
+run_name: caption/m4/attention             # team plan format: <task>/<member>/<short-description>
+run_type: experiment                     # tracker tag: baseline | experiment | final | failed
+seed: 42
+
+data:
+  config: configs/caption_data.yaml      # Member 3's file: vocab.json, features, tokens, tracking settings
+  features: null                         # folder under <root>/features/; null = the config's encoder at its
+                                         # input size (c9f97ff032a5_128: scratch ResNet, 512 x 8 x 8)
+  mode: all_pairs                        # every (image, caption) pair once per epoch: 50,920 training items
+
+model:
+  type: attention                        # lstm (baseline) | attention
+  proj_dim: 512                          # projection layer: encoder channels -> 512 per grid position
+  embed_dim: 256                         # word embedding size
+  hidden_dim: 512                        # LSTM state size
+  attention_dim: 256                     # only used by the attention decoder
+  dropout: 0.5                           # before the output layer
+  length_penalty: 0.0                    # beam search ranking: log-prob / length**length_penalty (0 = plain)
+
+train:
+  epochs: 20
+  batch_size: 128
+  optimizer: adam
+  lr: 0.0004
+  weight_decay: 0.0
+  scheduler: plateau                     # halve lr when select_by has not improved for plateau_patience epochs
+  plateau_patience: 2
+  early_stopping: 5                      # stop after 5 epochs without a better select_by
+  grad_clip: 5.0                         # gradient-norm clipping (LSTM)
+  label_smoothing: 0.0
+  attention_reg: 1.0                     # doubly stochastic attention (Xu et al. 2015, lambda = 1)
+  amp: true                              # mixed precision on the GPU; ignored on CPU
+  select_by: val_cider                   # best.pt = highest validation CIDEr of the greedy captions
+  decode_batch_size: 128
+
+smoke:                                   # --smoke: a pipeline check, never a result
+  epochs: 1
+  max_batches: 3                         # per epoch, for the train and validation losses
+  val_images: 64                         # validation images captioned and scored
+
+output:
+  checkpoint_root: outputs/captioning/checkpoints   # only without --root; with --root:
+                                                    # <root>/checkpoints/caption/m4/<name>/ (team plan)

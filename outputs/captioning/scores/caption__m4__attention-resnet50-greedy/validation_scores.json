@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.9072215422275881,
+    "bleu2": 0.779357071573713,
+    "bleu3": 0.6400902359765984,
+    "bleu4": 0.512586075708687,
+    "rouge_l": 0.6429347055680616,
+    "meteor": 0.331357839674417,
+    "cider": 0.5014541371739683,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 390,
+    "unique_ratio": 0.43381535038932145,
+    "avg_length": 13.631813125695217,
+    "vocab_used": 58,
+    "most_common": "this bird has wings that are black and has a yellow belly",
+    "most_common_share": 0.034482758620689655,
+    "copied_from_train": 0.3170189098998888
+  }
+}

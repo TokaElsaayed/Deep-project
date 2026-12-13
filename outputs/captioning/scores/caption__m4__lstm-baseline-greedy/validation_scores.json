@@ -1,0 +1,22 @@
+{
+  "scores": {
+    "bleu1": 0.8948028074865562,
+    "bleu2": 0.7651889994981504,
+    "bleu3": 0.6295086817433455,
+    "bleu4": 0.5049447721761029,
+    "rouge_l": 0.6282637833306314,
+    "meteor": 0.32034043924617894,
+    "cider": 0.4704567308729169,
+    "n_images": 899
+  },
+  "diagnostics": {
+    "n_captions": 899,
+    "unique_captions": 319,
+    "unique_ratio": 0.3548387096774194,
+    "avg_length": 13.312569521690767,
+    "vocab_used": 60,
+    "most_common": "this bird has a yellow belly and breast with a short pointy bill",
+    "most_common_share": 0.04449388209121246,
+    "copied_from_train": 0.4482758620689655
+  }
+}

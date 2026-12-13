@@ -1,0 +1,24 @@
+{
+ "run_name": "caption/m4/attention",
+ "finished": true,
+ "best_epoch": 3,
+ "select_by": "val_cider",
+ "epochs_run": 8,
+ "best_metrics": {
+  "val_loss": 2.001383194725726,
+  "val_perplexity": 7.399283674088151,
+  "val_bleu1": 0.9075345126236802,
+  "val_bleu2": 0.8025519806622486,
+  "val_bleu3": 0.6859860152787076,
+  "val_bleu4": 0.572819491959974,
+  "val_rouge_l": 0.6678728285412854,
+  "val_cider": 0.5185877964968875,
+  "val_unique_ratio": 0.16129032258064516,
+  "val_avg_length": 12.595105672969966,
+  "val_vocab_used": 35,
+  "val_most_common_share": 0.08898776418242492
+ },
+ "features_folder": "c9f97ff032a5_128",
+ "features_sha256": "a323cbf24dd97c63b0587c91b0e785ea94dde45b3c72a28914df2868b3e9ccf8",
+ "git_commit": "29ff4ef6716ef3945a468910ded48cdd03e6ea77"
+}

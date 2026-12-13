@@ -37,3 +37,6 @@ outputs/colorization/checkpoints/
 # python -m src.data.caption_prepare (on Colab they live on Drive), never committed
 outputs/captioning/cache/
 outputs/captioning/**/*.pt
+# Captioning (Member 4): decoder run folders when trained without --root, and predict outputs
+outputs/captioning/checkpoints/
+outputs/captioning/predictions/
