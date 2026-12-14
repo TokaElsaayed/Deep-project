@@ -1,15 +1,12 @@
 """Captioning task (Task 2.2, Member 4): the Trainer, the Predictor and the CLI adapter.
 
-TODO(Member 5): this task is NOT registered in the shared registry (src/tasks/__init__.py) yet.
-Registering it takes 2 lines there:
-    if name == "caption": from src.tasks.caption import CaptionTask; return CaptionTask()
-    TASK_NAMES = (..., "caption")
-The adapter reads `options.data_root` (Member 3's data folder on Drive, like colorization's --data-root), plus
-`options.resume`, `options.split`, `options.final`, `options.decode`, `options.k` when the CLI has them.
-Until then, use the temporary entry points:
+Registered in src/tasks/__init__.py: python -m src.cli train|evaluate|predict --config configs/caption_*.yaml.
+--data-root is Member 3's data folder on Drive. Decoding comes from --decode / --k, else from the config's `decode`
+block (the final model, configs/caption_lstm.yaml: beam search, k = 3), else greedy.
+The direct entry points still work:
     python -m src.training.train_caption --config configs/caption_attention.yaml --root <Drive>/dl_project  # train
     python -m src.evaluation.caption_evaluate --checkpoint <run>/best.pt --split validation --run ...     # evaluate
-    python -m src.tasks.caption --checkpoint <run>/best.pt --image bird.jpg --decode beam                  # predict
+    python -m src.tasks.caption --checkpoint <run>/best.pt --image bird.jpg                                # predict
 
 Nothing here re-implements training or scoring: CaptionTrainer is in src/training/train_caption.py, the
 evaluation command is Member 3's src/evaluation/caption_evaluate.py.
@@ -92,6 +89,19 @@ class CaptionPredictor:
         return result
 
 
+FINAL_RUN = "caption/m4/final"                 # run name of the one test evaluation
+FINAL_DECODE = {"method": "beam", "k": 3}      # the final model's decoding (DECISIONS.md, 2026-12-13)
+
+
+def decoding(config: dict, options) -> tuple[str, int | None]:
+    """(method, k): the command line first, then the config's `decode` block, then greedy."""
+    settings = config.get("decode") or {}
+    method = getattr(options, "decode", None) or settings.get("method") or "greedy"
+    if method != "beam":
+        return method, None
+    return method, int(getattr(options, "k", None) or settings.get("k") or 3)
+
+
 class CaptionTask(Task):
     """Adapter between src/cli.py's train / evaluate / predict commands and the captioning code."""
 
@@ -107,19 +117,32 @@ class CaptionTask(Task):
         from src.data.caption_source import load_config
         from src.evaluation.caption_evaluate import evaluate_checkpoint
         from src.evaluation.caption_tracking import caption_tracker
+        if options.smoke:
+            raise ValueError("caption evaluate has no --smoke mode: `train --smoke` also scores a few captions.")
         cfg = load_config(repo_path(config["data"]["config"]), root=getattr(options, "data_root", None))
         checkpoint = options.checkpoint or default_checkpoint(config, getattr(options, "data_root", None))
-        decode = getattr(options, "decode", None)
-        evaluate_checkpoint(cfg, checkpoint, getattr(options, "split", "validation"), config["run_name"], decode,
-                            getattr(options, "k", None), getattr(options, "batch_size", None), options.device,
-                            tracker=caption_tracker(cfg, options.tracker), final=getattr(options, "final", False))
+        method, k = decoding(config, options)
+        split, final = getattr(options, "split", None) or "validation", getattr(options, "final", False)
+        run_name = config["run_name"] + (f"-beam{k}" if method == "beam" else f"-{method}")   # as in the launcher
+        if split == "test" and final:
+            run_name = FINAL_RUN
+            done = Path(cfg["output_dir"]) / "scores" / run_name.replace("/", "__") / "test_scores.json"
+            if done.is_file() and not getattr(options, "again", False):
+                raise RuntimeError(f"{done} exists: the final model was already scored on test. Use --again only to "
+                                   "recreate the same model's results, and say so in the report.")
+        # figures=False: the comparison chart takes at most 8 runs, and runs.csv holds more.
+        evaluate_checkpoint(cfg, checkpoint, split, run_name, method, k, getattr(options, "batch_size", None),
+                            options.device, tracker=caption_tracker(cfg, options.tracker), final=final, figures=False)
 
     def predict(self, config, options):
+        if options.image is None:
+            raise ValueError("caption predict needs --image (it has no --smoke mode).")
         device = options.device or ("cuda" if torch.cuda.is_available() else "cpu")
+        method, k = decoding(config, options)
         checkpoint = options.checkpoint or default_checkpoint(config, getattr(options, "data_root", None))
         predictor = CaptionPredictor.from_checkpoint(checkpoint, getattr(options, "encoder_checkpoint", None), device)
         result = predictor.caption_file(Path(options.image), options.output_dir or repo_path("outputs/captioning/predictions"),
-                                        getattr(options, "decode", None) or "greedy", getattr(options, "k", None) or 3)
+                                        method, k or 3)
         if getattr(options, "json", False):
             print(json.dumps({k: v for k, v in result.items() if k != "attention"}, default=str))
         else:
@@ -135,19 +158,21 @@ def default_checkpoint(config: dict, data_root: str | None = None) -> Path:
 
 
 def main(argv=None) -> None:
-    """TEMPORARY predict entry point (see the TODO at the top of this file)."""
+    """Direct predict entry point (same as `python -m src.cli predict`)."""
     parser = argparse.ArgumentParser(description="Caption one bird photo with a trained decoder.")
     parser.add_argument("--checkpoint", type=Path, required=True, help="best.pt of a captioning run")
     parser.add_argument("--image", type=Path, required=True)
-    parser.add_argument("--decode", choices=["greedy", "beam"], default="greedy")
-    parser.add_argument("--k", type=int, default=3, help="beam width")
+    parser.add_argument("--decode", choices=["greedy", "beam"], default=None,
+                        help="default: the final model's decoding (beam, k = 3)")
+    parser.add_argument("--k", type=int, default=None, help="beam width")
     parser.add_argument("--encoder-checkpoint", type=Path, default=None, help="default: outputs/baseline/best.pth")
     parser.add_argument("--output-dir", type=Path, default=repo_path("outputs/captioning/predictions"),
                         help="where the attention figure goes")
     parser.add_argument("--device", default=None)
     parser.add_argument("--json", action="store_true")
     options = parser.parse_args(argv)
-    config = {"run_name": "caption/m4/predict", "output": {"checkpoint_root": "outputs/captioning/checkpoints"}}
+    config = {"run_name": "caption/m4/predict", "output": {"checkpoint_root": "outputs/captioning/checkpoints"},
+              "decode": FINAL_DECODE}
     CaptionTask().predict(config, options)
 
 

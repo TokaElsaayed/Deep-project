@@ -40,6 +40,7 @@ from torchvision import transforms as T
 from src.data.caption_source import (DEFAULT_CONFIG, PARTITIONS, load_config, load_sources, partition_name,
                                      read_splits)
 from src.data.eda import _image_object
+from src.models.freeze import freeze
 from src.models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE
 from src.training.train_scratch_resnet import CACHE_SIZE, DEFAULT_MEAN, DEFAULT_STD, IMAGE_SIZE, load_checkpoint
 
@@ -103,13 +104,6 @@ class FrozenEncoder(nn.Module):
         if self.head is None:
             raise ValueError(f"{self.name} has no classification head to check.")
         return self.head(features.float().mean(dim=(2, 3)))
-
-
-def freeze(module: nn.Module) -> nn.Module:
-    """requires_grad=False on every weight and eval() mode (team contract)."""
-    for parameter in module.parameters():
-        parameter.requires_grad_(False)
-    return module.eval()
 
 
 def load_scratch_encoder(checkpoint: Path, device: torch.device | str = "cpu") -> FrozenEncoder:

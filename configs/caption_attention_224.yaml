@@ -4,8 +4,7 @@
 # whether the finer grid helps attention more than the scale shift hurts the features.
 #   python -m src.training.train_caption --config configs/caption_attention_224.yaml --root /content/drive/MyDrive/dl_project
 #   python -m src.training.train_caption --config configs/caption_attention_224.yaml --root <Drive>/dl_project --smoke
-# The experiments are copies of configs/caption_attention.yaml that change ONE setting each
-# (features: input size or encoder). Paths are relative to the repository root unless absolute.
+# Paths are relative to the repository root unless absolute.
 
 task: caption
 run_name: caption/m4/attention-224         # team plan format: <task>/<member>/<short-description>

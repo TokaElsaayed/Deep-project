@@ -3,8 +3,7 @@
 # ResNet, both at 224). Never part of the main results (team plan section 7: name the encoder correctly).
 #   python -m src.training.train_caption --config configs/caption_attention_resnet50.yaml --root /content/drive/MyDrive/dl_project
 #   python -m src.training.train_caption --config configs/caption_attention_resnet50.yaml --root <Drive>/dl_project --smoke
-# The experiments are copies of configs/caption_attention.yaml that change ONE setting each
-# (features: input size or encoder). Paths are relative to the repository root unless absolute.
+# Paths are relative to the repository root unless absolute.
 
 task: caption
 run_name: caption/m4/attention-resnet50    # team plan format: <task>/<member>/<short-description>

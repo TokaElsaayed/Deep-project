@@ -1,8 +1,8 @@
 # Task 2.2 captioning, IMPROVED decoder: LSTM with soft attention over the 8 x 8 grid (Member 4).
 #   python -m src.training.train_caption --config configs/caption_attention.yaml --root /content/drive/MyDrive/dl_project
 #   python -m src.training.train_caption --config configs/caption_attention.yaml --root <Drive>/dl_project --smoke
-# The experiments are copies of configs/caption_attention.yaml that change ONE setting each
-# (features: input size or encoder). Paths are relative to the repository root unless absolute.
+# caption_attention_224.yaml changes the features of this config; caption_attention_resnet50.yaml changes the
+# encoder of the 224 config. Paths are relative to the repository root unless absolute.
 
 task: caption
 run_name: caption/m4/attention             # team plan format: <task>/<member>/<short-description>

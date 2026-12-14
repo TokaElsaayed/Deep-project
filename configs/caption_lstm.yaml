@@ -1,8 +1,8 @@
 # Task 2.2 captioning, BASELINE decoder: LSTM fed the mean of the projected encoder features (Member 4).
 #   python -m src.training.train_caption --config configs/caption_lstm.yaml --root /content/drive/MyDrive/dl_project
 #   python -m src.training.train_caption --config configs/caption_lstm.yaml --root <Drive>/dl_project --smoke
-# The experiments are copies of configs/caption_attention.yaml that change ONE setting each
-# (features: input size or encoder). Paths are relative to the repository root unless absolute.
+# Two settings differ from configs/caption_attention.yaml: model.type, and train.attention_reg (0 here, there is
+# no attention to regularize). FINAL MODEL of Task 2.2, with the `decode` block below. Paths are relative to the repository root unless absolute.
 
 task: caption
 run_name: caption/m4/lstm-baseline       # team plan format: <task>/<member>/<short-description>
@@ -23,6 +23,10 @@ model:
   attention_dim: 256                     # only used by the attention decoder
   dropout: 0.5                           # before the output layer
   length_penalty: 0.0                    # beam search ranking: log-prob / length**length_penalty (0 = plain)
+
+decode:                                  # src.cli evaluate / predict; --decode and --k override it
+  method: beam                           # the final model's decoding, chosen on validation (DECISIONS.md, 2026-12-13)
+  k: 3
 
 train:
   epochs: 20

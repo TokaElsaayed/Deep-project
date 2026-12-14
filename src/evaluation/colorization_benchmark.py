@@ -46,7 +46,7 @@ from src.data.colorization_source import load_config as load_data_config
 from src.evaluation.colorization_metrics import ALL_KEYS, evaluate_model, update_runs_table
 from src.models.colorization_unet import build_colorization_model
 from src.tracking import get_tracker
-from src.training.train_colorization import count_parameters, git_commit, repo_path, sha256
+from src.training.train_colorization import count_parameters, encoder_identity, git_commit, repo_path, sha256
 from src.training.train_scratch_resnet import seed_everything
 from src.visualization.colorization_curves import grayscale_bound, markdown_table
 from src.visualization.colorization_figures import _image, _species, plot_metric_comparison, select_indices
@@ -200,6 +200,9 @@ def run_test_evaluation(config_path: Path, checkpoint: Path | None = None, data_
                           root=tracking_root or (repo_path(tracking["root"]) if tracking.get("root") else None))
     common = {"git_commit": git_commit(), "splits_sha256": sha256(Path(data_cfg["splits"])), "split": "test",
               "image_size": data_cfg["image_size"], "seed": config["seed"], "smoke": smoke}
+    # Which weights are scored: the encoder the run started from, and the exact checkpoint file.
+    identity = {"encoder_sha256": encoder_identity(model_cfg)[1],
+                "checkpoint_sha256": sha256(Path(checkpoint)) if checkpoint is not None else None}
     summaries = {}
     for name, model in models.items():
         start = time.time()
@@ -220,7 +223,8 @@ def run_test_evaluation(config_path: Path, checkpoint: Path | None = None, data_
         tracker_name = (f"{run_name}-test" if is_ours else f"colorization/m2/{name}-test") + ("-smoke" if smoke else "")
         with tracker.run(tracker_name, tags=tags):
             tracker.log_params({**common, **details[name], "model": name,
-                                **({"config": config, "checkpoint": str(checkpoint)} if is_ours else {})})
+                                **({"config": config, "checkpoint": str(checkpoint), **identity} if is_ours
+                                   else {"encoder_sha256": "none: Zhang et al.'s own network"})})
             tracker.log_metrics({f"test_{key}": summary[key] for key in (*ALL_KEYS, "n_images")})
         update_runs_table(Path(data_cfg["output_dir"]) / "runs.csv", tracker_name, "test", summary,
                           notes=f"{details[name]['notes']}; input {details[name]['input_size']}")
@@ -244,7 +248,7 @@ def run_test_evaluation(config_path: Path, checkpoint: Path | None = None, data_
     if checkpoint is not None and not smoke:
         (Path(checkpoint).parent / MARKER).write_text(json.dumps(
             {"date": time.strftime("%Y-%m-%d %H:%M"), "git_commit": common["git_commit"],
-             "psnr": summaries[ours_name]["psnr"]}), encoding="utf-8")
+             "checkpoint_sha256": identity["checkpoint_sha256"], "psnr": summaries[ours_name]["psnr"]}), encoding="utf-8")
     return summaries
 
 

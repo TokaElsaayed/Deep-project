@@ -9,12 +9,13 @@ Input: the frozen encoder's cached feature map [B, C, h, w] (Member 3: 512 x 8 x
 Output of generate(): one list per image, the words followed by <end> (no <start>, no padding), which is the
 team plan's interface and what src.evaluation.caption_evaluate expects.
 
-The two decoders differ in ONE thing only, the image context fed to the LSTM at every step:
+The two decoders differ in the image context fed to the LSTM at every step:
     lstm       the mean of the projected regions (one fixed vector per image: "Show and Tell" style)
     attention  a weighted mean whose weights are recomputed at every word from the LSTM state
                (soft attention, "Show, Attend and Tell", Xu et al. 2015), with a gate on the context
-Everything else (projection, embedding, LSTM size, output layer, training, decoding) is shared, so a difference
-in their scores comes from attention, not from a bigger model or another training recipe.
+Projection, embedding, LSTM size, output layer and decoding are shared. Two more things differ: the attention
+decoder has 12% more parameters, and its training adds the attention regularizer (train.attention_reg = 1 against
+0). A difference in their scores therefore measures attention WITH its regularizer, not attention alone.
 """
 from __future__ import annotations
 

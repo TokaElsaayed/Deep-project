@@ -1,10 +1,7 @@
 """Colorization task (Task 2.1, Member 2): the Trainer, the Predictor and the CLI adapter.
 
-TODO(Member 5): this task is NOT registered in the shared registry (src/tasks/__init__.py) yet.
-Registering it takes 2 lines there:
-    if name == "colorization": from src.tasks.colorization import ColorizationTask; return ColorizationTask()
-    TASK_NAMES = ("classification", "colorization")
-Until then, use the temporary entry points:
+Registered in src/tasks/__init__.py: python -m src.cli train|evaluate|predict --config configs/colorization*.yaml.
+`evaluate` is the final TEST evaluation, so it needs --final. The direct entry points still work:
     python -m src.training.train_colorization --config configs/colorization.yaml          # train
     python -m src.tasks.colorization --config configs/colorization.yaml --image bird.jpg  # predict
     python -m src.evaluation.colorization_benchmark --config configs/<final>.yaml ...    # test + Zhang
@@ -26,12 +23,14 @@ from src.data.colorization_dataset import base_transform
 from src.models.colorization_unet import ColorizationUNet, build_colorization_model
 from src.tasks.base import Task
 from src.training.train_colorization import ColorizationTrainer, repo_path, run
+from src.training.train_scratch_resnet import CACHE_SIZE, IMAGE_SIZE
 
 __all__ = ["ColorizationTrainer", "ColorizationPredictor", "ColorizationTask", "default_checkpoint"]
 
 # Same pipeline as the dataset's validation images (Member 1): short side -> 144, center crop 144,
 # then center crop 128. So a single photo is prepared exactly like the images the model was scored on.
-RESIZE_SIZE, IMAGE_SIZE = 144, 128
+# Both sizes come from the encoder's own training code (144 and 128), like the data pipeline's.
+RESIZE_SIZE = CACHE_SIZE
 
 
 def default_checkpoint(config: dict) -> Path:
@@ -88,11 +87,16 @@ class ColorizationTask(Task):
 
     def evaluate(self, config, options):
         # The final TEST evaluation (once, for the model chosen on validation) + the Zhang benchmark.
+        if getattr(options, "split", None) == "validation":
+            raise ValueError("Colorization `evaluate` only scores the test split; validation is scored during training.")
+        if not (options.smoke or getattr(options, "final", False)):
+            raise PermissionError("Colorization `evaluate` scores the TEST split, for the final model only: add --final.")
         from src.evaluation.colorization_benchmark import run_test_evaluation
         run_test_evaluation(options.config, checkpoint=getattr(options, "checkpoint", None),
                             data_root=getattr(options, "data_root", None),
                             zhang_repo=getattr(options, "zhang_repo", None), smoke=options.smoke,
-                            device=options.device, tracker_backend=options.tracker)
+                            device=options.device, tracker_backend=options.tracker,
+                            out_dir=getattr(options, "output_dir", None), again=getattr(options, "again", False))
 
     def predict(self, config, options):
         device = options.device or ("cuda" if torch.cuda.is_available() else "cpu")
@@ -111,7 +115,7 @@ class ColorizationTask(Task):
 
 
 def main(argv=None) -> None:
-    """TEMPORARY predict entry point (see the TODO at the top of this file)."""
+    """Direct predict entry point (same as `python -m src.cli predict`)."""
     parser = argparse.ArgumentParser(description="Colorize one image with a trained colorization model.")
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--image", type=Path, help="the photo to colorize (color or gray)")

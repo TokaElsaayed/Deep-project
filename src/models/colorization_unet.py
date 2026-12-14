@@ -36,6 +36,7 @@ from torch import nn
 from torchvision.models import ResNet50_Weights, resnet50
 
 from src.data.color import l_to_gray_rgb
+from src.models.freeze import freeze
 from src.models.scratch_resnet import EXPERIMENT_9_STEM_STRIDE, ScratchResNet
 from src.training.train_scratch_resnet import DEFAULT_MEAN, DEFAULT_STD, load_checkpoint
 
@@ -197,21 +198,6 @@ class UNetDecoder(nn.Module):
 
 
 # ----------------------------------------------------------------------------- full model
-def _temporary_freeze_encoder(encoder: nn.Module) -> None:
-    """TEMPORARY freeze helper, colorization only.
-
-    TODO(Member 5): replace with shared freeze() from load_encoder module.
-
-    1. requires_grad = False: the optimizer never changes the encoder's weights.
-    2. eval(): BatchNorm uses its saved running mean/var instead of updating them from each batch.
-       (BatchNorm statistics are not weights, so step 1 alone would not stop them from changing.)
-    ColorizationUNet.train() below keeps the encoder in eval() mode afterwards.
-    """
-    for parameter in encoder.parameters():
-        parameter.requires_grad = False
-    encoder.eval()
-
-
 class ColorizationUNet(nn.Module):
     """forward(L [B,1,H,W] in [-1,1]) -> ab [B,2,H,W] in [-1,1]. H and W must be multiples of 16."""
 
@@ -221,7 +207,7 @@ class ColorizationUNet(nn.Module):
         self.decoder = decoder
         self.freeze_encoder = freeze_encoder
         if freeze_encoder:
-            _temporary_freeze_encoder(self.encoder)
+            freeze(self.encoder)   # train() below keeps it in eval() mode afterwards
 
     def train(self, mode: bool = True) -> "ColorizationUNet":
         # model.train() normally switches EVERY submodule to training mode, which would make the
