@@ -19,8 +19,9 @@ Data, vocabulary, features and metrics are Member 3's (`docs/report/captioning_d
 
 ## 2. Models (`src/models/caption_decoder.py`)
 
-Both decoders share every part except **how the image context for the next word is formed**, so a difference in
-their scores comes from attention, not from a larger model or another training recipe.
+The decoders differ in **how the image context for the next word is formed**. Two things come with that change: the
+attention decoder has 12% more parameters, and its training adds the attention regularizer (section 3). A difference
+in their scores therefore measures attention *together with* its regularizer, not attention alone.
 
 | Part | Both decoders |
 |---|---|
@@ -42,8 +43,10 @@ their scores comes from attention, not from a larger model or another training r
 ## 3. Training (`src/training/train_caption.py`)
 
 - **Teacher forcing:** input `caption[:, :-1]`, target `caption[:, 1:]`. Cross-entropy per word, `<pad>` ignored.
-- **Attention regularizer** (attention decoder only): *λ Σᵢ (1 − Σ_t α_t,i)²*, λ = 1 (Xu et al., 2015, eq. 14).
-  It pushes the model to spread its attention over the whole bird during a caption.
+- **Attention regularizer** (attention decoder only): *λ · meanᵢ (1 − Σ_t α_t,i)²*, λ = 1, after Xu et al. (2015,
+  eq. 14). It pushes the model to spread its attention over the whole image during a caption.
+  - **Difference from the paper:** our code averages over the grid positions and the paper sums over them. On the
+    8 × 8 grid, our λ = 1 equals λ = 1/64 in the paper's form.
 - **Optimizer:** Adam, learning rate 4e-4, batch 128, gradient-norm clipping at 5, mixed precision on the GPU.
 - **Schedule:** the learning rate is halved when validation CIDEr has not improved for 2 epochs.
   Training stops at 20 epochs, or after 5 epochs without improvement.
@@ -72,14 +75,14 @@ their scores comes from attention, not from a larger model or another training r
 
 ## 5. Experiments
 
-Each experiment changes **one** setting. All are chosen and compared on **validation**.
+The "Changes" column gives each run's difference and the run it is compared with. All are chosen and compared on **validation**.
 
 | Run (`caption/m4/...`) | Config | Changes | Purpose |
 |---|---|---|---|
 | `lstm-baseline` | `caption_lstm.yaml` | (baseline) | the requirement's LSTM baseline |
-| `attention` | `caption_attention.yaml` | decoder: attention | the improved decoder |
-| `attention-224` | `caption_attention_224.yaml` | features: scratch ResNet at 224 (14 × 14) | 128 vs 224 grid |
-| `attention-resnet50` | `caption_attention_resnet50.yaml` | encoder: ImageNet ResNet-50 at 224 (2048 × 7 × 7) | **pretrained comparison only** |
+| `attention` | `caption_attention.yaml` | vs `lstm-baseline`: attention, with its regularizer (λ = 1) | the improved decoder |
+| `attention-224` | `caption_attention_224.yaml` | vs `attention`: scratch ResNet features at 224 (14 × 14) | 128 vs 224 grid |
+| `attention-resnet50` | `caption_attention_resnet50.yaml` | vs `attention-224`: ImageNet ResNet-50 (2048 × 7 × 7) | **pretrained comparison only** |
 | greedy vs beam 3 vs beam 5 | evaluation flag | decoding only | decoding comparison |
 
 ### Results (validation, 899 images)
@@ -114,8 +117,9 @@ Unique = share of distinct captions among the 899. Chart: `outputs/captioning/fi
 | `attention-224` | 10 | 5 | 1.912 | 0.535 |
 | `attention-resnet50` | 13 | 8 | 1.861 | 0.501 |
 
-Every run passed the frozen-encoder check (cached features unchanged after training). In epochs 1-2 every run wrote
-fewer than 10% distinct captions (the trainer's collapse warning); from epoch 3 on all were above 13%.
+Every run passed the frozen-encoder check (cached features unchanged after training). In epoch 1 every run wrote
+fewer than 6% distinct captions (the trainer warns of a collapse below 10%), in epoch 2 between 7.3% and 10.3%, and
+from epoch 3 on always more than 12.5%.
 
 ### What the results show
 
@@ -145,6 +149,8 @@ fewer than 10% distinct captions (the trainer's collapse warning); from epoch 3 
   maps, which is what the gate β is for.
 - With a near-uniform average, the attention context is close to the mean feature that the LSTM baseline already
   uses, which is consistent with the small difference between the two decoders.
+- The regularizer may contribute. For a caption of a given length, its penalty is smallest when every position gets
+  the same total attention, and uniform weights do exactly that. We did not train without it, so we cannot say how much it matters.
 
 ## 6. Final selection rule (written before the runs)
 
@@ -189,8 +195,8 @@ sentence, but it is a narrow description of the bird.
   CIDEr and so takes beam search; the variety cost is reported next to it rather than hidden.
 - **Attention barely focuses** (entropy 0.956). The attention decoder did not beat the LSTM baseline under beam
   search, and stopped early (best epoch 3 of 8).
-- **Noisy selection signal.** Validation CIDEr of greedy captions jumps by up to 0.12 between epochs while the
-  validation loss falls smoothly (e.g. `attention`: 0.519 at epoch 3, 0.403 at epoch 4). Early stopping on it (patience 5)
+- **Noisy selection signal.** Validation CIDEr of greedy captions jumps by up to 0.14 between epochs while the
+  validation loss falls smoothly (`attention-224`: 0.393 at epoch 4, 0.535 at epoch 5). Early stopping on it (patience 5)
   ended the attention run while its validation loss was still improving.
 - **First Colab run.** The scoring cells stopped on Member 3's comparison chart (at most 8 runs per chart) after
   each score had been saved. The launcher was fixed (`29ff4ef`: scores with `--no-figures`, one chart of chosen
@@ -202,6 +208,13 @@ sentence, but it is a narrow description of the bird.
   runs once on `best.pt`.
 - **Beam search and templates.** Beam search favors high-probability sentences, and in CUB those are the template
   sentences. We therefore compare greedy and beam on the distinct-caption share as well as on BLEU.
+
+## 8. Team contributions (Member 4's line)
+
+Member 4: the projection layer, the LSTM baseline and the attention LSTM; greedy and beam search; the training loop with
+validation-CIDEr selection, resume and the frozen-feature check; the 4 decoder configs; the attention heatmaps and
+entropy; the single-photo caption predictor; the experiments and the final selection; the Colab launcher; and the tests
+(`tests/test_caption_decoder.py`, `tests/test_caption_training.py`).
 
 ## References
 

@@ -137,16 +137,17 @@ Figures: `comparison_validation.png` (bars), `comparison_curves_validation.png` 
     (18.8 vs 19.5). Its validation curve is noisier in the first epochs, because the encoder's features change too.
   - **Why:** the features were learned for classification. Letting them adapt helps a little, but 5,088
     training images limit how much they can learn about color.
-- **Exp. 2, ImageNet ResNet-50 (pretrained comparison): the best run on every metric.**
-  - **Result:** 24.47 dB, MAE 11.4, and the most colorful (21.3). It reaches 23.9 dB after 2 epochs, a level our
-    encoder needs ~15 epochs for.
+- **Exp. 2, ImageNet ResNet-50 (pretrained comparison): the best PSNR, MAE and colorfulness.**
+  - **Result:** 24.47 dB, MAE 11.4, and the most colorful (21.3). Its SSIM (0.927) is second to the perceptual
+    run's (0.930). It reaches 23.9 dB after 2 epochs, a level our encoder needs ~15 epochs for.
   - **Why:** features learned from 1.3M varied photos carry more knowledge of what color objects usually are.
     This shows our scratch encoder, trained on 5,088 bird images, is the main bottleneck.
   - **Not eligible as the final model:** it is the pretrained comparison (team plan, section 7).
 - **Exp. 3, L1 + perceptual loss: better fidelity, but duller colors. What didn't work.**
   - **Question:** does a loss that compares what a network "sees" give more vivid colors?
-  - **Result:** the best PSNR (24.12) and SSIM (0.930) of our encoder's runs. It is the only run to beat the gray
-    image on SSIM (0.926). But colorfulness went **down** from 19.5 to 16.9: the opposite of the hope.
+  - **Result:** the best PSNR (24.12) and SSIM (0.930) of our encoder's runs. Its SSIM is the only one of
+    our encoder's runs clearly above the gray image's (0.9255): the fine-tuned run (0.9257) is level with it and the
+    frozen baseline (0.9241) is below. But colorfulness went **down** from 19.5 to 16.9: the opposite of the hope.
   - **Why (our reading):** early VGG layers mostly respond to edges and textures. The prediction already gets
     those right, because L is given. The extra term therefore rewards matching structure, which SSIM measures,
     not vivid colors.
@@ -174,14 +175,16 @@ Test split, 5,790 images, 2026-12-08 (MLflow runs `colorization/m2/unet-l1-finet
 
 | Model | Trained on | Parameters | Input | PSNR ↑ | SSIM ↑ | MAE ↓ (x255) | Colorfulness (real 37.9) |
 |---|---|---:|---|---:|---:|---:|---:|
-| grayscale lower bound | - | 0 | 128 | 22.68 | 0.924 | 14.8 | 0.0 |
-| **ours: `unet-l1-finetuned`** | CUB train (5,088 images) | 14.2 M | 128 | **23.92** | 0.924 | **12.2** | 19.3 |
-| Zhang ECCV16 | ImageNet (1.3M images) | 32.2 M | 128 → 256 | 22.00 | 0.915 | 14.8 | **38.1** |
-| Zhang SIGGRAPH17 (no hints) | ImageNet (1.3M images) | 34.2 M | 128 → 256 | 23.73 | **0.925** | 12.3 | 27.5 |
+| grayscale lower bound | - | 0 | 128 | 22.68 | 0.9238 | 14.8 | 0.0 |
+| **ours: `unet-l1-finetuned`** | CUB train (5,088 images) | 14.2 M | 128 | **23.92** | 0.9236 | **12.2** | 19.3 |
+| Zhang ECCV16 | ImageNet (1.3M images) | 32.2 M | 128 → 256 | 22.00 | 0.9152 | 14.8 | **38.1** |
+| Zhang SIGGRAPH17 (no hints) | ImageNet (1.3M images) | 34.2 M | 128 → 256 | 23.73 | **0.9248** | 12.3 | 27.5 |
 
 **Reading the table:**
 - **Ours has the best PSNR and MAE**, though SIGGRAPH17 is close (−0.19 dB). SSIM is about equal for every model
   except ECCV16.
+- **Ours does not beat the gray image on SSIM** (0.9236 against 0.9238). The gain over the lower bound is in PSNR
+  (+1.23 dB), MAE and colorfulness. Image by image, our PSNR is higher on 73% of the test images and lower on 27%.
 - **Ours is the least colorful model:** about half as colorful as the real photos.
 - **ECCV16 is the most colorful:** as colorful as real photos (38.1 vs 37.9). But it has the worst PSNR, even below
   the gray image.
@@ -230,15 +233,17 @@ SIGGRAPH17 | ground truth).
 
 **Final model: `colorization/m2/unet-l1-finetuned`** (scratch ResNet encoder fine-tuned at lr 3e-5, L1 loss,
 best epoch 25 of 30). Recorded in `DECISIONS.md` on 2026-12-08.
-- **Rule:** written on 2026-12-06, before the experiments ran (this file, commit 822ab0a). Among the
-  main-encoder runs (the ResNet-50 run excluded), the highest validation PSNR; if two are within 0.1 dB, the
-  more colorful one.
+- **Rule:** among the main-encoder runs (the ResNet-50 run excluded), the highest validation PSNR; if two are within
+  0.1 dB, the more colorful one.
+- **When it was set:** the draft of 2026-12-06 (commit 822ab0a, before the experiments ran) gave this wording as an
+  example ("for example, ..."). It was recorded as the rule on 2026-12-08, when the validation results were known
+  (commit f4befde). The tie-break decided the choice: by PSNR alone, the perceptual run would have won.
 - **Applied:** the perceptual run (24.12 dB, colorfulness 16.9) and the fine-tuned run (24.06 dB, 18.8) are
   0.06 dB apart, within the epoch-to-epoch noise, so the more colorful fine-tuned run is chosen.
   - It keeps the simpler L1 loss.
   - It loses less color than the perceptual run.
-- **Test:** the test split is used once, for this model only (notebook section 10). Its test scores are the ones
-  in the benchmark table (section 5).
+- **Test:** of our runs, only this one was scored on the test split. It was scored three times, with identical
+  results and no choice made from them (process note, section 5). Its scores are in the benchmark table (section 5).
 - **Deliverable:** `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` on the shared Drive.
 
 ## 7. Failures and limitations (Member 2's entries)
@@ -246,6 +251,7 @@ best epoch 25 of 30). Recorded in `DECISIONS.md` on 2026-12-08.
 - **Dull colors with L1:** see section 4. The perceptual loss did **not** fix it: colors got duller (16.9 vs 19.5).
   On test, our final model is the least colorful model in the benchmark (19.3, against 27.5 for SIGGRAPH17 and
   38.1 for ECCV16).
+- **No SSIM gain on test:** 0.9236, against 0.9238 for the gray image (section 5).
 - **PSNR rewards dull predictions:** a gray image already scores 22.7 dB, and our colorful mistakes cost more
   than gray ones. This is why colorfulness and the figures are reported next to PSNR.
 - **Ambiguous colors cannot be known from brightness:** the model guessed a blue sky behind the Hooded Oriole
@@ -283,7 +289,15 @@ experiment-comparison figures, the test evaluation and Zhang et al. benchmark, a
 
 ## 10. For Member 5 (README and CLI)
 
-Until colorization is registered in `src/tasks/__init__.py` (2 lines, see the TODO in `src/tasks/colorization.py`):
+Colorization is registered in `src/tasks/__init__.py`, so the shared CLI runs it:
+
+```
+python -m src.cli train   --config configs/colorization.yaml --data-root /content/colorization
+python -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint <run>/best.pt --image path/to/bird.jpg
+```
+
+`python -m src.cli evaluate` is the test evaluation. It needs `--final`, and it was already done for the final model.
+The direct entry points also take the checkpoint and tracking folders:
 
 ```
 python -m src.training.train_colorization --config configs/colorization.yaml --data-root /content/colorization
@@ -292,6 +306,4 @@ python -m src.evaluation.colorization_benchmark --config configs/<final>.yaml --
     --checkpoint-root <Drive>/checkpoints --zhang-repo /content/zhang
 ```
 
-After registration: `python -m src.cli train --task colorization --config configs/colorization.yaml` and
-`python -m src.cli predict --task colorization --image path/to/bird.jpg`.
 No new packages: torchvision already provides ResNet-50 and VGG-16; Zhang's code is cloned, not installed.

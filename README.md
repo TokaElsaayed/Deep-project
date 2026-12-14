@@ -29,6 +29,33 @@ python -m unittest discover -s tests                                         # R
 
 The transfer checkpoints are stored with Git LFS. Run `git lfs install && git lfs pull` after cloning. A checkpoint of about 130 bytes is an LFS pointer, not the model.
 
+## Milestone 2 at a glance: colorization and captioning
+
+| Task | Final model | Test results | For comparison (test) |
+|---|---|---|---|
+| 2.1 Colorization | U-Net on the scratch ResNet, fine-tuned, L1 loss | PSNR 23.92 dB, SSIM 0.9236, colorfulness 19.3 (real photos 37.9) | gray image: 22.68 dB, 0.9238; Zhang SIGGRAPH17: 23.73 dB, 0.9248 |
+| 2.2 Captioning | LSTM decoder, beam search (k = 3) | BLEU-4 0.669, CIDEr 0.775, 1.9% distinct captions | one constant caption: 0.576, 0.405; BLIP zero-shot: 0.075, 0.034 |
+
+- **Colorization report:** `docs/report/colorization_data_evaluation.md`, `docs/report/colorization_models_experiments.md`
+- **Captioning report:** `docs/report/captioning_data.md`, `docs/report/captioning_models_experiments.md`
+- **Shared decisions:** `DECISIONS.md`
+- **Checkpoints** (team Drive, not in git): `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` and
+  `dl_project/checkpoints/caption/m4/lstm-baseline/best.pt`
+
+```bash
+python -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint <best.pt> --image bird.jpg
+python -m src.cli predict --config configs/caption_lstm.yaml --checkpoint <best.pt> --image bird.jpg
+```
+
+**Shared files, never edited:**
+
+| File | Fingerprint |
+|---|---|
+| `outputs/baseline/best.pth` (Task 1 encoder, 56.04% test accuracy) | SHA-256 `c9f97ff032a5cba2f4f6f3ff01bcbe05fb61a3aaf684775695dd13bead291bdf` |
+| `outputs/eda/splits.csv`, LF line endings (as stored in git; Colab, Kaggle) | SHA-256 `f655f23974d4a0a422195ba3f621cca9e9e13f819448ab267e789b4394dbef40` |
+| `outputs/eda/splits.csv`, CRLF line endings (Windows checkout, same content) | SHA-256 `c16c89bc248d930e211c0d62723dd874851a1e3886344b4cbe1b26f89f6fa0e7` |
+| `outputs/captioning/vocab.json` | vocabulary fingerprint `b8c7177984ad` |
+
 ---
 
 ## Task 1.1 (EDA)

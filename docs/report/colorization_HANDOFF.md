@@ -95,7 +95,7 @@ run_figures(cfg, "validation", model, "unet_l1", device)          # triplets, be
 ```
 
 - For a single batch: `evaluate(pred_rgb, target_rgb)`. It returns the keys `psnr`, `ssim`, `mae`, plus `per_image` lists.
-- **Lower bound:** the gray image (ab = 0) scored as a prediction (`outputs/colorization/grayscale_baseline.json`, measured on Colab 2026-12-05). A model must beat it on PSNR, SSIM and MAE, **and** show real colorfulness.
+- **Lower bound:** the gray image (ab = 0) scored as a prediction (`outputs/colorization/grayscale_baseline.json`, measured on Colab 2026-12-05). A model must beat it on PSNR, SSIM and MAE, **and** show real colorfulness. (Result, 2026-12-08: the final model beats it on PSNR and MAE but not on test SSIM, 0.9236 against 0.9238.)
 
 | Split | n | PSNR (dB) ↑ | SSIM ↑ | MAE ↓ (×255) | Colorfulness: prediction / ground truth |
 |---|---:|---:|---:|---:|---:|

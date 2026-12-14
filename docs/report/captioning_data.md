@@ -59,11 +59,11 @@ The caption table is rebuilt from the Hugging Face `description` column without 
 
   This equals Task 1's float32 result for this checkpoint (`docs/report/bug_postmortem.md`: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) used mixed precision. A float32 re-extraction gives the same 3,246, so float16 storage changes no prediction. The extractor refuses features that miss 56.04% by more than 0.1 points (`encoder.accuracy_tolerance: 0.001` in `configs/caption_data.yaml`; about 6 of 5,794 images) and writes the measured value to `features_report.json` either way: this is the guard against the Milestone 1 stride bug.
 - **No augmentation:** a cached feature corresponds to one fixed view of the image. Random crops would need the encoder in every epoch, which is exactly what caching avoids.
-- **Comparison features, cached and checked; the caption comparisons are not run yet.** Two more sets of features are cached on Drive, so that only the decoder has to be retrained to compare encoders (team plan: Member 4's experiments):
+- **Comparison features, cached and checked.** Two more sets of features are cached on Drive, so that only the decoder has to be retrained to compare encoders (team plan: Member 4's experiments):
   - the scratch ResNet at 224 (512 × 14 × 14, `c9f97ff032a5_224`). The encoder was trained at 128, so at 224 objects appear at a scale it never saw. Checked through its own Task 1 head: validation 35.71% and test 35.61%, against 53.39% and 56.02% at 128. The 14 × 14 grid is finer, but the features are much weaker;
   - the ImageNet ResNet-50 at 224 (2048 × 7 × 7, `resnet50-11ad3fa6_224`), labelled **pretrained comparison only**. It has no CUB head, so there is no accuracy check; the extraction checks that its weights did not change.
 
-  **Whether either one gives better captions is not known yet:** that needs Member 4's decoder trained on each set of features, and is reported in the models section.
+  **Both give better captions** with Member 4's attention decoder (validation CIDEr, beam 3): 0.714 at 128, 0.734 at 224 and 0.774 with ResNet-50. One run each; details in `docs/report/captioning_models_experiments.md`, section 5.
 
 ### 1.5 Training pairs
 
