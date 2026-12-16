@@ -65,7 +65,7 @@ def build_parser() -> argparse.ArgumentParser:
             sub.add_argument("--zhang-repo", type=Path, help="colorization: a clone of richzhang/colorization")
         if command in ("evaluate", "predict"):
             sub.add_argument("--decode", choices=("greedy", "beam"), help="caption: default from the config")
-            sub.add_argument("--k", type=int, help="caption: beam width, default from the config")
+            sub.add_argument("--beam-size", "--k", dest="k", type=int, help="caption: beam width, default from the config")
         if command == "predict":
             sub.add_argument("--image", type=Path)
             sub.add_argument("--top-k", type=int, default=5)

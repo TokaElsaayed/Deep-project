@@ -1,5 +1,9 @@
 # From Pixels to Language
 
+One scratch-trained CNN encoder (CUB-200-2011 birds) is the backbone of three tasks: species classification,
+colorization of grayscale photos, and caption generation. Setup and the exact training and inference commands for
+every task: [Setup and run commands](#setup-and-run-commands).
+
 ## Milestone 1 at a glance: bird species classification (CUB-200-2011)
 
 | Model | Test accuracy | Details |
@@ -42,10 +46,7 @@ The transfer checkpoints are stored with Git LFS. Run `git lfs install && git lf
 - **Checkpoints** (team Drive, not in git): `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` and
   `dl_project/checkpoints/caption/m4/lstm-baseline/best.pt`
 
-```bash
-python -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint <best.pt> --image bird.jpg
-python -m src.cli predict --config configs/caption_lstm.yaml --checkpoint <best.pt> --image bird.jpg
-```
+Training and inference commands: [Setup and run commands](#setup-and-run-commands).
 
 **Shared files, never edited:**
 
@@ -55,6 +56,104 @@ python -m src.cli predict --config configs/caption_lstm.yaml --checkpoint <best.
 | `outputs/eda/splits.csv`, LF line endings (as stored in git; Colab, Kaggle) | SHA-256 `f655f23974d4a0a422195ba3f621cca9e9e13f819448ab267e789b4394dbef40` |
 | `outputs/eda/splits.csv`, CRLF line endings (Windows checkout, same content) | SHA-256 `c16c89bc248d930e211c0d62723dd874851a1e3886344b4cbe1b26f89f6fa0e7` |
 | `outputs/captioning/vocab.json` | vocabulary fingerprint `b8c7177984ad` |
+
+---
+
+## Setup and run commands
+
+### Environment
+
+Python 3.9 or newer and PyTorch. Training needs a GPU; the project was trained on free Colab and Kaggle T4 GPUs.
+
+```bash
+git clone https://github.com/TokaElsaayed/Deep-project.git && cd Deep-project
+git lfs install && git lfs pull              # the Milestone 1 transfer checkpoints are Git LFS files
+python -m venv .venv                         # on Colab/Kaggle, skip the venv: torch is already installed
+.venv\Scripts\activate                       # Windows; Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests         # optional check, a few minutes on CPU
+```
+
+- **Java** is needed only for the METEOR caption metric (`apt-get install default-jre-headless` on Colab).
+- **Data:** CUB-200-2011 downloads from the Hugging Face Hub on first use. The split is always `outputs/eda/splits.csv`.
+- **Big files** (colorization image cache, caption features, Milestone 2 checkpoints) live outside git, in a data
+  folder passed with `--data-root` (the team's is `dl_project/` on Google Drive).
+
+### Command line
+
+Every task trains and predicts through `python -m src.cli <train|evaluate|predict> --config <config>`. The task comes
+from the config, or from `--task classification|colorization|caption`. `python -m src.cli <command> --help` lists every option.
+
+| Option | Use |
+|---|---|
+| `--smoke` | quick pipeline check on a few images (never a result) |
+| `--tracker mlflow` | log the run to MLflow (`none`, `mlflow` or `wandb`) |
+| `--checkpoint PATH` | the model to evaluate or predict with |
+| `--data-root PATH` | colorization and captioning: the data folder |
+| `--final` | colorization and captioning `evaluate`: allow the test split (already done for the final models) |
+| `--decode greedy\|beam`, `--beam-size K` | captioning: decoding; the default is the final model's, beam search with k = 3 |
+
+### Task 1: classification (final model: EfficientNet-B3)
+
+```bash
+python -m src.cli train    --task classification --config configs/cls_scratch_resnet.yaml   # the scratch encoder
+python -m src.cli train    --task classification --config configs/cls_efficientnet_b3.yaml  # also cls_resnet50.yaml
+python -m src.cli evaluate --task classification --config configs/cls_efficientnet_b3.yaml  # test accuracy
+python -m src.cli predict  --task classification --config configs/cls_efficientnet_b3.yaml --image bird.jpg --top-k 5
+```
+
+The configs point to the committed checkpoints, so `evaluate` and `predict` work right after cloning.
+Hyperparameter tuning: `HYPERPARAMETER_TUNING.md`. Grad-CAM: `python -m src.visualization.gradcam_report --config configs/gradcam.yaml`.
+
+### Task 2.1: colorization (final model: `configs/colorization_l1_finetuned.yaml`)
+
+```bash
+python scripts/cache_colorization.py --root /content/colorization        # once: 128 x 128 image cache, < 1 min
+python -m src.cli train   --task colorization --config configs/colorization_l1_finetuned.yaml --data-root /content/colorization
+python -m src.cli predict --task colorization --config configs/colorization_l1_finetuned.yaml \
+    --checkpoint dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt --image bird.jpg
+```
+
+- `predict` saves `outputs/colorization/predictions/<name>_colorized.png`: the gray input next to the colorized photo.
+- The other experiments: `configs/colorization.yaml` (baseline), `colorization_l1_perceptual.yaml`,
+  `colorization_resnet50_frozen.yaml` (pretrained comparison).
+- Test evaluation with the Zhang et al. benchmark (done once for the final model):
+  `python -m src.cli evaluate --task colorization --config configs/colorization_l1_finetuned.yaml --final --data-root /content/colorization --checkpoint <best.pt> --zhang-repo <clone of richzhang/colorization>`.
+
+### Task 2.2: captioning (final model: `configs/caption_lstm.yaml`, beam search k = 3)
+
+```bash
+python -m src.data.caption_prepare --root dl_project                     # once: captions, vocabulary, tokens, frozen-encoder features
+python -m src.cli train    --task caption --config configs/caption_lstm.yaml --data-root dl_project
+python -m src.cli evaluate --task caption --config configs/caption_lstm.yaml --data-root dl_project   # validation scores
+python -m src.cli predict  --task caption --config configs/caption_lstm.yaml \
+    --checkpoint dl_project/checkpoints/caption/m4/lstm-baseline/best.pt --image bird.jpg
+```
+
+- `predict` prints the caption. The vocabulary is saved inside `best.pt`, so no other file is needed.
+- With `--data-root dl_project`, `predict` and `evaluate` find the checkpoint without `--checkpoint`.
+- The other experiments: `configs/caption_attention.yaml`, `caption_attention_224.yaml`, `caption_attention_resnet50.yaml`
+  (pretrained comparison). Their 224 and ResNet-50 features: `python -m src.data.caption_features --root dl_project --input-size 224`
+  (add `--encoder resnet50`).
+- BLIP benchmark: `python -m src.evaluation.caption_benchmark --root dl_project --split test`.
+
+### Experiment tracking
+
+MLflow experiments `cub200-classification`, `cub200-colorization` and `cub200-captioning`. Colorization logs by default;
+for the other tasks, add `--tracker mlflow`.
+
+| Task | MLflow store |
+|---|---|
+| classification, colorization | `mlflow.db` in the repository root |
+| captioning | `<data-root>/tracking/mlflow.db` (the team's: `dl_project/tracking/mlflow.db`) |
+
+To view a store: `mlflow ui --backend-store-uri sqlite:///<path to mlflow.db>`, then open http://127.0.0.1:5000.
+The Milestone 1 runs are rebuilt from the committed results with `python -m src.tracking.backfill --backend mlflow`.
+
+### Notebooks
+
+The notebooks in `notebooks/` only launch the commands above on Colab or Kaggle; they hold no project code.
+`notebooks/member5_integration_launcher.ipynb` runs every check and the end-to-end demo in one session.
 
 ---
 

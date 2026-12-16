@@ -79,6 +79,7 @@ class CaptionTaskTests(unittest.TestCase):
         self.assertEqual(final["decode"], FINAL_DECODE)
         self.assertEqual(decoding(final, options("predict", CAPTION)), ("beam", 3))
         self.assertEqual(decoding(final, options("predict", CAPTION, "--k", "5")), ("beam", 5))
+        self.assertEqual(decoding(final, options("predict", CAPTION, "--beam-size", "5")), ("beam", 5))
         self.assertEqual(decoding(final, options("predict", CAPTION, "--decode", "greedy")), ("greedy", None))
         self.assertEqual(decoding(attention, options("predict", ATTENTION)), ("greedy", None))
 

@@ -204,6 +204,8 @@ sentence, but it is a narrow description of the bird.
   first one exactly (fixed seed).
 - **One view per image.** The features are cached from one center crop, so the decoder never sees augmented images.
   This is the price of a frozen, cached encoder.
+- **No Transformer decoder.** The requirements suggest comparing an LSTM, an attention LSTM and a small Transformer
+  decoder; only the two LSTM decoders were built. A Transformer cross-attending to the 8 × 8 grid is the next decoder to try.
 - **Selection without METEOR.** The per-epoch selection uses CIDEr without METEOR. The full scoring, with METEOR,
   runs once on `best.pt`.
 - **Beam search and templates.** Beam search favors high-probability sentences, and in CUB those are the template
@@ -220,3 +222,5 @@ entropy; the single-photo caption predictor; the experiments and the final selec
 
 - K. Xu et al., "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention", ICML 2015.
 - O. Vinyals et al., "Show and Tell: A Neural Image Caption Generator", CVPR 2015.
+- A. Vaswani et al., "Attention Is All You Need", NeurIPS 2017 (the Transformer decoder, not tried here; section 7).
+- Metrics (BLEU, ROUGE-L, METEOR, CIDEr), BLIP and pycocoevalcap: references in `docs/report/captioning_data.md`.
