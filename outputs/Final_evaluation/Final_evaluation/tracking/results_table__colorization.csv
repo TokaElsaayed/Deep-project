@@ -1,0 +1,10 @@
+run,split,psnr,ssim,mae,mae_255,colorfulness_pred,colorfulness_gt,n_images,notes
+grayscale_baseline,validation,22.6746,0.9255,0.0586,14.9462,0.0031,38.0270,899,ab = 0; lower bound
+grayscale_baseline,test,22.6835,0.9238,0.0582,14.8340,0.0030,37.8899,5790,ab = 0; lower bound
+colorization/m2/unet-l1-finetuned,validation,24.0586,0.9257,0.0477,12.1638,18.8333,38.0270,899,"scratch_resnet, fine-tuned, l1; best epoch 25 of 30; tag experiment; backfilled from comparison_validation.csv"
+colorization/m2/unet-l1-frozen,validation,23.9296,0.9241,0.0482,12.2972,19.5415,38.0270,899,"scratch_resnet, frozen, l1; best epoch 28 of 30; tag baseline; backfilled from comparison_validation.csv"
+colorization/m2/unet-l1-perceptual-frozen,validation,24.1214,0.9304,0.0477,12.1715,16.8566,38.0270,899,"scratch_resnet, frozen, l1_perceptual (w=0.3); best epoch 28 of 30; tag experiment; backfilled from comparison_validation.csv"
+colorization/m2/unet-l1-resnet50-frozen,validation,24.4679,0.9273,0.0447,11.4044,21.2797,38.0270,899,"resnet50, frozen, l1; best epoch 19 of 30; tag experiment; backfilled from comparison_validation.csv"
+colorization/m2/unet-l1-finetuned-test,test,23.9156,0.9236,0.0478,12.1827,19.2640,37.8899,5790,best epoch 25 on validation; /kaggle/working/final/best.pt; input 128; backfilled from benchmark_test.csv
+colorization/m2/zhang-eccv16-test,test,22.0012,0.9152,0.0581,14.8241,38.1156,37.8899,5790,pretrained weights from https://github.com/richzhang/colorization (ECCV16 / SIGGRAPH17); input 128 upsampled to 256; backfilled from benchmark_test.csv
+colorization/m2/zhang-siggraph17-test,test,23.7269,0.9248,0.0482,12.2815,27.5300,37.8899,5790,pretrained weights from https://github.com/richzhang/colorization (ECCV16 / SIGGRAPH17); input 128 upsampled to 256; backfilled from benchmark_test.csv

@@ -1,0 +1,59 @@
+[
+  {
+    "photo": "val_Black_Tern_0020_144163.jpg",
+    "species": [
+      [
+        "Black Tern",
+        0.584
+      ],
+      [
+        "American Crow",
+        0.125
+      ],
+      [
+        "Fish Crow",
+        0.089
+      ]
+    ],
+    "colorized": "/content/Final_evaluation/demo/colorized/val_Black_Tern_0020_144163_colorized.png",
+    "caption": "this bird has wings that are black and has a white belly"
+  },
+  {
+    "photo": "val_Myrtle_Warbler_0037_166690.jpg",
+    "species": [
+      [
+        "Harris Sparrow",
+        0.533
+      ],
+      [
+        "Myrtle Warbler",
+        0.128
+      ],
+      [
+        "White throated Sparrow",
+        0.087
+      ]
+    ],
+    "colorized": "/content/Final_evaluation/demo/colorized/val_Myrtle_Warbler_0037_166690_colorized.png",
+    "caption": "this bird has wings that are gray and has a yellow belly"
+  },
+  {
+    "photo": "val_Pelagic_Cormorant_0083_23557.jpg",
+    "species": [
+      [
+        "Pelagic Cormorant",
+        0.717
+      ],
+      [
+        "Brandt Cormorant",
+        0.252
+      ],
+      [
+        "Pacific Loon",
+        0.009
+      ]
+    ],
+    "colorized": "/content/Final_evaluation/demo/colorized/val_Pelagic_Cormorant_0083_23557_colorized.png",
+    "caption": "this bird has wings that are black and has a long bill"
+  }
+]

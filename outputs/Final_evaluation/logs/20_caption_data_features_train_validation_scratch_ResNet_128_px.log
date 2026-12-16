@@ -1,0 +1,5 @@
+$ /usr/bin/python3 -m src.data.caption_features --root /tmp/m5_data --splits train validation
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+train      (5092, 512, 8, 8) -> /tmp/m5_data/features/c9f97ff032a5_128/train.pt  head accuracy 0.9990
+validation (899, 512, 8, 8) -> /tmp/m5_data/features/c9f97ff032a5_128/validation.pt  head accuracy 0.5339

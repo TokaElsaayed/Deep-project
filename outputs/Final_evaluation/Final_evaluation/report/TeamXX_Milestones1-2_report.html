@@ -1,0 +1,2042 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>TeamXX Milestones 1 and 2</title><style>
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; max-width: 1000px; margin: auto; color: #1d1d1d; }
+h1 { color: #1f3a5f; font-size: 22pt; } h2 { color: #1f3a5f; border-bottom: 2px solid #1f3a5f; padding-bottom: 3px; margin-top: 28px; page-break-after: avoid; }
+h3, h4 { page-break-after: avoid; }
+h3 { color: #1f3a5f; } h4 { color: #333; }
+table { border-collapse: collapse; margin: 10px 0; font-size: 8.5pt; width: 100%; page-break-inside: avoid; }
+th { background: #1f3a5f; color: white; } th, td { border: 1px solid #bbb; padding: 3px 6px; vertical-align: top; text-align: left; }
+tr:nth-child(even) td { background: #f3f3f0; }
+code { background: #f1f1f1; padding: 0 3px; font-size: 9pt; } pre { background: #f6f6f6; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; }
+img { max-width: 100%; page-break-inside: avoid; display: block; margin: 8px auto; }
+</style></head><body><h1>TeamXX: From Pixels to Language, Milestones 1 and 2 report</h1>
+<p>CSE 485/488 Deep Learning · commit <code>ca03acf</code> · built 2026-12-16</p>
+<h2>1. Introduction</h2>
+<p>This report covers both milestones of <em>From Pixels to Language</em> (CSE 485/488) on the CUB-200-2011 bird photos.
+<strong>Milestone 1, Task 1: classification</strong> (name the species of a bird photo, 200 classes; section 2). <strong>Milestone 2</strong> builds two tasks
+on top of it: <strong>Task 2.1, colorization</strong> (predict the colors of a photo from its lightness; sections 3-4) and <strong>Task 2.2, captioning</strong>
+(describe a bird photo in one sentence; sections 5-6). Both Milestone 2 tasks reuse the scratch ResNet trained in Milestone 1
+(56.04% test accuracy) as their encoder. Every task uses the same frozen train / validation / test split
+(<code>outputs/eda/splits.csv</code>: 5,092 / 899 / 5,794 images). Every model was chosen on the validation split; the test split was used for
+the final models only.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Final model</th>
+<th>Test results</th>
+<th>For comparison (test)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Classification</td>
+<td>EfficientNet-B3, ImageNet weights, frozen backbone + linear head</td>
+<td>accuracy 70.31%</td>
+<td>scratch ResNet (our encoder): 56.04%</td>
+</tr>
+<tr>
+<td>2.1 Colorization</td>
+<td>U-Net on the scratch ResNet, fine-tuned, L1 loss</td>
+<td>PSNR 23.92 dB, SSIM 0.9236, colorfulness 19.3 (real photos 37.9)</td>
+<td>gray image: 22.68 dB, 0.9238; Zhang SIGGRAPH17: 23.73 dB, 0.9248</td>
+</tr>
+<tr>
+<td>2.2 Captioning</td>
+<td>LSTM decoder, beam search (k = 3)</td>
+<td>BLEU-4 0.669, CIDEr 0.775, 1.9% distinct captions</td>
+<td>one constant caption: 0.576, 0.405; BLIP zero-shot: 0.075, 0.034</td>
+</tr>
+</tbody>
+</table>
+<p>Every number in this table was checked against its committed result file (section 8.4). Code: <a href="https://github.com/TokaElsaayed/Deep-project">https://github.com/TokaElsaayed/Deep-project</a> at commit <code>ca03acf</code>.</p>
+<p><img alt="Demo: one validation photo through the three final models" src="figures/demo_grid.png" /></p>
+<h2>2. Milestone 1: bird species classification on CUB-200-2011</h2>
+<p><em>The Milestone 1 report, unchanged. Source: <code>docs/report/milestone1_report.md</code>.</em></p>
+<h3>1. Setup</h3>
+<ul>
+<li><strong>Data.</strong> CUB-200-2011 from the Hugging Face Hub (<code>Multimodal-Fatima/CUB_train</code>, <code>CUB_test</code>): 200 species, 11,788 images.</li>
+<li><strong>Split.</strong> <code>outputs/eda/splits.csv</code> is fixed once and used by every model:</li>
+<li><strong>5,092 train</strong> and <strong>899 validation</strong> images: a stratified 15% of the official training set.</li>
+<li><strong>5,794 test</strong> images: the official test set.</li>
+<li><strong>How the split is used.</strong> The validation set chooses checkpoints, hyperparameters and stages. The test set is evaluated once per final model and is never used for a decision.</li>
+</ul>
+<h3>2. Results</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Training</th>
+<th>Input</th>
+<th style="text-align: right;">Best val acc</th>
+<th style="text-align: right;">Test acc</th>
+<th style="text-align: right;">Test macro F1</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic CNN</td>
+<td>from scratch</td>
+<td>224</td>
+<td style="text-align: right;">10.01%</td>
+<td style="text-align: right;">10.01%</td>
+<td style="text-align: right;">–</td>
+<td>superseded first attempt; <code>outputs/baseline/README_basic_cnn.md</code></td>
+</tr>
+<tr>
+<td>Scratch ResNet (Experiment 9)</td>
+<td>from scratch, 100 epochs</td>
+<td>128</td>
+<td style="text-align: right;">53.39%</td>
+<td style="text-align: right;">56.04%</td>
+<td style="text-align: right;">55.80%</td>
+<td>56.56% with flip TTA</td>
+</tr>
+<tr>
+<td>Scratch ResNet, Optuna setting</td>
+<td>from scratch, 100 epochs, stem stride 1</td>
+<td>128</td>
+<td style="text-align: right;">53.95%</td>
+<td style="text-align: right;">57.70%</td>
+<td style="text-align: right;">–</td>
+<td>tuning retrain; checkpoint not kept</td>
+</tr>
+<tr>
+<td>ResNet-50</td>
+<td>ImageNet, <code>layer4</code> fine-tuned</td>
+<td>224</td>
+<td style="text-align: right;">64.29%</td>
+<td style="text-align: right;">66.29%</td>
+<td style="text-align: right;">66.23%</td>
+<td>fine-tuning stage selected (FE: 60.85% val)</td>
+</tr>
+<tr>
+<td><strong>EfficientNet-B3</strong></td>
+<td>ImageNet, frozen backbone + linear head</td>
+<td>300</td>
+<td style="text-align: right;"><strong>69.30%</strong></td>
+<td style="text-align: right;"><strong>70.31%</strong></td>
+<td style="text-align: right;"><strong>70.33%</strong></td>
+<td>feature-extraction stage selected (FT: 68.85% val)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sources:</strong>
+- <code>outputs/baseline/README.md</code>
+- <code>outputs/transfer_learning/&lt;model&gt;/evaluation_metrics.json</code>
+- <code>outputs/hyperparameter_tuning/README.md</code></p>
+<p>All of them are also in the MLflow experiment <code>cub200-classification</code> (see section 8).</p>
+<p><strong>Verification:</strong>
+- The scratch result was reproduced exactly: 3,247 of 5,794 images correct (<code>docs/report/bug_postmortem.md</code>). It was reproduced again through the new CLI on Colab (<code>python -m src.cli evaluate --config configs/cls_scratch_resnet.yaml</code>, 2026-12-01): 56.04% standard, 56.54% with flip TTA. The reported TTA value is 56.56%, so that is 1 image apart, from mixed-precision rounding.
+- The EfficientNet-B3 result was reproduced to within 1 image (<code>docs/report/transfer_results_verification.md</code>).</p>
+<h3>3. Metrics</h3>
+<ul>
+<li><strong>Accuracy (top-1).</strong> The share of test images whose highest-scoring class is the true species. It is our main metric because the test set is close to balanced (about 29 images per class), so accuracy is not dominated by a few large classes.</li>
+<li><strong>Cross-entropy loss.</strong> The average of −log(probability given to the true class). Unlike accuracy, it also rewards <em>confidence</em> in the correct class. Two models with the same accuracy can differ in loss: our EfficientNet-B3 has higher accuracy than ResNet-50 but also higher test loss (1.62 vs 1.25), meaning its wrong answers are more confident.</li>
+<li><strong>Precision, recall and F1 per class.</strong> For one species:</li>
+<li>Precision is the share of images <em>predicted</em> as that species that really are that species.</li>
+<li>Recall is the share of images <em>of</em> that species that the model found.</li>
+<li>F1 is their harmonic mean, which is high only if both are high.</li>
+<li><strong>Macro vs weighted averages.</strong></li>
+<li><em>Macro</em> averages the 200 per-class scores equally, so a rare or hard species counts as much as an easy one.</li>
+<li><em>Weighted</em> averages them by class size.</li>
+</ul>
+<p>We report macro F1 because every species matters equally in this task. Here macro F1 ≈ accuracy (70.33% vs 70.31%), which shows that no small group of classes drives the result.
+- <strong>Test-time augmentation (TTA).</strong> Averages the prediction on the image and on its mirror image (scratch model only). It is reported separately, never in place of standard accuracy.</p>
+<h3>4. Final model: EfficientNet-B3 (frozen backbone)</h3>
+<ul>
+<li><strong>Selection rule.</strong> The model with the highest <strong>validation</strong> accuracy is selected. EfficientNet-B3 feature extraction has the highest validation accuracy of all models: 69.30%, compared with 68.85% for its own fine-tuning stage, 64.29% for ResNet-50, and 53.95% for the best scratch model.</li>
+<li><strong>Test result.</strong> Its test accuracy of 70.31% was looked at only after the choice was made.</li>
+<li><strong>Cost.</strong> It is also the cheapest to train: only the 200-class linear head learns (about 0.3 M parameters on top of 1,536 frozen features). The whole run took 35 minutes on a T4.</li>
+<li><strong>Not compared against.</strong> The CLIP linear probe from the benchmark (80.32% test) is higher. It is an external pretrained model evaluated with our protocol, used as a reference rather than as a candidate. It shows the clearest way to improve: better frozen features (section 7).</li>
+</ul>
+<h3>5. Why the frozen EfficientNet-B3 beats the fine-tuned ResNet-50</h3>
+<p>Fine-tuning <em>should</em> help, and it does help ResNet-50 (feature extraction 60.85% → fine-tuning 64.29% validation). Even so, a frozen EfficientNet-B3 ends 4 points higher. Four reasons, in order of how much evidence we have:</p>
+<ol>
+<li><strong>A better starting point.</strong> In torchvision's weight table, the EfficientNet-B3 weights reach 82.0% ImageNet top-1, against 80.9% for the ResNet-50 weights we used. Its frozen features are already more discriminative, and with frozen features the final accuracy is bounded by feature quality.</li>
+<li><strong>Higher input resolution: 300 px vs 224 px.</strong> Bird species differ in small details: bill shape, eye ring, wing bars. At 300 px each detail covers about 1.8 times as many pixels.</li>
+<li><strong>Fine-tuning on 5,092 images saturates fast.</strong> ResNet-50's best fine-tuning epoch was <strong>2</strong> (of 9, stopped early), and EfficientNet-B3's was <strong>1</strong>. After that, validation accuracy stayed flat or slightly lower, within about 1 point of the best, while training accuracy kept creeping up (to 87% and 92%). With about 25 images per class, updating millions of backbone weights mainly fits the training set. Freezing the backbone acts as strong regularization.</li>
+<li><strong>Context helps on CUB.</strong> In the Grad-CAM figures, the frozen EfficientNet-B3 often draws evidence from the background (bark, beach, water), while the fine-tuned ResNet-50 focuses on bird parts (<code>outputs/gradcam/observations.md</code>, finding 2). Habitat correlates with species in CUB, so this context is a real signal. It is, however, a shortcut that could fail on unusual photos.</li>
+</ol>
+<p>A cleaner test would fine-tune both models at the same resolution and with a longer warm-up. That was not done for this milestone.</p>
+<h3>6. Scratch vs transfer (56% vs 66–70%)</h3>
+<p>The scratch ResNet learns everything from 5,092 images at 128 px. The transfer models start from features learned on 1.28 M ImageNet images. Regularization (CutMix, label smoothing, weight decay, dropout) and 100 epochs took the scratch model from 10% (basic CNN) to 56%, but it cannot make up for the missing pretraining.</p>
+<p>Hyperparameter tuning helped a little. The Optuna setting reached 57.70% test, against 56.96% for the Experiment 9 settings retrained under identical conditions (+0.74 points). Both runs used a stem-stride-1 variant of the network. See <code>outputs/hyperparameter_tuning/README.md</code>.</p>
+<h3>7. Explainability and benchmark</h3>
+<ul>
+<li><strong>Grad-CAM</strong> (<code>outputs/gradcam/</code>, <code>src/visualization/gradcam.py</code>): the module is our own hook-based implementation, tested against a direct autograd computation. Findings: each model has a typical map style; the best model uses context the most; errors are either (a) right region but look-alike species, or (b) wrong-class evidence taken from the background.</li>
+<li><strong>Benchmark</strong> (<code>docs/report/benchmark.md</code>): published methods reach 84–92% on the same test images. The main reasons for our gap are 448 px inputs, full fine-tuning, 15% more training data and part-based architectures.</li>
+</ul>
+<p>On <strong>our</strong> split, CLIP ViT-B/16 reaches <strong>55.32% zero-shot</strong>, with no CUB training: that is level with our scratch ResNet. A <strong>linear probe</strong> on its frozen features reaches <strong>80.32%</strong>, 10 points above our best model with the same frozen-backbone-plus-linear-head recipe. The difference is the pretraining data: web image-text pairs vs ImageNet-1k. This is the strongest evidence that, for 5,092 images, feature quality matters more than anything we tuned. It also makes CLIP the natural backbone for the captioning milestone.</p>
+<h3>8. Reproducibility</h3>
+<ul>
+<li><strong>CLI:</strong>
+  <code>bash
+  python -m src.cli {train|evaluate|predict} --config configs/cls_&lt;model&gt;.yaml [--smoke] [--tracker mlflow]</code></li>
+<li><strong>Configs:</strong> <code>configs/cls_scratch_resnet.yaml</code>, <code>cls_efficientnet_b3.yaml</code>, <code>cls_resnet50.yaml</code>. Re-runs write to <code>outputs/cli_runs/</code> and never overwrite reported results.</li>
+<li><strong>Colab:</strong> <code>notebooks/colab_launcher.ipynb</code> only calls these commands. It also checks that the Git LFS checkpoints were really downloaded.</li>
+<li><strong>Tracking:</strong> <code>src/tracking/</code> exposes a <code>Tracker</code> interface with MLflow, W&amp;B and no-op backends.</li>
+<li>The finished experiments were backfilled from the committed result files with <code>python -m src.tracking.backfill</code>, and every one is tagged <code>origin=backfilled</code>.</li>
+<li>New CLI runs log per-epoch metrics live.</li>
+<li>To view them, run <code>mlflow ui --backend-store-uri sqlite:///mlflow.db</code> from the repository root.</li>
+<li><strong>Tests:</strong> <code>python -m unittest discover -s tests</code>. Set <code>RUN_SLOW=1</code> to also reproduce the 56.04% test accuracy.</li>
+</ul>
+<h3>9. Limitations and what was not done</h3>
+<ul>
+<li><strong>One seed per model.</strong> Differences under about 1 point (for example the tuning candidates) are within run-to-run noise.</li>
+<li><strong>Missing tuning comparison.</strong> The per-method comparison (trials, time, pruning for grid / random / Optuna) was lost with the Kaggle output. Only the final 100-epoch retrains were recovered. It can be regenerated with <code>python src/training/tune_scratch_resnet.py --method all</code> (about 2.5 GPU hours).</li>
+<li><strong>No resume support.</strong> The training scripts don't save per-epoch resume checkpoints (<code>--resume</code>). All reported runs completed, so none needed resuming, and changing the original training loops after the fact would have risked their reproducibility.</li>
+<li><strong>Input sizes differ from the EDA.</strong> The models use 128 / 224 / 300 px instead of the 224 px suggested in the EDA. The scratch model uses 128 px to fit 100 epochs in the GPU budget; the transfer models use the resolution their pretrained weights expect.</li>
+<li><strong>Grad-CAM is qualitative.</strong> It covers 38 images; no bounding-box overlap was measured.</li>
+</ul>
+<h2>3. Task 2.1 colorization: data and evaluation</h2>
+<p><em>Member 1, colorization data and evaluation. Source: <code>docs/report/colorization_data_evaluation.md</code>.</em></p>
+<p>The reason behind each choice is in <code>docs/report/colorization_decisions.md</code> (entry numbers in brackets). The models and
+results are in <code>docs/report/colorization_models_experiments.md</code>.</p>
+<h3>1. Data</h3>
+<ul>
+<li><strong>Task:</strong> predict the colors of a photo (ab) from its brightness (L), in Lab space. L is given, so the model never has
+  to reproduce it [D2.1]. L is scaled to [−1, 1] by L/50 − 1, and ab by ab/110 [D2.2].</li>
+<li><strong>Split:</strong> <code>outputs/eda/splits.csv</code>, the same as in Milestone 1 [D3.1].</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th style="text-align: right;">In <code>splits.csv</code></th>
+<th style="text-align: right;">Grayscale photos excluded</th>
+<th style="text-align: right;">Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train</td>
+<td style="text-align: right;">5,092</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5,088</td>
+</tr>
+<tr>
+<td>validation</td>
+<td style="text-align: right;">899</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">899</td>
+</tr>
+<tr>
+<td>test</td>
+<td style="text-align: right;">5,794</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5,790</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Excluded images:</strong> 8 photos have no color, so they have no ground truth. The filter was fixed before any result
+  [D3.3]; the list is <code>outputs/colorization/excluded_grayscale.csv</code>.</li>
+<li><strong>Size:</strong> short side resized to 144, then a 128 × 128 crop, as the encoder was trained [D3.4].</li>
+<li><strong>Augmentation:</strong> random crop and horizontal flip, on train only. No color augmentation, because the colors are the
+  label [D3.5].</li>
+</ul>
+<h3>2. What the training colors look like</h3>
+<p>Train split only, 5,088 images (<code>outputs/colorization/eda/</code>).</p>
+<ul>
+<li><strong>Most pixels are close to gray:</strong> 41% have a chroma below 10, and 66% below 20.</li>
+<li><strong>Colors lean warm:</strong> b has mean +9.1, and a has mean −2.6. The safe guess for a model is a brownish color, not gray.</li>
+<li><strong>Strong bird colors are small, rare patches.</strong> A loss averaged over pixels gives them little weight, so dull
+  predictions are the expected failure.</li>
+</ul>
+<h3>3. Metrics and the lower bound</h3>
+<p>PSNR, SSIM and MAE are computed on RGB in [0, 1], per image, then averaged [D5.1, D5.2]. Colorfulness (Hasler and
+Süsstrunk) is reported next to them, because the other three reward dull colors.</p>
+<p>The lower bound is the gray input scored as if it were a prediction [D5.5]:</p>
+<table>
+<thead>
+<tr>
+<th>Split</th>
+<th style="text-align: right;">Images</th>
+<th style="text-align: right;">PSNR ↑</th>
+<th style="text-align: right;">SSIM ↑</th>
+<th style="text-align: right;">MAE ↓ (×255)</th>
+<th style="text-align: right;">Colorfulness (real photos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>validation</td>
+<td style="text-align: right;">899</td>
+<td style="text-align: right;">22.67 dB</td>
+<td style="text-align: right;">0.9255</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">0.0 (38.0)</td>
+</tr>
+<tr>
+<td>test</td>
+<td style="text-align: right;">5,790</td>
+<td style="text-align: right;">22.68 dB</td>
+<td style="text-align: right;">0.9238</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">0.0 (37.9)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Doing nothing already scores 22.7 dB</strong>, so a gain of 1 to 2 dB is meaningful.</li>
+<li><strong>PSNR mostly measures the photo:</strong> per image, the gray baseline's PSNR has a Spearman correlation of −0.94 with how
+  colorful the real photo is.</li>
+</ul>
+<h3>6. References</h3>
+<ul>
+<li>D. Hasler, S. Süsstrunk. "Measuring Colorfulness in Natural Images." SPIE Human Vision and Electronic Imaging, 2003.</li>
+<li>Z. Wang, A. Bovik, H. Sheikh, E. Simoncelli. "Image Quality Assessment: From Error Visibility to Structural
+  Similarity." IEEE Transactions on Image Processing, 2004.</li>
+<li>R. Zhang, P. Isola, A. A. Efros. "Colorful Image Colorization." ECCV 2016.</li>
+</ul>
+<h2>4. Task 2.1 colorization: models, experiments, benchmark, final selection</h2>
+<p><em>Member 2, colorization model. Source: <code>docs/report/colorization_models_experiments.md</code>.</em></p>
+<p>Member 2's report sections (team plan, section 1), for Member 5 to combine into the report. Every number comes
+from the MLflow run named next to its table (team plan, section 6) and from the files named next to it
+(<code>outputs/colorization/figures/</code>, <code>outputs/colorization/benchmark/</code>). Data, metrics and their explanations are Member 1's sections
+(<code>docs/report/colorization_HANDOFF.md</code>, <code>colorization_decisions.md</code>).</p>
+<h3>1. Models</h3>
+<h4>1.1 Main model: U-Net on our scratch ResNet (Task 1 encoder)</h4>
+<p>Input: the L (lightness) channel, <code>[1, 128, 128]</code> scaled to [-1, 1]. Output: the two color channels a, b,
+<code>[2, 128, 128]</code> in [-1, 1]. RGB is only rebuilt afterwards with <code>lab_to_rgb(L, ab)</code>, using the input's own L,
+so the model can never change the image's brightness or edges, only its colors.</p>
+<pre><code>L 1x128x128 -&gt; gray RGB (L copied to 3 channels) -&gt; Task 1 normalization (train mean/std)
+  ENCODER: scratch ResNet from Task 1 (epoch 91 checkpoint, 56.04% test accuracy), head removed
+    stem (conv, stride 2) -&gt; 64 x 64x64
+    stage 1 -&gt; 64  x 64x64   (skip s1)
+    stage 2 -&gt; 128 x 32x32   (skip s2)
+    stage 3 -&gt; 256 x 16x16   (skip s3)
+    stage 4 -&gt; 512 x 8x8     (bottleneck)
+  DECODER: 4 up blocks; each = 2x2 transposed conv (doubles the size) + concatenate the skip
+           + 2 x (3x3 conv, BatchNorm, ReLU)
+    up1: 512 x 8x8   + s3 -&gt; 256 x 16x16
+    up2: 256 x 16x16 + s2 -&gt; 128 x 32x32
+    up3: 128 x 32x32 + s1 -&gt; 64  x 64x64
+    up4: 64  x 64x64 + L  -&gt; 32  x 128x128   (L itself is the full-resolution skip)
+    head: 1x1 conv -&gt; 2 channels, tanh -&gt; ab in [-1, 1]
+</code></pre>
+<ul>
+<li><strong>Why a U-Net:</strong> colorization needs the global context (what the object is) from the deep layers and the exact
+  position of edges from the early layers; the skip connections carry the early layers' detail to the decoder.</li>
+<li><strong>Why L as the last skip:</strong> the stem already halves the size, so no encoder map exists at 128x128.</li>
+<li><strong>Why tanh:</strong> it bounds the output to exactly the [-1, 1] range of the scaled ab target.</li>
+<li><strong>Classification head dropped:</strong> pooling, dropout and the 200-class layer are removed; colorization needs
+  spatial feature maps, not a class score (requirements, section 1).</li>
+<li><strong>Safety check:</strong> the encoder refuses a stem with stride 1. This was the Milestone 1 bug: a stride has no
+  weights, so the wrong model loads without an error (22.6% instead of 56.04%).</li>
+<li><strong>Sizes:</strong> 14,208,770 parameters; 3,039,938 trainable when the encoder is frozen.</li>
+<li><strong>Code:</strong> <code>src/models/colorization_unet.py</code>. Encoder, decoder and loss are separate, swappable classes;
+  the training loop never changes when one of them does (Spec 5.2).</li>
+</ul>
+<h4>1.2 Pretrained comparison: the same U-Net on an ImageNet ResNet-50</h4>
+<p>Only the encoder changes: torchvision's ResNet-50 with <code>ResNet50_Weights.DEFAULT</code> (the weights Task 1's transfer
+learning used), normalized with ImageNet's mean/std. Its maps are 64 x 64x64, 256 x 32x32, 512 x 16x16 and
+1024 x 8x8. <code>layer4</code> is dropped so the bottleneck is 8x8 like ours. The decoder's widths are fixed
+(256, 128, 64, 32), so the decoder stays about the same size: 4,301,506 trainable parameters vs 3,039,938.
+The difference comes only from the wider skip inputs. <strong>This run is the pretrained comparison, not a main
+result</strong> (team plan, section 7).</p>
+<h4>1.3 Losses</h4>
+<ul>
+<li><strong>L1 (baseline):</strong> the mean absolute difference between predicted and true ab. When a pixel could be several
+  colors, L1 is minimized by the median, which is less washed out than L2's average. It still drifts to
+  "safe", dull colors.</li>
+<li><strong>L1 + perceptual (experiment 3):</strong> L1 + 0.3 x the mean L1 distance between frozen VGG-16 features
+  (relu1_2, relu2_2, relu3_3) of the predicted and true RGB images. Both images are rebuilt with
+  <code>lab_to_rgb</code> (kornia, differentiable). The weight 0.3 makes both terms about equally strong: measured on 32
+  validation images, the VGG term was ~3.4x the L1 term. VGG is part of the loss only: it is never trained,
+  never saved and not used at prediction time.</li>
+</ul>
+<h3>2. Training setup (identical for every run unless stated)</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Member 1's dataset: train 5,088 / validation 899 images (grayscale ones excluded), 128x128</td>
+<td>same split as Task 1</td>
+</tr>
+<tr>
+<td>Augmentation</td>
+<td>horizontal flip (p 0.5) + random resized crop (scale 0.6–1.0), train only; no color jitter</td>
+<td>color jitter would change the target</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>Adam, lr 3e-4 (decoder), 3e-5 (encoder, only when fine-tuned), no weight decay</td>
+<td>10x smaller encoder lr keeps the Task 1 features</td>
+</tr>
+<tr>
+<td>Schedule</td>
+<td>cosine from lr to 0 over the epochs</td>
+<td>large steps first, fine steps at the end</td>
+</tr>
+<tr>
+<td>Epochs, batch</td>
+<td>30, 64</td>
+<td>the baseline's validation loss flattens after ~22 epochs</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>mixed (float16) on the GPU; Lab conversion always float32</td>
+<td>~2x faster on a T4</td>
+</tr>
+<tr>
+<td>Checkpoints</td>
+<td><code>last.pt</code> every epoch (for <code>--resume</code>), <code>best.pt</code> = lowest validation loss</td>
+<td>Colab can disconnect</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>42 (<code>seed_everything</code>)</td>
+<td>reproducible; smoke numbers identical on CPU and GPU</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>free Colab T4; ~20 s/epoch for the baseline</td>
+<td>Spec 3.2 compute constraint</td>
+</tr>
+<tr>
+<td>Test split</td>
+<td>never loaded during training (the code refuses it)</td>
+<td>team plan, section 7</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Experiment tracking</h3>
+<p>All runs are logged with MLflow (experiment <code>cub200-colorization</code>, see <code>DECISIONS.md</code>) through the project's
+tracker (<code>src/tracking</code>). Run names follow <code>colorization/m2/&lt;description&gt;</code>. Every run logs:
+- the full config, git commit, encoder checkpoint SHA-256 (<code>c9f97ff0...</code> for the scratch ResNet) and <code>splits.csv</code> SHA-256
+- input size, seed, batch size, parameter counts and the run folder on Drive
+- per-epoch train loss, validation loss, PSNR, SSIM, MAE and colorfulness
+- the best epoch's metrics, plus <code>config.yaml</code>, <code>history.csv</code>, <code>curves.png</code> and the validation figures
+Tags: <code>baseline</code>, <code>experiment</code>, <code>final</code>, <code>smoke-test</code>, plus <code>benchmark=zhang</code>.</p>
+<p><strong>Screenshots</strong> (<code>docs/report/figures/colorization_m2/</code>, taken on 2026-12-08 with <code>mlflow ui</code> from the MLflow logs
+saved on Drive and on Kaggle):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mlflow_runs.png</code></td>
+<td>every training run with its <code>type</code> tag, best validation PSNR and colorfulness</td>
+</tr>
+<tr>
+<td><code>mlflow_params_diff_1.png</code>, <code>_2.png</code></td>
+<td>MLflow's "show diff only" comparison of the 4 runs: exactly one setting differs from the baseline in each experiment, the encoder fingerprint (<code>c9f97ff0...</code> vs torchvision ResNet-50) and the code version (<code>f2e4115</code> for the baseline, <code>822ab0a</code> for the experiments)</td>
+</tr>
+<tr>
+<td><code>mlflow_metrics.png</code></td>
+<td>best epoch and best validation metrics of the 4 runs</td>
+</tr>
+<tr>
+<td><code>mlflow_val_psnr_curves.png</code></td>
+<td>validation PSNR per epoch of the 4 runs on one chart</td>
+</tr>
+<tr>
+<td><code>mlflow_test_runs.png</code></td>
+<td>the 3 test runs: ours (<code>type=final</code>) and Zhang's two (<code>benchmark=zhang</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Each run selects its best epoch by validation <strong>loss</strong> (<code>select_by: val_loss</code>), not by PSNR, so the best epoch is
+not always the epoch with the highest PSNR. Example: the perceptual run has its best loss at epoch 28 (24.12 dB),
+but its highest PSNR is at epoch 27 (24.14 dB). Training time per epoch on a T4: ~20 s for the frozen runs,
+~24 s fine-tuned, ~37 s with the perceptual loss (VGG runs in float32).</p>
+<h3>4. Experiments (validation, best epoch of each run)</h3>
+<p>Source: <code>outputs/colorization/figures/m2_comparison/comparison_validation.md</code> (notebook section 9).
+Each experiment changes ONE setting compared with the baseline.</p>
+<table>
+<thead>
+<tr>
+<th>Run (MLflow name)</th>
+<th>Change vs baseline</th>
+<th style="text-align: right;">PSNR ↑</th>
+<th style="text-align: right;">SSIM ↑</th>
+<th style="text-align: right;">MAE ↓ (x255)</th>
+<th style="text-align: right;">Colorfulness (real 38.0)</th>
+<th style="text-align: right;">Best epoch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grayscale lower bound (Member 1)</td>
+<td>ab = 0</td>
+<td style="text-align: right;">22.67</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">14.9</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td><code>colorization/m2/unet-l1-frozen</code> (baseline)</td>
+<td>-</td>
+<td style="text-align: right;">23.93</td>
+<td style="text-align: right;">0.924</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">19.5</td>
+<td style="text-align: right;">28 / 30</td>
+</tr>
+<tr>
+<td><code>colorization/m2/unet-l1-finetuned</code> (<strong>final</strong>)</td>
+<td>encoder fine-tuned</td>
+<td style="text-align: right;">24.06</td>
+<td style="text-align: right;">0.926</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">18.8</td>
+<td style="text-align: right;">25 / 30</td>
+</tr>
+<tr>
+<td><code>colorization/m2/unet-l1-perceptual-frozen</code></td>
+<td>L1 + perceptual</td>
+<td style="text-align: right;">24.12</td>
+<td style="text-align: right;">0.930</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">16.9</td>
+<td style="text-align: right;">28 / 30</td>
+</tr>
+<tr>
+<td><code>colorization/m2/unet-l1-resnet50-frozen</code> (pretrained comparison)</td>
+<td>ImageNet ResNet-50</td>
+<td style="text-align: right;">24.47</td>
+<td style="text-align: right;">0.927</td>
+<td style="text-align: right;">11.4</td>
+<td style="text-align: right;">21.3</td>
+<td style="text-align: right;">19 / 30</td>
+</tr>
+</tbody>
+</table>
+<p>Figures: <code>comparison_validation.png</code> (bars), <code>comparison_curves_validation.png</code> (all runs per epoch),
+<code>curves_&lt;run&gt;.png</code> (train vs validation curves per run), <code>figures/&lt;run&gt;/triplets_validation.png</code>.</p>
+<p><strong>Baseline findings (6 Dec):</strong>
+- <strong>Fidelity:</strong> it beats the grayscale bound on PSNR (+1.26 dB) and MAE (12.3 vs 14.9 on 0–255). SSIM is
+  about equal, because SSIM mostly measures structure, which the gray image already has.
+- <strong>Dull colors:</strong> colorfulness is about half of the real photos' (19.5 vs 38.0). Backgrounds get plausible
+  colors (green leaves, blue sky, brown wood); bright bird colors are lost (yellow warblers, the orange Hooded
+  Oriole, the Cliff Swallow's orange throat).
+- <strong>Why:</strong> this is the expected L1 behavior. Several colors are possible for one gray value, and the safest
+  prediction is a brownish average (handoff, section 6: the average color of the data is brownish).
+- <strong>Healthy training:</strong> validation loss flattens after ~22 epochs, and the train/validation gap is small
+  (0.077 vs 0.081), so there is no overfitting.</p>
+<p><strong>Experiment findings (8 Dec; validation, best epoch of each run, one seed each):</strong>
+- <strong>Exp. 1, fine-tuning the encoder: a small gain.</strong>
+  - <strong>Question:</strong> does adapting the Task 1 encoder (trained to tell species apart) to colorization help?
+  - <strong>Result:</strong> +0.13 dB PSNR and slightly lower MAE (12.2 vs 12.3), with slightly lower colorfulness
+    (18.8 vs 19.5). Its validation curve is noisier in the first epochs, because the encoder's features change too.
+  - <strong>Why:</strong> the features were learned for classification. Letting them adapt helps a little, but 5,088
+    training images limit how much they can learn about color.
+- <strong>Exp. 2, ImageNet ResNet-50 (pretrained comparison): the best PSNR, MAE and colorfulness.</strong>
+  - <strong>Result:</strong> 24.47 dB, MAE 11.4, and the most colorful (21.3). Its SSIM (0.927) is second to the perceptual
+    run's (0.930). It reaches 23.9 dB after 2 epochs, a level our encoder needs ~15 epochs for.
+  - <strong>Why:</strong> features learned from 1.3M varied photos carry more knowledge of what color objects usually are.
+    This shows our scratch encoder, trained on 5,088 bird images, is the main bottleneck.
+  - <strong>Not eligible as the final model:</strong> it is the pretrained comparison (team plan, section 7).
+- <strong>Exp. 3, L1 + perceptual loss: better fidelity, but duller colors. What didn't work.</strong>
+  - <strong>Question:</strong> does a loss that compares what a network "sees" give more vivid colors?
+  - <strong>Result:</strong> the best PSNR (24.12) and SSIM (0.930) of our encoder's runs. Its SSIM is the only one of
+    our encoder's runs clearly above the gray image's (0.9255): the fine-tuned run (0.9257) is level with it and the
+    frozen baseline (0.9241) is below. But colorfulness went <strong>down</strong> from 19.5 to 16.9: the opposite of the hope.
+  - <strong>Why (our reading):</strong> early VGG layers mostly respond to edges and textures. The prediction already gets
+    those right, because L is given. The extra term therefore rewards matching structure, which SSIM measures,
+    not vivid colors.
+  - <strong>What to try next:</strong> a loss aimed at rare colors, i.e. class rebalancing over color bins (Zhang et al.) or
+    an adversarial (PatchGAN) term.
+- <strong>Noise:</strong> the runs on our encoder differ by 0.06–0.19 dB. A single run's validation PSNR moves by about
+  ±0.1 dB from epoch to epoch, so these differences are close to noise. Repeat runs with other seeds would be
+  needed to call them significant.</p>
+<h3>5. Benchmark: Zhang et al. (test split)</h3>
+<p>Source: <code>outputs/colorization/benchmark/benchmark_test.md</code> (notebook section 10).</p>
+<p><strong>Method:</strong>
+- <strong>Models:</strong> Zhang et al.'s pretrained ECCV16 and SIGGRAPH17 colorizers, from their repository at commit
+  <code>4f6009ed</code> (BSD-2 license), run by us on <strong>our</strong> 5,790 test images.
+- <strong>Same split, same metrics:</strong> every model gets the same L channel, its ab is combined with that same L, and it
+  is scored with the same metrics (RGB in [0,1] after <code>lab_to_rgb</code>, mean per image).
+- <strong>One difference:</strong> their networks expect 256x256, so L is upsampled 128 → 256 (bicubic) for them and their ab
+  is resized back to 128 (bilinear). This is stated next to their scores.
+- <strong>SIGGRAPH17:</strong> used without user hints, i.e. fully automatic.</p>
+<p>Test split, 5,790 images, 2026-12-08 (MLflow runs <code>colorization/m2/unet-l1-finetuned-test</code>,
+<code>colorization/m2/zhang-eccv16-test</code>, <code>colorization/m2/zhang-siggraph17-test</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Trained on</th>
+<th style="text-align: right;">Parameters</th>
+<th>Input</th>
+<th style="text-align: right;">PSNR ↑</th>
+<th style="text-align: right;">SSIM ↑</th>
+<th style="text-align: right;">MAE ↓ (x255)</th>
+<th style="text-align: right;">Colorfulness (real 37.9)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grayscale lower bound</td>
+<td>-</td>
+<td style="text-align: right;">0</td>
+<td>128</td>
+<td style="text-align: right;">22.68</td>
+<td style="text-align: right;">0.9238</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td><strong>ours: <code>unet-l1-finetuned</code></strong></td>
+<td>CUB train (5,088 images)</td>
+<td style="text-align: right;">14.2 M</td>
+<td>128</td>
+<td style="text-align: right;"><strong>23.92</strong></td>
+<td style="text-align: right;">0.9236</td>
+<td style="text-align: right;"><strong>12.2</strong></td>
+<td style="text-align: right;">19.3</td>
+</tr>
+<tr>
+<td>Zhang ECCV16</td>
+<td>ImageNet (1.3M images)</td>
+<td style="text-align: right;">32.2 M</td>
+<td>128 → 256</td>
+<td style="text-align: right;">22.00</td>
+<td style="text-align: right;">0.9152</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;"><strong>38.1</strong></td>
+</tr>
+<tr>
+<td>Zhang SIGGRAPH17 (no hints)</td>
+<td>ImageNet (1.3M images)</td>
+<td style="text-align: right;">34.2 M</td>
+<td>128 → 256</td>
+<td style="text-align: right;">23.73</td>
+<td style="text-align: right;"><strong>0.9248</strong></td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">27.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the table:</strong>
+- <strong>Ours has the best PSNR and MAE</strong>, though SIGGRAPH17 is close (−0.19 dB). SSIM is about equal for every model
+  except ECCV16.
+- <strong>Ours does not beat the gray image on SSIM</strong> (0.9236 against 0.9238). The gain over the lower bound is in PSNR
+  (+1.23 dB), MAE and colorfulness. Image by image, our PSNR is higher on 73% of the test images and lower on 27%.
+- <strong>Ours is the least colorful model:</strong> about half as colorful as the real photos.
+- <strong>ECCV16 is the most colorful:</strong> as colorful as real photos (38.1 vs 37.9). But it has the worst PSNR, even below
+  the gray image.
+- <strong>SIGGRAPH17 is the best balance:</strong> almost our PSNR, with 40% more colorfulness.
+- <strong>No overfitting to the validation set:</strong> our test PSNR (23.92) is close to our validation PSNR (24.06),
+  so choosing the model on validation did not overfit it.</p>
+<p><strong>Where the differences come from</strong> (scoring lower is acceptable, requirements section 7):
+- <strong>The metrics reward safe colors.</strong> PSNR and MAE punish a wrong vivid color much more than a dull one. A model
+  that predicts dull colors (ours, trained with L1) wins on PSNR. A model that dares to predict vivid colors
+  (ECCV16) loses PSNR even when it is often right: in <code>examples_test.png</code> it gives the Eastern Towhee its orange
+  flank (ours leaves it gray), but it also tints the whole Hooded Merganser scene red. This is the PSNR versus
+  colorfulness trade-off Member 1 measured (per image, PSNR correlates −0.94 with the photo's colorfulness).
+- <strong>Loss and output:</strong> ECCV16 classifies each pixel into 313 color bins and was trained with class rebalancing,
+  which favors rare, vivid colors (its code: softmax over 313 bins, then a 1x1 conv to ab). SIGGRAPH17's
+  automatic output is a regression (its code: <code>out_reg</code>, a tanh). Ours is a regression trained with L1.
+- <strong>Training data:</strong> they saw ~250x more images, of all kinds of scenes. We saw only birds, but the same kind of
+  bird photos as the test set. That helps our PSNR on CUB and would hurt us on other photos.
+- <strong>Resolution:</strong> their networks run at 256 on our upsampled 128 images, not on real 256 photos. This may cost
+  them some detail, and it is the one way their input differs from ours.</p>
+<p><strong>What the examples show</strong> (<code>examples_test.png</code>, 6 test images picked with seed 42):
+- <strong>ECCV16 commits to vivid colors</strong>, which is often right: the Eastern Towhee's orange flank, the
+  Red-breasted Merganser's brown head and blue water, green foliage, a yellow-green Orange-crowned Warbler.
+  Sometimes it is wrong: the Hooded Merganser's water turns red, and the White-throated Sparrow gets a yellow cast.
+- <strong>Ours stays beige or olive everywhere</strong>, so it is never badly wrong but misses every bright bird color.
+- <strong>SIGGRAPH17 is in between:</strong> green foliage and blue water, but mostly brownish birds.</p>
+<p><strong>Process note (the test split was scored three times, always for the same final model):</strong>
+1. <strong>Colab, 8 Dec:</strong> the first attempt ran out of GPU memory in SIGGRAPH17, after scoring ours and ECCV16.
+   Zhang's networks are now evaluated in chunks of 8 images (commit 5d0f8c4).
+2. <strong>Colab, 8 Dec:</strong> the second attempt completed, but the session was disconnected before the results were
+   copied to Drive, so the files were lost (the numbers had been recorded).
+3. <strong>Kaggle, 8 Dec:</strong> the evaluation was repeated with <code>--again</code> to recreate the files (commit 94797ac; T4 GPU;
+   the same <code>best.pt</code>, copied from Drive). Every score was identical to 4 decimals (ours 23.9156 dB, ECCV16
+   22.0012, SIGGRAPH17 23.7269). The evaluation is reproducible on a different machine.
+- <strong>Why this is allowed:</strong> the model and the images never changed, and nothing was chosen from the test scores,
+  so the test set was not used for selection.
+- <strong>MLflow:</strong> the runs of attempts 1–2 were lost with the Colab session. Attempt 3's runs are in the log saved
+  from Kaggle (<code>colorization/m2/*-test</code>).</p>
+<p>Figures: <code>comparison_test.png</code> (bars), <code>examples_test.png</code> (fixed-seed test images: gray | ours | ECCV16 |
+SIGGRAPH17 | ground truth).</p>
+<h3>6. Final selection</h3>
+<p><strong>Final model: <code>colorization/m2/unet-l1-finetuned</code></strong> (scratch ResNet encoder fine-tuned at lr 3e-5, L1 loss,
+best epoch 25 of 30). Recorded in <code>DECISIONS.md</code> on 2026-12-08.
+- <strong>Rule:</strong> among the main-encoder runs (the ResNet-50 run excluded), the highest validation PSNR; if two are within
+  0.1 dB, the more colorful one.
+- <strong>When it was set:</strong> the draft of 2026-12-06 (commit 822ab0a, before the experiments ran) gave this wording as an
+  example ("for example, ..."). It was recorded as the rule on 2026-12-08, when the validation results were known
+  (commit f4befde). The tie-break decided the choice: by PSNR alone, the perceptual run would have won.
+- <strong>Applied:</strong> the perceptual run (24.12 dB, colorfulness 16.9) and the fine-tuned run (24.06 dB, 18.8) are
+  0.06 dB apart, within the epoch-to-epoch noise, so the more colorful fine-tuned run is chosen.
+  - It keeps the simpler L1 loss.
+  - It loses less color than the perceptual run.
+- <strong>Test:</strong> of our runs, only this one was scored on the test split. It was scored three times, with identical
+  results and no choice made from them (process note, section 5). Its scores are in the benchmark table (section 5).
+- <strong>Deliverable:</strong> <code>outputs/colorization/final/unet-l1-finetuned/best.pt</code> in the repo (Git LFS; epoch 25, validation
+  PSNR 24.06 dB, the same numbers as the table in section 4).</p>
+<h3>9. References (Member 2's part; verify each before submission, team plan section 7)</h3>
+<ul>
+<li>O. Ronneberger, P. Fischer, T. Brox. "U-Net: Convolutional Networks for Biomedical Image Segmentation." MICCAI 2015.</li>
+<li>R. Zhang, P. Isola, A. A. Efros. "Colorful Image Colorization." ECCV 2016. arXiv:1603.08511.</li>
+<li>R. Zhang, J.-Y. Zhu, P. Isola, X. Geng, A. S. Lin, T. Yu, A. A. Efros. "Real-Time User-Guided Image
+  Colorization with Learned Deep Priors." ACM Transactions on Graphics (SIGGRAPH 2017). <strong>Check the volume and
+  issue:</strong> the repository README's BibTeX says vol. 9, no. 4, which does not look like TOG's numbering for 2017.</li>
+<li>Code and weights: https://github.com/richzhang/colorization (commit 4f6009ed, BSD-2-Clause).</li>
+<li>J. Johnson, A. Alahi, L. Fei-Fei. "Perceptual Losses for Real-Time Style Transfer and Super-Resolution." ECCV 2016.</li>
+<li>K. Simonyan, A. Zisserman. "Very Deep Convolutional Networks for Large-Scale Image Recognition." ICLR 2015 (VGG-16).</li>
+<li>K. He, X. Zhang, S. Ren, J. Sun. "Deep Residual Learning for Image Recognition." CVPR 2016 (ResNet-50).</li>
+</ul>
+<h2>5. Task 2.2 captioning: data, evaluation and benchmark</h2>
+<p><em>Member 3, captioning data and evaluation. Source: <code>docs/report/captioning_data.md</code>.</em></p>
+<p>Report sections owned by Member 3 (team plan, section 1). Every number below comes from a committed file, named next to it.
+Code: <code>src/data/caption_*.py</code>, <code>src/evaluation/caption_*.py</code>, <code>src/visualization/caption_*.py</code>. Tests: <code>tests/test_caption*.py</code>.</p>
+<h3>1. Data</h3>
+<h4>1.1 From descriptions to captions</h4>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split</td>
+<td>Images come only from <code>outputs/eda/splits.csv</code> (SHA-256 <code>c16c89bc…</code>): 5,092 train · 899 validation · 5,794 test.</td>
+<td>The same split as Task 1 and colorization, with the 2 removed training duplicates still removed. The split is <strong>by image</strong>, so no caption of a test image is ever seen in training.</td>
+</tr>
+<tr>
+<td>One caption per row</td>
+<td>Each <code>description</code> is split on new lines with Task 1.1's <code>split_description</code>. Blank lines are dropped.</td>
+<td>Every image has exactly <strong>10</strong> captions: 117,850 in total, Task 1.1's 117,880 minus the 3 removed images (<code>outputs/captioning/eda/findings.md</code>).</td>
+</tr>
+<tr>
+<td>Cleaning</td>
+<td>Train and validation captions go through Task 1.1's <code>_clean_caption</code>: 6 reviewed typo fixes, adjacent repeated words, grey → gray. <strong>Test captions stay raw.</strong></td>
+<td>The same text as Task 1.1's <code>clean_captions.csv</code>, with no second cleaning (team plan section 2). The references we are scored against are never edited. Changed: 8,223 train and 1,523 validation captions; 0 test captions.</td>
+</tr>
+<tr>
+<td>Grayscale photos</td>
+<td>The 8 grayscale images are <strong>kept</strong>.</td>
+<td>Unlike colorization, their captions are still correct, and the encoder sees them as RGB, exactly as in Task 1.</td>
+</tr>
+</tbody>
+</table>
+<p>The caption table is rebuilt from the Hugging Face <code>description</code> column without decoding images (<code>src/data/caption_source.py</code>).
+- When Task 1.1's <code>clean_captions.csv</code> exists, <code>check_against_task1</code> compares the two and fails if any caption differs.</p>
+<h4>1.2 Tokenization and vocabulary (<code>outputs/captioning/vocab.json</code>)</h4>
+<p><img alt="" src="figures/outputs__captioning__eda__vocab_coverage.png" /></p>
+<ul>
+<li><strong>Tokenizer:</strong> lowercase, then keep words made of letters (an inner apostrophe is kept: <code>bird's</code>). Punctuation and digits are dropped.</li>
+<li>It is the regex Task 1.1's EDA used to count words, so EDA statistics and the model see the same tokens.</li>
+<li>The replacement character <code>�</code> (56 captions) can never become a token.</li>
+<li><strong>Built from the train captions only</strong> (50,920 captions, 777,988 words, 3,771 word types), so validation and test words cannot influence the model.</li>
+<li><strong><code>min_freq</code> = 5 → 1,155 tokens</strong> (with <code>&lt;pad&gt;</code>, <code>&lt;start&gt;</code>, <code>&lt;end&gt;</code>, <code>&lt;unk&gt;</code> = 0, 1, 2, 3).</li>
+<li>It covers <strong>99.49%</strong> of train word occurrences, and 6.4% of train captions contain at least one <code>&lt;unk&gt;</code>.</li>
+<li>1,736 word types occur only once. Keeping every word (min_freq 1) would triple the output layer (3,775 tokens) to cover the last 0.51%. Those are mostly typos and one-off words (<code>minuscule</code>, <code>creating</code>) with too few examples to learn.</li>
+<li>The curve flattens after 5: min_freq 10 would remove another 343 tokens but put <code>&lt;unk&gt;</code> in 9.5% of captions (<code>outputs/captioning/eda/cutoff_table.csv</code>).</li>
+<li><strong>Coverage outside train:</strong></li>
+<li>validation 99.43% of tokens;</li>
+<li>test 99.39% after the metric normalization (grey → gray). On raw test it is 98.26%, because 8,915 raw test references spell "grey".</li>
+</ul>
+<p>The remaining unknown test words are mostly Task 1.1's known typos (<code>bil</code>, <code>supercillary</code>, <code>beek</code>).</p>
+<h4>1.3 Maximum length</h4>
+<p><img alt="" src="figures/outputs__captioning__eda__caption_lengths.png" /></p>
+<ul>
+<li><strong>Train captions are 15.3 words on average</strong> (median 14, range 1–66), and 90/95/99% are at most 21/24/32 words.</li>
+<li>Very few captions are shorter than 10 words, and there is a sharp peak at 12. This suggests the annotators were asked for a minimum length.</li>
+<li><strong><code>max_len</code> = 26</strong> = the 95th percentile (24 words) + <code>&lt;start&gt;</code> + <code>&lt;end&gt;</code>.</li>
+<li>5.0% of train captions are cut. <code>&lt;end&gt;</code> is always kept, so the model still learns to stop.</li>
+<li>A longer limit would mostly add padding for the other 95%.</li>
+</ul>
+<h4>1.4 Visual features (frozen encoder, cached)</h4>
+<ul>
+<li><strong>Encoder:</strong> the Task 1 scratch ResNet (<code>outputs/baseline/best.pth</code>, SHA-256 <code>c9f97ff0…</code>, epoch 91) without its pooling and classifier.</li>
+<li>The features are the <strong>last feature map before global pooling</strong>, 512 × 8 × 8 at 128 × 128. That is 64 spatial positions for attention.</li>
+<li>The requirements expected 4 × 4. The real grid is 8 × 8 because the stem has stride 2 and only 3 later stages halve the resolution: 128 / 16 = 8.</li>
+<li><strong>Preprocessing:</strong> exactly the encoder's Task 1 evaluation pipeline (<code>get_encoder_transform</code>): short side 144 → center crop 144 → center crop 128 → train-split mean/std. A unit test checks it is identical to Task 1's transform.</li>
+<li><strong>Frozen:</strong> no gradients, and BatchNorm is locked in eval mode. A weight fingerprint (SHA-256 of all weights) is identical before and after extraction. A unit test runs an optimizer step that includes the encoder and checks nothing changes.</li>
+<li><strong>Cached once to disk</strong> (float16, <code>features/&lt;encoder_hash&gt;_&lt;size&gt;/{split}.pt</code>). Since the encoder is frozen, its output never changes, so running it every epoch would only waste GPU time.</li>
+<li><strong>Check before use:</strong> the encoder's own Task 1 head (average pool + fc) applied to the cached features gives (<code>features_report.json</code>):</li>
+<li>validation 53.39%, exactly the checkpoint's stored <code>best_val_accuracy</code>;</li>
+<li>test 56.02%, 3,246 of 5,794 correct.</li>
+</ul>
+<p>This equals Task 1's float32 result for this checkpoint (<code>docs/report/bug_postmortem.md</code>: stride 2, mixed precision off, 3,246 correct). The reported 56.04% (3,247) used mixed precision. A float32 re-extraction gives the same 3,246, so float16 storage changes no prediction. The extractor refuses features that miss 56.04% by more than 0.1 points (<code>encoder.accuracy_tolerance: 0.001</code> in <code>configs/caption_data.yaml</code>; about 6 of 5,794 images) and writes the measured value to <code>features_report.json</code> either way: this is the guard against the Milestone 1 stride bug.
+- <strong>No augmentation:</strong> a cached feature corresponds to one fixed view of the image. Random crops would need the encoder in every epoch, which is exactly what caching avoids.
+- <strong>Comparison features, cached and checked.</strong> Two more sets of features are cached on Drive, so that only the decoder has to be retrained to compare encoders (team plan: Member 4's experiments):
+  - the scratch ResNet at 224 (512 × 14 × 14, <code>c9f97ff032a5_224</code>). The encoder was trained at 128, so at 224 objects appear at a scale it never saw. Checked through its own Task 1 head: validation 35.71% and test 35.61%, against 53.39% and 56.02% at 128. The 14 × 14 grid is finer, but the features are much weaker;
+  - the ImageNet ResNet-50 at 224 (2048 × 7 × 7, <code>resnet50-11ad3fa6_224</code>), labelled <strong>pretrained comparison only</strong>. It has no CUB head, so there is no accuracy check; the extraction checks that its weights did not change.</p>
+<p><strong>Both give better captions</strong> with Member 4's attention decoder (validation CIDEr, beam 3): 0.714 at 128, 0.734 at 224 and 0.774 with ResNet-50. One run each; details in <code>docs/report/captioning_models_experiments.md</code>, section 5.</p>
+<h4>1.5 Training pairs</h4>
+<p><code>CaptionDataset</code> offers 3 modes:
+- <code>all_pairs</code>: each of the 10 captions is its own example, 50,920 per epoch;
+- <code>sample_one</code>: one random caption per image per epoch;
+- <code>images</code>: features only, for generation.</p>
+<p>The trade-off between the two training modes:
+- <strong><code>all_pairs</code></strong> sees every phrasing of every image in each epoch (50,920 examples), so the decoder learns the full variety of the references. An epoch costs 10× more. Images with many near-identical template captions count 10 times, which may push the decoder further toward the templates (section 2.3).
+- <strong><code>sample_one</code></strong> is 10× cheaper per epoch (5,092 examples), and every image counts once. Each caption is seen only about once every 10 epochs, so it needs more epochs to see the same text, and epoch-to-epoch losses are noisier.</p>
+<p>Both see the same data in expectation. <strong>The final choice is Member 4's</strong>, made on validation together with the number of epochs.</p>
+<h3>2. Evaluation</h3>
+<h4>2.1 Protocol</h4>
+<ul>
+<li><strong>One caption per image</strong>, scored against <strong>all 10 references</strong> of that image, with pycocoevalcap (the COCO caption evaluation code).</li>
+<li><strong>One normalization for every system:</strong> lowercase, the vocabulary tokenizer, grey → gray. It applies to the predictions and the references of our models and of BLIP alike.</li>
+<li>Without grey → gray, a model trained on cleaned captions (always "gray") would be penalized against raw test references that say "grey". That would measure spelling, not captioning.</li>
+<li><strong>Splits:</strong> model selection on validation. The test split is used once per final model (<code>src/evaluation/caption_evaluate.py</code> refuses it without <code>--final</code>).</li>
+<li><strong>Tracking:</strong> every scored run (baselines, BLIP and our decoders) is logged through the shared tracker (<code>src/tracking</code>) to the MLflow experiment <strong><code>cub200-captioning</code></strong>, named like <code>cub200-classification</code> and <code>cub200-colorization</code> (<code>DECISIONS.md</code>).</li>
+</ul>
+<h4>2.2 The metrics (all higher is better)</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it is</th>
+<th>What it measures</th>
+<th>Weakness on CUB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLEU-1…4</td>
+<td>Clipped n-gram <strong>precision</strong> against the references (geometric mean over 1…n-grams) × brevity penalty. Corpus-level.</td>
+<td>Right words (BLEU-1) and right short phrases (BLEU-4).</td>
+<td>Rewards stock phrases; see 2.3.</td>
+</tr>
+<tr>
+<td>ROUGE-L</td>
+<td>F-score (β = 1.2) of the <strong>longest common subsequence</strong>: precision and recall, each the maximum over the references.</td>
+<td>Word order shared with a reference, gaps allowed. Recall-weighted.</td>
+<td>Long common prefixes such as "this bird has" are cheap matches.</td>
+</tr>
+<tr>
+<td>METEOR</td>
+<td>Word alignment with exact, stem, synonym and paraphrase matches. Harmonic mean weighted to recall, with a fragmentation penalty.</td>
+<td>Meaning-level word overlap: stems, synonyms and paraphrases count as matches, not only identical words.</td>
+<td>Needs Java.</td>
+</tr>
+<tr>
+<td>CIDEr (pycocoevalcap computes CIDEr-D)</td>
+<td>TF-IDF weighted 1…4-gram cosine similarity to each reference, × 10, with clipping and a length penalty (σ = 6). IDF comes from the evaluated split's references.</td>
+<td><strong>Distinctive</strong> content: n-grams most images share get little weight.</td>
+<td>Still rewards templates partly (2.3).</td>
+</tr>
+<tr>
+<td>Diagnostics</td>
+<td>Unique captions, average length, words used, share copied verbatim from train.</td>
+<td>Whether the model says different things for different birds.</td>
+<td>Not a similarity score.</td>
+</tr>
+</tbody>
+</table>
+<h4>2.3 Reference points, and why BLEU alone misleads on CUB</h4>
+<p><code>outputs/captioning/baselines.json</code>, <code>outputs/captioning/runs.csv</code>, <code>outputs/captioning/figures/comparison_validation.png</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Test split (5,794 images)</th>
+<th style="text-align: right;">BLEU-1</th>
+<th style="text-align: right;">BLEU-4</th>
+<th style="text-align: right;">ROUGE-L</th>
+<th style="text-align: right;">METEOR</th>
+<th style="text-align: right;">CIDEr</th>
+<th style="text-align: right;">Unique captions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constant: "this bird has wings that are brown and has a white belly" for every image</td>
+<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">1 caption</td>
+</tr>
+<tr>
+<td>Human: caption 1 vs the other 9 of the same image</td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.484</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">99.2%</td>
+</tr>
+<tr>
+<td>Nearest train image: caption 1 of the train image closest in pooled encoder features (cosine)</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.209</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.173</td>
+<td style="text-align: right;">52.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Validation gives the same picture within ±0.01: constant 0.569 BLEU-4 / 0.393 CIDEr, human 0.239 / 0.234, nearest 0.204 / 0.171.</p>
+<p><img alt="" src="figures/outputs__captioning__figures__comparison_validation.png" /></p>
+<p><strong>Finding: one fixed sentence scores higher than humans on every metric.</strong> We investigated this before trusting it (team plan section 7). It is a property of the data, not a scoring bug: CUB's captions contain many <strong>template sentences</strong>.
+- 11.3% of train captions occur ten or more times word for word. The constant sentence alone occurs 519 times in train, and 80 times in the validation references.
+- The 4-gram "this bird has wings" is in the references of <strong>62%</strong> of validation images.</p>
+<p>An n-gram metric with 10 references takes the best match over all of them, so a template sentence matches some reference of most images. Human captions describe different parts of each bird, and so overlap less with each other.</p>
+<p>Consequences for how we report captioning:
+1. <strong>BLEU, ROUGE-L and METEOR cannot be read alone.</strong> Every result table shows the constant baseline and the <strong>unique-caption share</strong>. A model that collapses to a few generic sentences can reach a high BLEU while ignoring the image.
+2. <strong>"Human agreement" is not an upper bound on CUB.</strong> It is a reference point for how varied real descriptions are.
+3. <strong>The fair bar for "the model uses the image" is the nearest-train-image baseline.</strong> It uses the frozen encoder alone and no language model. Our decoder should beat it on every metric with a high unique-caption share. The per-image best/worst CIDEr figures (<code>outputs/captioning/figures/&lt;run&gt;/</code>) show where it fails.</p>
+<h3>3. Benchmark: BLIP zero-shot (<code>src/evaluation/caption_benchmark.py</code>)</h3>
+<p><strong>Setup</strong> (<code>outputs/captioning/benchmark/blip-base_test_meta.json</code>):
+- <strong>Model:</strong> <code>Salesforce/blip-image-captioning-base</code>, Hugging Face revision <code>82a37760796d32b1411fe092ab5d4e227313294b</code>, 223,971,644 parameters (counted), transformers 5.27.0. Pretrained on web-scale image–text data; this checkpoint is fine-tuned on COCO captions (model card).
+- <strong>Zero-shot and unconditional:</strong> never trained on CUB, no text prompt.
+- <strong>Decoding:</strong> beam search, 3 beams, at most 30 new tokens; other generation settings at the transformers defaults.
+- <strong>Input:</strong> BLIP's own preprocessing: the full photo converted to RGB, resized to 384 × 384 (bicubic, no crop), BLIP's mean/std. Our models get the 128 × 128 center crop. Each model gets the input it was trained for.
+- <strong>Run:</strong> local CPU, float32, all 5,794 test images (12,097 s).
+- <strong>Scoring:</strong> the same raw test references (10 per image), the same tokenizer and normalization (lowercase, vocabulary tokenizer, grey → gray) and the same metrics as every other system in this report.
+- Predictions: <code>outputs/captioning/benchmark/blip-base_test_predictions.json</code>; per-image scores: <code>outputs/captioning/scores/benchmark__blip-base-zeroshot/</code>.</p>
+<p><strong>Result</strong> (<code>outputs/captioning/runs.csv</code>, row <code>benchmark/blip-base-zeroshot</code>; figures in <code>outputs/captioning/figures/benchmark__blip-base-zeroshot/</code> and <code>comparison_test.png</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Test split (5,794 images)</th>
+<th style="text-align: right;">BLEU-1</th>
+<th style="text-align: right;">BLEU-4</th>
+<th style="text-align: right;">ROUGE-L</th>
+<th style="text-align: right;">METEOR</th>
+<th style="text-align: right;">CIDEr</th>
+<th style="text-align: right;">Unique captions</th>
+<th style="text-align: right;">Avg. words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLIP base, zero-shot, unconditional (rev. <code>82a3776</code>; 384 × 384 full photo; 3 beams, ≤ 30 tokens; CPU float32)</td>
+<td style="text-align: right;">0.432</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.323</td>
+<td style="text-align: right;">0.131</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">25.0%</td>
+<td style="text-align: right;">8.1</td>
+</tr>
+<tr>
+<td>Nearest train image (section 2.3)</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.209</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.173</td>
+<td style="text-align: right;">52.7%</td>
+<td style="text-align: right;">16.2</td>
+</tr>
+<tr>
+<td>Constant caption (section 2.3)</td>
+<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">1 caption</td>
+<td style="text-align: right;">12.0</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="figures/outputs__captioning__figures__comparison_test.png" /></p>
+<p><strong>Diagnostics</strong> (after the metric normalization):
+- 1,449 distinct captions for 5,794 images: <strong>25.0% unique</strong>.
+- The most common caption, "a small bird perched on a branch of a tree", is given for <strong>9.3%</strong> of the images (539).
+- <strong>8.1 words</strong> on average, against <strong>15.3</strong> for the test references (all 57,940; 16.2 for caption 1 alone).
+- <strong>320 distinct words</strong> in total (our train vocabulary has 1,155 tokens). None of its captions is copied word for word from a train caption.</p>
+<p><strong>Why the gap.</strong> BLIP is below every reference point on every metric, for three reasons:
+1. <strong>Short captions.</strong> At about half the reference length, BLEU's brevity penalty cuts every BLEU score, before any n-gram is compared.
+2. <strong>Scene, not plumage.</strong> BLIP describes where the bird is ("perched on a branch", "flying in the sky", "swimming in a body of water"); CUB references describe parts and colors ("yellow belly", "black crown", "white wingbars"). 95% of its captions say "bird", but only 26% name any color. Its shared words carry no information: "bird" and "a" are in the references of 100% of test images and "small" in 81%, so CIDEr's TF-IDF weighting gives them almost no weight. Its scene words are rarely in the references ("branch" 1.3% of images, "perched" 0.7%, "flying" 1.0%, "sky" 0.4%, "water" 3.2%), so they rarely match at all. Hence the very low CIDEr (0.034).
+3. <strong>Never trained on CUB's attribute style.</strong> That is why even the constant CUB-style sentence ("this bird has wings that are brown and has a white belly") scores higher on every metric: it uses CUB's phrasing, which these n-gram metrics reward (section 2.3).</p>
+<p>This measures how well an off-the-shelf COCO captioner matches CUB's description style, not how well it sees birds. It is a lower bound for BLIP, not a ceiling for our models. A fair comparison of vision would need BLIP fine-tuned on CUB captions, which is outside Task 2.2.</p>
+<p><strong>Failure example</strong> (sample 9 of 10 drawn with <code>random.Random(42).sample(sorted(test_image_ids), 10)</code>, not hand-picked):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td><code>Wilson_Warbler_0043_175491.jpg</code> (test)</td>
+</tr>
+<tr>
+<td>BLIP</td>
+<td>"a branch of a tree"</td>
+</tr>
+<tr>
+<td>Reference 1</td>
+<td>"this little bird has a yellow green colored body, a small black tipped bill and a black crown."</td>
+</tr>
+<tr>
+<td>Reference 2</td>
+<td>"this bird has a brown crown, a yellow breast, and a yellow belly."</td>
+</tr>
+<tr>
+<td>Scores</td>
+<td>BLEU-1 0.120, BLEU-4 0.000, METEOR 0.040, CIDEr 0.000</td>
+</tr>
+</tbody>
+</table>
+<p>BLIP does not mention the bird at all: it describes the perch. The references are entirely about plumage colors (yellow body, black crown), which is the information our task asks for.</p>
+<h3>References</h3>
+<ul>
+<li>C. Wah, S. Branson, P. Welinder, P. Perona, S. Belongie. <em>The Caltech-UCSD Birds-200-2011 Dataset.</em> Caltech technical report CNS-TR-2011-001, 2011.</li>
+<li>S. Reed, Z. Akata, H. Lee, B. Schiele. <em>Learning Deep Representations of Fine-Grained Visual Descriptions.</em> CVPR 2016. (The CUB captions.)</li>
+<li>K. Papineni, S. Roukos, T. Ward, W.-J. Zhu. <em>BLEU: a Method for Automatic Evaluation of Machine Translation.</em> ACL 2002.</li>
+<li>C.-Y. Lin. <em>ROUGE: A Package for Automatic Evaluation of Summaries.</em> ACL Workshop 2004.</li>
+<li>S. Banerjee, A. Lavie. <em>METEOR: An Automatic Metric for MT Evaluation with Improved Correlation with Human Judgments.</em> ACL Workshop 2005.</li>
+<li>M. Denkowski, A. Lavie. <em>Meteor Universal: Language Specific Translation Evaluation for Any Target Language.</em> Proceedings of the Ninth Workshop on Statistical Machine Translation (WMT), 2014. (pycocoevalcap runs <code>meteor-1.5.jar</code>, the Meteor 1.5 release this paper describes.)</li>
+<li>R. Vedantam, C. L. Zitnick, D. Parikh. <em>CIDEr: Consensus-based Image Description Evaluation.</em> CVPR 2015.</li>
+<li>J. Li, D. Li, C. Xiong, S. Hoi. <em>BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation.</em> ICML 2022.</li>
+<li>pycocoevalcap (COCO caption evaluation): https://github.com/salaniz/pycocoevalcap</li>
+<li>BLIP checkpoint: https://huggingface.co/Salesforce/blip-image-captioning-base</li>
+</ul>
+<h2>6. Task 2.2 captioning: models, experiments and final selection</h2>
+<p><em>Member 4, captioning model. Source: <code>docs/report/captioning_models_experiments.md</code>.</em></p>
+<blockquote>
+<p><strong>Status: results in.</strong> Every number below comes from one Colab run of
+<code>notebooks/captioning_model_launcher.ipynb</code> at commit <code>29ff4ef</code> (T4 GPU). The source of each number is
+<code>outputs/captioning/runs.csv</code>, the score folders <code>outputs/captioning/scores/caption__m4__*/</code>, and the training
+records <code>outputs/captioning/training/m4/&lt;run&gt;/</code> (history.csv, curves.png, summary.json, config.yaml).
+Tracker: experiment <code>cub200-captioning</code>, run names in the tables.</p>
+</blockquote>
+<p>Data, vocabulary, features and metrics are Member 3's (<code>docs/report/captioning_data.md</code>,
+<code>docs/report/captioning_HANDOFF.md</code>). This section uses them as they are.</p>
+<h3>1. What the decoder receives</h3>
+<ul>
+<li><strong>Image:</strong> the frozen scratch ResNet's last feature map before pooling, cached once by Member 3:
+  512 × 8 × 8 at 128 × 128 (64 grid positions). The encoder is never run during training.</li>
+<li><strong>Words:</strong> <code>vocab.json</code> (1,155 tokens, fingerprint <code>b8c7177984ad</code>), captions as 26 token ids:
+  <code>&lt;start&gt;</code>, up to 24 words, <code>&lt;end&gt;</code>, <code>&lt;pad&gt;</code>.</li>
+<li><strong>Training pairs:</strong> every (image, caption) pair once per epoch: 5,092 images × 10 captions = 50,920.</li>
+</ul>
+<h3>2. Models (<code>src/models/caption_decoder.py</code>)</h3>
+<p>The decoders differ in <strong>how the image context for the next word is formed</strong>. Two things come with that change: the
+attention decoder has 12% more parameters, and its training adds the attention regularizer (section 3). A difference
+in their scores therefore measures attention <em>together with</em> its regularizer, not attention alone.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Both decoders</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projection layer</td>
+<td>per grid position: Linear(512 → 512) + LayerNorm + ReLU → 64 region vectors <em>r₁…r₆₄</em></td>
+</tr>
+<tr>
+<td>Initial state</td>
+<td><em>h₀ = tanh(W_h r̄)</em>, <em>c₀ = tanh(W_c r̄)</em>, with <em>r̄</em> the mean of the 64 regions</td>
+</tr>
+<tr>
+<td>Word embedding</td>
+<td>1,155 × 256 (<code>&lt;pad&gt;</code> row fixed at 0)</td>
+</tr>
+<tr>
+<td>LSTM cell</td>
+<td>input = [word embedding; image context] (256 + 512), hidden 512</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>dropout 0.5, Linear(512 → 1,155)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Decoder</th>
+<th>Image context at step <em>t</em></th>
+<th style="text-align: right;">Trainable parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LSTM baseline</strong> (<code>lstm</code>)</td>
+<td><em>r̄</em>, the same for every word ("Show and Tell" style)</td>
+<td style="text-align: right;">4,302,723</td>
+</tr>
+<tr>
+<td><strong>Attention LSTM</strong> (<code>attention</code>)</td>
+<td><em>β_t Σᵢ α_t,i rᵢ</em>, with <em>α_t = softmax(wᵀ tanh(W_r rᵢ + W_h h_{t−1}))</em> and gate <em>β_t = σ(W_β h_{t−1})</em> (Xu et al., 2015)</td>
+<td style="text-align: right;">4,828,292</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The projection maps any encoder's channel count to 512, so the same decoder runs on ResNet-50's 2,048 channels
+  (5,614,724 parameters: only the projection is larger).</li>
+<li>The gate <em>β</em> lets the model turn the image down for words that do not depend on it ("this", "has").</li>
+</ul>
+<h3>3. Training (<code>src/training/train_caption.py</code>)</h3>
+<ul>
+<li><strong>Teacher forcing:</strong> input <code>caption[:, :-1]</code>, target <code>caption[:, 1:]</code>. Cross-entropy per word, <code>&lt;pad&gt;</code> ignored.</li>
+<li><strong>Attention regularizer</strong> (attention decoder only): <em>λ · meanᵢ (1 − Σ_t α_t,i)²</em>, λ = 1, after Xu et al. (2015,
+  eq. 14). It pushes the model to spread its attention over the whole image during a caption.</li>
+<li><strong>Difference from the paper:</strong> our code averages over the grid positions and the paper sums over them. On the
+    8 × 8 grid, our λ = 1 equals λ = 1/64 in the paper's form.</li>
+<li><strong>Optimizer:</strong> Adam, learning rate 4e-4, batch 128, gradient-norm clipping at 5, mixed precision on the GPU.</li>
+<li><strong>Schedule:</strong> the learning rate is halved when validation CIDEr has not improved for 2 epochs.
+  Training stops at 20 epochs, or after 5 epochs without improvement.</li>
+<li><strong>Validation every epoch</strong> (validation split only; the test split cannot be loaded by the training code):</li>
+<li>the teacher-forced loss on all 8,990 validation captions;</li>
+<li>greedy captions for the 899 validation images, scored with Member 3's metrics (BLEU-1–4, ROUGE-L, CIDEr; no
+    METEOR because it needs Java and about a minute);</li>
+<li>the share of distinct captions, to catch a collapse onto one template sentence.</li>
+<li><strong><code>best.pt</code></strong> = the epoch with the highest validation CIDEr. It is saved with Member 3's
+  <code>save_decoder_checkpoint</code>, so it contains <code>vocab.json</code> and the features' encoder hash, and Member 3's evaluation
+  command reads it without a custom loader.</li>
+<li><strong>Frozen encoder check:</strong> the SHA-256 of the cached training features is compared before and after training.
+  The run stops with an error if they differ. The decoder holds no encoder weights.</li>
+<li><strong>Logged for every run</strong> (shared tracker): the config, git commit, encoder SHA-256, <code>splits.csv</code> SHA-256,
+  vocabulary fingerprint, input size, seed, features folder, per-epoch curves, best epoch, and the run folder on Drive.</li>
+</ul>
+<h3>4. Decoding</h3>
+<ul>
+<li><strong>Greedy:</strong> the most likely word at each step, until <code>&lt;end&gt;</code> or 25 ids.</li>
+<li><strong>Beam search (k):</strong> keeps the <em>k</em> most likely partial captions per image. A caption that has emitted <code>&lt;end&gt;</code> keeps
+  its score and competes with the unfinished ones. Final ranking: total log-probability / length^α, α = 0 (plain
+  log-probability) unless a run says otherwise.</li>
+<li><code>&lt;pad&gt;</code> and <code>&lt;start&gt;</code> can never be generated.</li>
+<li>Unit tests check that beam search with k = 1 equals greedy, that a batch gives the same captions as one image at a
+  time, and that a beam as wide as the search space finds the same caption as trying every caption.</li>
+</ul>
+<h3>5. Experiments</h3>
+<p>The "Changes" column gives each run's difference and the run it is compared with. All are chosen and compared on <strong>validation</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Run (<code>caption/m4/...</code>)</th>
+<th>Config</th>
+<th>Changes</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lstm-baseline</code></td>
+<td><code>caption_lstm.yaml</code></td>
+<td>(baseline)</td>
+<td>the requirement's LSTM baseline</td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td><code>caption_attention.yaml</code></td>
+<td>vs <code>lstm-baseline</code>: attention, with its regularizer (λ = 1)</td>
+<td>the improved decoder</td>
+</tr>
+<tr>
+<td><code>attention-224</code></td>
+<td><code>caption_attention_224.yaml</code></td>
+<td>vs <code>attention</code>: scratch ResNet features at 224 (14 × 14)</td>
+<td>128 vs 224 grid</td>
+</tr>
+<tr>
+<td><code>attention-resnet50</code></td>
+<td><code>caption_attention_resnet50.yaml</code></td>
+<td>vs <code>attention-224</code>: ImageNet ResNet-50 (2048 × 7 × 7)</td>
+<td><strong>pretrained comparison only</strong></td>
+</tr>
+<tr>
+<td>greedy vs beam 3 vs beam 5</td>
+<td>evaluation flag</td>
+<td>decoding only</td>
+<td>decoding comparison</td>
+</tr>
+</tbody>
+</table>
+<h4>Results (validation, 899 images)</h4>
+<p>The constant-caption baseline is in every table (Member 3's rule, <code>DECISIONS.md</code> 2026-12-08). One fixed sentence
+scores BLEU-4 0.569 and CIDEr 0.393 on validation, so BLEU alone cannot show that a model uses the image.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Decoding</th>
+<th style="text-align: right;">BLEU-1</th>
+<th style="text-align: right;">BLEU-4</th>
+<th style="text-align: right;">ROUGE-L</th>
+<th style="text-align: right;">METEOR</th>
+<th style="text-align: right;">CIDEr</th>
+<th style="text-align: right;">Unique</th>
+<th style="text-align: right;">Avg. length</th>
+<th>Tracker run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline/constant</code> (Member 3)</td>
+<td>—</td>
+<td style="text-align: right;">0.876</td>
+<td style="text-align: right;">0.569</td>
+<td style="text-align: right;">0.700</td>
+<td style="text-align: right;">0.337</td>
+<td style="text-align: right;">0.393</td>
+<td style="text-align: right;">0.1%</td>
+<td style="text-align: right;">—</td>
+<td><code>caption/m3/baseline/constant/validation</code></td>
+</tr>
+<tr>
+<td><code>baseline/nearest-train-image</code> (Member 3)</td>
+<td>—</td>
+<td style="text-align: right;">0.707</td>
+<td style="text-align: right;">0.204</td>
+<td style="text-align: right;">0.462</td>
+<td style="text-align: right;">0.251</td>
+<td style="text-align: right;">0.171</td>
+<td style="text-align: right;">88.4%</td>
+<td style="text-align: right;">—</td>
+<td><code>caption/m3/baseline/nearest-train-image/validation</code></td>
+</tr>
+<tr>
+<td><code>baseline/human</code> (Member 3)</td>
+<td>—</td>
+<td style="text-align: right;">0.736</td>
+<td style="text-align: right;">0.239</td>
+<td style="text-align: right;">0.484</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.234</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">16.3</td>
+<td><code>caption/m3/baseline/human/validation</code></td>
+</tr>
+<tr>
+<td><code>lstm-baseline</code></td>
+<td>greedy</td>
+<td style="text-align: right;">0.895</td>
+<td style="text-align: right;">0.505</td>
+<td style="text-align: right;">0.628</td>
+<td style="text-align: right;">0.320</td>
+<td style="text-align: right;">0.471</td>
+<td style="text-align: right;">35.5%</td>
+<td style="text-align: right;">13.3</td>
+<td><code>caption/m4/lstm-baseline-greedy/validation</code></td>
+</tr>
+<tr>
+<td><code>lstm-baseline</code></td>
+<td>beam 3</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;">0.657</td>
+<td style="text-align: right;">0.743</td>
+<td style="text-align: right;">0.386</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/lstm-baseline-beam3/validation</code></td>
+</tr>
+<tr>
+<td><code>lstm-baseline</code></td>
+<td>beam 5</td>
+<td style="text-align: right;">0.919</td>
+<td style="text-align: right;">0.657</td>
+<td style="text-align: right;">0.743</td>
+<td style="text-align: right;">0.387</td>
+<td style="text-align: right;"><strong>0.736</strong></td>
+<td style="text-align: right;">7.1%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/lstm-baseline-beam5/validation</code></td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td>greedy</td>
+<td style="text-align: right;">0.908</td>
+<td style="text-align: right;">0.573</td>
+<td style="text-align: right;">0.668</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">0.519</td>
+<td style="text-align: right;">16.1%</td>
+<td style="text-align: right;">12.6</td>
+<td><code>caption/m4/attention-greedy/validation</code></td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td>beam 3</td>
+<td style="text-align: right;">0.914</td>
+<td style="text-align: right;">0.664</td>
+<td style="text-align: right;">0.742</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">3.8%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/attention-beam3/validation</code></td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td>beam 5</td>
+<td style="text-align: right;">0.914</td>
+<td style="text-align: right;">0.663</td>
+<td style="text-align: right;">0.741</td>
+<td style="text-align: right;">0.385</td>
+<td style="text-align: right;">0.716</td>
+<td style="text-align: right;">3.9%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/attention-beam5/validation</code></td>
+</tr>
+<tr>
+<td><code>attention-224</code></td>
+<td>greedy</td>
+<td style="text-align: right;">0.910</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0.660</td>
+<td style="text-align: right;">0.338</td>
+<td style="text-align: right;">0.535</td>
+<td style="text-align: right;">27.3%</td>
+<td style="text-align: right;">13.4</td>
+<td><code>caption/m4/attention-224-greedy/validation</code></td>
+</tr>
+<tr>
+<td><code>attention-224</code></td>
+<td>beam 3</td>
+<td style="text-align: right;">0.918</td>
+<td style="text-align: right;">0.663</td>
+<td style="text-align: right;">0.744</td>
+<td style="text-align: right;">0.388</td>
+<td style="text-align: right;">0.734</td>
+<td style="text-align: right;">5.2%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/attention-224-beam3/validation</code></td>
+</tr>
+<tr>
+<td><code>attention-resnet50</code> (pretrained comparison)</td>
+<td>greedy</td>
+<td style="text-align: right;">0.907</td>
+<td style="text-align: right;">0.513</td>
+<td style="text-align: right;">0.643</td>
+<td style="text-align: right;">0.331</td>
+<td style="text-align: right;">0.502</td>
+<td style="text-align: right;">43.4%</td>
+<td style="text-align: right;">13.6</td>
+<td><code>caption/m4/attention-resnet50-greedy/validation</code></td>
+</tr>
+<tr>
+<td><code>attention-resnet50</code> (pretrained comparison)</td>
+<td>beam 3</td>
+<td style="text-align: right;">0.921</td>
+<td style="text-align: right;">0.663</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">0.394</td>
+<td style="text-align: right;">0.774</td>
+<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">12.0</td>
+<td><code>caption/m4/attention-resnet50-beam3/validation</code></td>
+</tr>
+</tbody>
+</table>
+<p>Unique = share of distinct captions among the 899. Chart: <code>outputs/captioning/figures/caption__m4__final/comparison_validation.png</code>.</p>
+<p><strong>Training</strong> (<code>outputs/captioning/training/m4/&lt;run&gt;/curves.png</code>; best epoch = highest validation CIDEr of greedy captions):</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">Epochs run</th>
+<th style="text-align: right;">Best epoch</th>
+<th style="text-align: right;">Val. loss at best</th>
+<th style="text-align: right;">Val. CIDEr (greedy) at best</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lstm-baseline</code></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.841</td>
+<td style="text-align: right;">0.470</td>
+</tr>
+<tr>
+<td><code>attention</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.001</td>
+<td style="text-align: right;">0.519</td>
+</tr>
+<tr>
+<td><code>attention-224</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.912</td>
+<td style="text-align: right;">0.535</td>
+</tr>
+<tr>
+<td><code>attention-resnet50</code></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1.861</td>
+<td style="text-align: right;">0.501</td>
+</tr>
+</tbody>
+</table>
+<p>Every run passed the frozen-encoder check (cached features unchanged after training). In epoch 1 every run wrote
+fewer than 6% distinct captions (the trainer warns of a collapse below 10%), in epoch 2 between 7.3% and 10.3%, and
+from epoch 3 on always more than 12.5%.</p>
+<h4>What the results show</h4>
+<ol>
+<li><strong>Every decoder beats the constant caption on CIDEr</strong> (0.47-0.77 against 0.39), so the captions depend on the
+   image. On BLEU-4 the greedy LSTM (0.505) is <em>below</em> the constant caption (0.569): BLEU alone would rank the
+   one-sentence baseline above a model that looks at the image.</li>
+<li><strong>Attention helps with greedy decoding</strong> (CIDEr 0.519 against 0.471), but not with beam search (0.714 against
+   0.734), and it writes fewer distinct captions (16.1% against 35.5% greedy).</li>
+<li><strong>Beam search trades variety for score.</strong> It raises CIDEr by about +0.2 for every decoder, and cuts the distinct
+   captions to 4-10%. The most likely sentences in CUB are the templates ("this bird has wings that are brown and has a
+   white belly"), and beam search finds them. Beam 5 changes almost nothing against beam 3 (±0.003 CIDEr).</li>
+<li><strong>224 features: a worse classifier, slightly better captions.</strong> At 224 the scratch encoder's species accuracy drops
+   from 56.0% to 35.6% (Member 3's check), yet the attention decoder gains CIDEr (greedy 0.535 against 0.519;
+   beam 3 0.734 against 0.714). The 14 × 14 grid gives attention four times more positions; species identity and
+   colour/part description are not the same skill.</li>
+<li><strong>The pretrained ResNet-50 gives the best captions</strong> (beam 3 CIDEr 0.774, and the most variety: 10.1% beam,
+   43.4% greedy). It shows what a stronger encoder would add; it is a comparison only and is excluded from the choice.</li>
+<li><strong>Model scores above human agreement are not "better than humans".</strong> One human caption scored against the other 9
+   gets CIDEr 0.234; the decoders get 0.47-0.77 by writing the short, frequent phrasing that most references share.</li>
+</ol>
+<h4>Attention (<code>outputs/captioning/figures/caption__m4__attention/attention_validation.png</code>)</h4>
+<ul>
+<li><strong>Attention entropy 0.956</strong> on validation (1.0 = uniform over the 8 × 8 grid): averaged over all words, the
+  attention is close to uniform.</li>
+<li>The heatmaps show where it is not: the weight concentrates on the bird's body at the word just before a colour
+  ("a" in "a black crown") and on the wing for "wings" / "brown". Function words ("this", "has", "and") get flat
+  maps, which is what the gate β is for.</li>
+<li>With a near-uniform average, the attention context is close to the mean feature that the LSTM baseline already
+  uses, which is consistent with the small difference between the two decoders.</li>
+<li>The regularizer may contribute. For a caption of a given length, its penalty is smallest when every position gets
+  the same total attention, and uniform weights do exactly that. We did not train without it, so we cannot say how much it matters.</li>
+</ul>
+<h3>6. Final selection rule (written before the runs)</h3>
+<p>Among the <strong>main-encoder</strong> runs (scratch ResNet; the ResNet-50 run is excluded, team plan section 7), and over every
+decoding tried on validation, take the highest <strong>validation CIDEr</strong>. If two are within 0.01 CIDEr, take the one with
+more distinct captions. The test split is scored <strong>once</strong>, for that model and decoding, with
+<code>caption_evaluate --split test --final</code>. The choice is recorded in <code>DECISIONS.md</code>.</p>
+<p>Why CIDEr: it weights each n-gram by how rare it is across the references (TF-IDF), so the template phrases that
+nearly every CUB image shares count for little. It is the metric the constant caption games least, relative to
+humans (<code>docs/report/captioning_data.md</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Final model</th>
+<th>Decoding</th>
+<th style="text-align: right;">Test BLEU-4</th>
+<th style="text-align: right;">Test METEOR</th>
+<th style="text-align: right;">Test CIDEr</th>
+<th style="text-align: right;">Unique</th>
+<th>Tracker run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lstm-baseline</code> (best epoch 11)</td>
+<td>beam 3</td>
+<td style="text-align: right;"><strong>0.669</strong></td>
+<td style="text-align: right;"><strong>0.397</strong></td>
+<td style="text-align: right;"><strong>0.775</strong></td>
+<td style="text-align: right;">1.9%</td>
+<td><code>caption/m4/final/test</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Choice, by the rule.</strong> Without ResNet-50, the highest validation CIDEr is <code>lstm-baseline</code> beam 5 (0.7364).
+Within 0.01 of it: <code>attention-224</code> beam 3 (0.7344) and <code>lstm-baseline</code> beam 3 (0.7342). The most distinct captions
+among the three: <code>lstm-baseline</code> beam 3 (7.23%, against 7.12% and 5.23%). Test scored once, 5,794 images.</p>
+<p><strong>Test, with the reference rows</strong> (all from <code>runs.csv</code>, test split):</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th style="text-align: right;">BLEU-1</th>
+<th style="text-align: right;">BLEU-4</th>
+<th style="text-align: right;">ROUGE-L</th>
+<th style="text-align: right;">METEOR</th>
+<th style="text-align: right;">CIDEr</th>
+<th style="text-align: right;">Unique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline/constant</code></td>
+<td style="text-align: right;">0.874</td>
+<td style="text-align: right;">0.576</td>
+<td style="text-align: right;">0.706</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">0.405</td>
+<td style="text-align: right;">0.02%</td>
+</tr>
+<tr>
+<td><code>baseline/human</code></td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">0.236</td>
+<td style="text-align: right;">0.484</td>
+<td style="text-align: right;">0.271</td>
+<td style="text-align: right;">0.233</td>
+<td style="text-align: right;">99.2%</td>
+</tr>
+<tr>
+<td><code>baseline/nearest-train-image</code></td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">0.209</td>
+<td style="text-align: right;">0.465</td>
+<td style="text-align: right;">0.253</td>
+<td style="text-align: right;">0.173</td>
+<td style="text-align: right;">52.7%</td>
+</tr>
+<tr>
+<td><code>benchmark/blip-base-zeroshot</code> (pretrained)</td>
+<td style="text-align: right;">0.432</td>
+<td style="text-align: right;">0.075</td>
+<td style="text-align: right;">0.323</td>
+<td style="text-align: right;">0.131</td>
+<td style="text-align: right;">0.034</td>
+<td style="text-align: right;">25.0%</td>
+</tr>
+<tr>
+<td><strong><code>caption/m4/final</code></strong> (LSTM, beam 3)</td>
+<td style="text-align: right;"><strong>0.916</strong></td>
+<td style="text-align: right;"><strong>0.669</strong></td>
+<td style="text-align: right;"><strong>0.750</strong></td>
+<td style="text-align: right;"><strong>0.397</strong></td>
+<td style="text-align: right;"><strong>0.775</strong></td>
+<td style="text-align: right;">1.9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the final model writes</strong> (<code>outputs/captioning/scores/caption__m4__final/test_scores.json</code>): 109 distinct
+captions for 5,794 images, 40 distinct words, average 12.0 words; 99.7% of its captions occur word for word among
+the training captions; the most common one, "this bird has wings that are brown and has a white belly" (which is the
+constant baseline's sentence), is written for 25.1% of the images. The model has learned to pick a template and
+fill in the wing and belly colours from the image. That is enough for CIDEr 0.775 against 0.405 for the fixed
+sentence, but it is a narrow description of the bird.</p>
+<h3>References</h3>
+<ul>
+<li>K. Xu et al., "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention", ICML 2015.</li>
+<li>O. Vinyals et al., "Show and Tell: A Neural Image Caption Generator", CVPR 2015.</li>
+<li>A. Vaswani et al., "Attention Is All You Need", NeurIPS 2017 (the Transformer decoder, not tried here; section 7).</li>
+<li>Metrics (BLEU, ROUGE-L, METEOR, CIDEr), BLIP and pycocoevalcap: references in <code>docs/report/captioning_data.md</code>.</li>
+</ul>
+<h2>7. Experiment tracking</h2>
+<p><em>Member 5. Generated from the tracking stores by <code>notebooks/member5_integration_launcher.ipynb</code> on 2026-12-16.</em></p>
+<p>Every run goes through one interface, <code>src/tracking</code> (<code>tracker.log_params / log_metrics / log_artifact</code>), with three
+backends: <code>none</code> (logs nothing; the default for smoke checks), <code>mlflow</code> (a SQLite store, <code>mlflow.db</code>) and <code>wandb</code>. No task
+calls MLflow or W&amp;B directly, so the tracking backend can change without touching the training code. Run names follow
+<code>&lt;task&gt;/&lt;member&gt;/&lt;description&gt;</code> (e.g. <code>colorization/m2/unet-l1-finetuned</code>), and runs are tagged <code>baseline</code>, <code>experiment</code>,
+<code>final</code>, <code>failed</code> or <code>smoke-test</code>. Each run logs its config, git commit, the encoder's and <code>splits.csv</code>'s SHA-256, input size, seed,
+per-epoch curves, its final validation metrics and its checkpoint folder. Experiments: <code>cub200-classification</code>,
+<code>cub200-colorization</code>, <code>cub200-captioning</code> (named after the classification experiment; DECISIONS.md, 2026-12-05 and 2026-12-08).</p>
+<p>Stores read for this report. <code>committed_results</code>: every run of the three tasks, logged from the result files committed in the repo (tag <code>origin=backfilled</code>). <code>live_caption_validation_check</code>: the final caption model scored again on validation during this run (section 8.3):</p>
+<table>
+<thead>
+<tr>
+<th>store</th>
+<th>experiment</th>
+<th>runs</th>
+<th>finished</th>
+<th>types</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>committed_results</td>
+<td>cub200-captioning</td>
+<td>18</td>
+<td>18</td>
+<td>experiment: 10, baseline: 7, final: 1</td>
+</tr>
+<tr>
+<td>committed_results</td>
+<td>cub200-colorization</td>
+<td>10</td>
+<td>10</td>
+<td>baseline: 4, experiment: 4, final: 2</td>
+</tr>
+<tr>
+<td>committed_results</td>
+<td>cub200-classification</td>
+<td>10</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>live_caption_validation_check</td>
+<td>cub200-captioning</td>
+<td>1</td>
+<td>1</td>
+<td>experiment: 1</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="MLflow: cub200-captioning (committed_results)" src="figures/committed_results__cub200-captioning.png" /></p>
+<p><img alt="MLflow: cub200-captioning (live_caption_validation_check)" src="figures/live_caption_validation_check__cub200-captioning.png" /></p>
+<p>Member 2's MLflow screenshots of the colorization runs (2026-12-08):</p>
+<p><img alt="mlflow_metrics" src="figures/colorization_m2__mlflow_metrics.png" /></p>
+<p><img alt="mlflow_params_diff_1" src="figures/colorization_m2__mlflow_params_diff_1.png" /></p>
+<p><img alt="mlflow_params_diff_2" src="figures/colorization_m2__mlflow_params_diff_2.png" /></p>
+<p><img alt="mlflow_runs" src="figures/colorization_m2__mlflow_runs.png" /></p>
+<p><img alt="mlflow_test_runs" src="figures/colorization_m2__mlflow_test_runs.png" /></p>
+<p><img alt="mlflow_val_psnr_curves" src="figures/colorization_m2__mlflow_val_psnr_curves.png" /></p>
+<h2>8. Reproducibility</h2>
+<p><em>Member 5. A fresh Colab session (Tesla T4, Python 3.13.18, torch 2.14.1+cu130) cloned
+<code>main</code> at commit <code>ca03acf Demo: test_data with 12 validation photos as examples (2026-12-16)</code> and ran everything below with <code>notebooks/member5_integration_launcher.ipynb</code> on
+2026-12-16 22:44 UTC. Logs: <code>Final_evaluation/logs/</code>.</em></p>
+<h3>8.1 Shared assets (team plan, section 2)</h3>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what</th>
+<th>fingerprint</th>
+<th>matches_readme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>outputs/baseline/best.pth</td>
+<td>Task 1 encoder, epoch 91 (56.04%)</td>
+<td>c9f97ff032a5cba2f4f6f3ff01bcbe05fb61a3aaf684775695dd13bead291bdf</td>
+<td>True</td>
+</tr>
+<tr>
+<td>outputs/eda/splits.csv</td>
+<td>frozen split (LF or CRLF line endings)</td>
+<td>f655f23974d4a0a422195ba3f621cca9e9e13f819448ab267e789b4394dbef40</td>
+<td>True</td>
+</tr>
+<tr>
+<td>outputs/captioning/vocab.json</td>
+<td>caption vocabulary (1155 tokens, max_len 26)</td>
+<td>b8c7177984ad</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Unit tests and CLI smoke checks</h3>
+<table>
+<thead>
+<tr>
+<th>section</th>
+<th>check</th>
+<th>status</th>
+<th>detail</th>
+<th>seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tests</td>
+<td>unit test suite</td>
+<td>FAIL</td>
+<td>245 tests; FAILED (failures=1, errors=13, skipped=2)</td>
+<td>94.6</td>
+</tr>
+<tr>
+<td>smoke: classification</td>
+<td>predict (EfficientNet-B3, random weights)</td>
+<td>PASS</td>
+<td></td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>smoke: classification</td>
+<td>evaluate (scratch ResNet)</td>
+<td>PASS</td>
+<td></td>
+<td>7.8</td>
+</tr>
+<tr>
+<td>smoke: classification</td>
+<td>evaluate (EfficientNet-B3)</td>
+<td>PASS</td>
+<td></td>
+<td>13.0</td>
+</tr>
+<tr>
+<td>smoke: classification</td>
+<td>train (scratch ResNet)</td>
+<td>PASS</td>
+<td></td>
+<td>9.4</td>
+</tr>
+<tr>
+<td>smoke: classification</td>
+<td>train (ResNet-50)</td>
+<td>PASS</td>
+<td></td>
+<td>16.8</td>
+</tr>
+<tr>
+<td>smoke: colorization</td>
+<td>predict (random weights)</td>
+<td>PASS</td>
+<td></td>
+<td>5.7</td>
+</tr>
+<tr>
+<td>smoke: colorization</td>
+<td>train (U-Net, fine-tuned encoder)</td>
+<td>PASS</td>
+<td></td>
+<td>21.5</td>
+</tr>
+<tr>
+<td>smoke: colorization</td>
+<td>evaluate (test pipeline, 2 batches)</td>
+<td>PASS</td>
+<td></td>
+<td>12.3</td>
+</tr>
+<tr>
+<td>smoke: caption</td>
+<td>train (LSTM, 3 batches)</td>
+<td>PASS</td>
+<td></td>
+<td>11.8</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Numbers reproduced on this machine</h3>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>number</th>
+<th>written</th>
+<th>measured</th>
+<th>source</th>
+<th>ok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>reproduced on this machine</td>
+<td>scratch ResNet encoder, test accuracy</td>
+<td>0.5604</td>
+<td>0.560407</td>
+<td>src.cli evaluate (this run)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>reproduced on this machine</td>
+<td>final caption model, validation bleu4</td>
+<td>0.6571</td>
+<td>0.657078</td>
+<td>src.cli evaluate (this run) vs outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>reproduced on this machine</td>
+<td>final caption model, validation cider</td>
+<td>0.7342</td>
+<td>0.734174</td>
+<td>src.cli evaluate (this run) vs outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>reproduced on this machine</td>
+<td>final caption model, validation meteor</td>
+<td>0.3860</td>
+<td>0.385961</td>
+<td>src.cli evaluate (this run) vs outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>reproduced on this machine</td>
+<td>final caption model, validation unique_ratio</td>
+<td>0.0723</td>
+<td>0.072303</td>
+<td>src.cli evaluate (this run) vs outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<p>The colorization test split was not scored again (it is scored once, for the final model; DECISIONS.md, 2026-12-14).
+Its pipeline is covered by the smoke checks and the demo.</p>
+<h3>8.4 Every number in the results table traced to its committed file</h3>
+<table>
+<thead>
+<tr>
+<th>kind</th>
+<th>number</th>
+<th>written</th>
+<th>measured</th>
+<th>source</th>
+<th>ok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>README vs committed file</td>
+<td>colorization final, test PSNR (dB)</td>
+<td>23.92</td>
+<td>23.91564</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>colorization final, test SSIM</td>
+<td>0.9236</td>
+<td>0.92362</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>colorization final, colorfulness</td>
+<td>19.3</td>
+<td>19.26396</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>real photos, colorfulness</td>
+<td>37.9</td>
+<td>37.88989</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>gray image, test PSNR (dB)</td>
+<td>22.68</td>
+<td>22.68347</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>gray image, test SSIM</td>
+<td>0.9238</td>
+<td>0.92384</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>Zhang SIGGRAPH17, test PSNR (dB)</td>
+<td>23.73</td>
+<td>23.72693</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>Zhang SIGGRAPH17, test SSIM</td>
+<td>0.9248</td>
+<td>0.92477</td>
+<td>outputs/colorization/benchmark/benchmark_test.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>caption final, test BLEU-4</td>
+<td>0.669</td>
+<td>0.66906</td>
+<td>outputs/captioning/scores/caption__m4__final/test_scores.json</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>caption final, test CIDEr</td>
+<td>0.775</td>
+<td>0.775448</td>
+<td>outputs/captioning/scores/caption__m4__final/test_scores.json</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>caption final, distinct captions (%)</td>
+<td>1.9</td>
+<td>1.881256</td>
+<td>outputs/captioning/scores/caption__m4__final/test_scores.json</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>constant caption, test BLEU-4</td>
+<td>0.576</td>
+<td>0.5756</td>
+<td>outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>constant caption, test CIDEr</td>
+<td>0.405</td>
+<td>0.4049</td>
+<td>outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>BLIP zero-shot, test BLEU-4</td>
+<td>0.075</td>
+<td>0.0747</td>
+<td>outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>BLIP zero-shot, test CIDEr</td>
+<td>0.034</td>
+<td>0.0342</td>
+<td>outputs/captioning/runs.csv</td>
+<td>True</td>
+</tr>
+<tr>
+<td>README vs committed file</td>
+<td>EfficientNet-B3, test accuracy (%)</td>
+<td>70.31</td>
+<td>70.314118</td>
+<td>outputs/transfer_learning/efficientnet_b3/evaluation_metrics.json</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h3>8.5 Final checkpoints (committed in the repo)</h3>
+<table>
+<thead>
+<tr>
+<th>task</th>
+<th>run</th>
+<th>bytes</th>
+<th>sha256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>classification</td>
+<td>EfficientNet-B3, frozen backbone (Milestone 1 final)</td>
+<td>44566819</td>
+<td>95a46b1ce69617905e1fdc90063ecb703b96519213cfa5afb5801ba702f24160</td>
+</tr>
+<tr>
+<td>colorization</td>
+<td>colorization/m2/unet-l1-finetuned</td>
+<td>170678833</td>
+<td>fa3d24563e6fa42ef5a93c88c8990f01bbbf56e819199574c6f1463c4cf14520</td>
+</tr>
+<tr>
+<td>caption</td>
+<td>caption/m4/lstm-baseline, beam search k = 3</td>
+<td>17244343</td>
+<td>883d3f155dc73c7fc793f1e15cb53204879a4b5f0d543d877be8113357039aba</td>
+</tr>
+</tbody>
+</table>
+<h3>8.6 How to run it</h3>
+<pre><code class="language-bash">git clone https://github.com/TokaElsaayed/Deep-project.git &amp;&amp; cd Deep-project &amp;&amp; git lfs install &amp;&amp; git lfs pull
+pip install -r requirements.txt
+python -m unittest discover -s tests
+python -m src.cli predict --config configs/cls_efficientnet_b3.yaml --image bird.jpg
+python -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint outputs/colorization/final/unet-l1-finetuned/best.pt --image bird.jpg
+python -m src.cli predict --config configs/caption_lstm.yaml --checkpoint outputs/captioning/final/best.pt --image bird.jpg
+</code></pre>
+<h2>9. Failures and limitations</h2>
+<p><em>Each member's own entries (team plan, section 1).</em></p>
+<h3>Milestone 1: classification</h3>
+<p>See the end of section 2 (<em>Limitations and what was not done</em>).</p>
+<h3>Member 1: Colorization data and evaluation</h3>
+<ul>
+<li><strong>SSIM hardly measures color.</strong> The structure comes from L, which is given: the gray image scores 0.92, and the final
+  model does not beat it on test (0.9236 against 0.9238).</li>
+<li><strong>No metric checks whether a color is right for the species.</strong> Colorfulness only says how much color there is. The
+  Chipping Sparrow's gray image scores 41.9 dB although its red cap is lost.</li>
+<li><strong>The worst scores come from backgrounds:</strong> the 8.5 to 12.3 dB images are mostly birds in green foliage.</li>
+<li><strong>One nearly gray photo is kept</strong> (<code>California_Gull_0012_41272</code>), because the exclusion rule needs R = G = B exactly.</li>
+<li><strong>Low resolution:</strong> 128 × 128, set by the Task 1 encoder.</li>
+<li><strong>The grayscale baseline is not in MLflow.</strong> Its scores are in <code>outputs/colorization/runs.csv</code> and
+  <code>grayscale_baseline.json</code>.</li>
+<li><strong>No best and worst figures for the final model on test.</strong> They exist for validation; the test figures are the
+  fixed-seed examples in <code>outputs/colorization/benchmark/examples_test.png</code>.</li>
+</ul>
+<h3>Member 2: Colorization model</h3>
+<ul>
+<li><strong>Dull colors with L1:</strong> see section 4. The perceptual loss did <strong>not</strong> fix it: colors got duller (16.9 vs 19.5).
+  On test, our final model is the least colorful model in the benchmark (19.3, against 27.5 for SIGGRAPH17 and
+  38.1 for ECCV16).</li>
+<li><strong>No SSIM gain on test:</strong> 0.9236, against 0.9238 for the gray image (section 5).</li>
+<li><strong>PSNR rewards dull predictions:</strong> a gray image already scores 22.7 dB, and our colorful mistakes cost more
+  than gray ones. This is why colorfulness and the figures are reported next to PSNR.</li>
+<li><strong>Ambiguous colors cannot be known from brightness:</strong> the model guessed a blue sky behind the Hooded Oriole
+  (really beige) and a dark background behind the White-crowned Sparrow (really green).</li>
+<li><strong>Small, classification-trained encoder:</strong> our encoder learned from 5,088 images to tell species apart, not
+  to colorize.</li>
+<li>Fine-tuning it helped only a little (+0.13 dB).</li>
+<li>The ImageNet ResNet-50 was clearly better (+0.54 dB vs the baseline, more colorful), so the encoder is the
+    main limit.</li>
+<li><strong>One seed per run:</strong> no repeat runs, so differences of ~0.05 dB between runs are within noise.</li>
+<li><strong>No hyperparameter tuning</strong> (optional in Milestone 2): learning rates and the perceptual weight are
+  reasoned defaults.</li>
+<li><strong>Resolution 128x128:</strong> set by Task 1's encoder. Zhang's models were evaluated off their native 256x256.</li>
+<li><strong>Process:</strong> a <code>--resume</code> after a Colab disconnect starts a new MLflow run (tagged <code>resumed=True</code>) that
+  re-logs the earlier epochs, and the random-number state is not restored.</li>
+</ul>
+<h3>Member 3: Captioning data and evaluation</h3>
+<ul>
+<li><strong>The metrics reward templates</strong> (2.3). We mitigate this with diagnostics and baselines, but no automatic metric here measures whether a caption describes <em>this</em> bird's species-defining features.</li>
+<li><strong>The test references keep Task 1.1's known typos</strong> (<code>bil</code>, <code>supercillary</code>, <code>larsus</code>, <code>beek</code>, <code>whtie</code>, <code>rectices</code>: 208 occurrences). They cost every system equally and were deliberately not corrected, because the test set is never edited.</li>
+<li><strong>Validation references are cleaned while test references are raw.</strong> Validation scores are therefore slightly optimistic relative to test. The baselines show a difference of at most 0.01.</li>
+<li><strong>Human agreement uses 9 references instead of 10</strong>, so it is slightly pessimistic.</li>
+<li><strong>Caption 1 for the nearest-train-image baseline is an arbitrary choice.</strong> Another caption of the same image would give slightly different scores.</li>
+<li><strong>Features are one center crop at 128.</strong> Birds that fill little of the photo are small on the 8 × 8 grid. The 224 comparison tests this, but the encoder's own head loses about 20 points at 224 (test 35.61% vs 56.02%), so a better 224 caption score would be despite weaker features, not because of them.</li>
+</ul>
+<h3>Member 4: Captioning model</h3>
+<ul>
+<li><strong>Template captions.</strong> The final model (beam 3) writes 1.9% distinct captions on test. Greedy decoding gives
+  more variety (35.5% on validation) for a much lower CIDEr. The selection rule, fixed before the runs, takes the
+  CIDEr and so takes beam search; the variety cost is reported next to it rather than hidden.</li>
+<li><strong>Attention barely focuses</strong> (entropy 0.956). The attention decoder did not beat the LSTM baseline under beam
+  search, and stopped early (best epoch 3 of 8).</li>
+<li><strong>Noisy selection signal.</strong> Validation CIDEr of greedy captions jumps by up to 0.14 between epochs while the
+  validation loss falls smoothly (<code>attention-224</code>: 0.393 at epoch 4, 0.535 at epoch 5). Early stopping on it (patience 5)
+  ended the attention run while its validation loss was still improving.</li>
+<li><strong>First Colab run.</strong> The scoring cells stopped on Member 3's comparison chart (at most 8 runs per chart) after
+  each score had been saved. The launcher was fixed (<code>29ff4ef</code>: scores with <code>--no-figures</code>, one chart of chosen
+  runs) and every run was repeated from scratch; the numbers above are from that second run, which reproduced the
+  first one exactly (fixed seed).</li>
+<li><strong>One view per image.</strong> The features are cached from one center crop, so the decoder never sees augmented images.
+  This is the price of a frozen, cached encoder.</li>
+<li><strong>No Transformer decoder.</strong> The requirements suggest comparing an LSTM, an attention LSTM and a small Transformer
+  decoder; only the two LSTM decoders were built. A Transformer cross-attending to the 8 × 8 grid is the next decoder to try.</li>
+<li><strong>Selection without METEOR.</strong> The per-epoch selection uses CIDEr without METEOR. The full scoring, with METEOR,
+  runs once on <code>best.pt</code>.</li>
+<li><strong>Beam search and templates.</strong> Beam search favors high-probability sentences, and in CUB those are the template
+  sentences. We therefore compare greedy and beam on the distinct-caption share as well as on BLEU.</li>
+</ul>
+<h3>Member 5: integration</h3>
+<p>Checks that failed in the reproducibility run (section 8):</p>
+<ul>
+<li><strong>setup / git lfs install</strong>: exit code 1</li>
+<li><strong>setup / git lfs pull</strong>: exit code 1</li>
+<li><strong>tests / unit test suite</strong>: 245 tests; FAILED (failures=1, errors=13, skipped=2)</li>
+</ul>
+<h2>10. Team contributions</h2>
+<p><strong>Member 1 (Colorization data and evaluation).</strong> Member 1: the encoder checkpoint check; the Lab conversion; the dataset with the grayscale exclusion, augmentation and
+image cache; the color EDA; the metrics and the grayscale lower bound; the result figures, built with a stub model; the
+Colab launcher; the handoff to Member 2; and the tests for these parts.</p>
+<p><strong>Member 2 (Colorization model).</strong> Member 2: the colorization U-Net, the losses (L1, L1 + perceptual), the config-driven training loop with
+checkpoints, resume and tracking, the 4 training configs, the Colab training notebook, the training-curve and
+experiment-comparison figures, the test evaluation and Zhang et al. benchmark, and the tests for all of them
+(<code>tests/test_colorization_unet.py</code>, <code>_training.py</code>, <code>_predict.py</code>, <code>_benchmark.py</code>).</p>
+<p><strong>Member 3 (Captioning data and evaluation).</strong> - Caption table from <code>splits.csv</code> with the shared Task 1.1 cleaning.
+- Tokenizer and train-only vocabulary, with the cutoff and length analysis.
+- Frozen-feature extraction and caching, with the 56.04% check and the frozen-weight test.
+- Caption dataset and loaders for Member 4.
+- Metrics module (BLEU-1…4, ROUGE-L, METEOR, CIDEr-D) with diagnostics and three reference baselines, including the template finding.
+- Caption EDA and figures.
+- BLIP zero-shot benchmark.
+- Colab launcher and handoff document.</p>
+<p><strong>Member 4 (Captioning model).</strong> Member 4: the projection layer, the LSTM baseline and the attention LSTM; greedy and beam search; the training loop with
+validation-CIDEr selection, resume and the frozen-feature check; the 4 decoder configs; the attention heatmaps and
+entropy; the single-photo caption predictor; the experiments and the final selection; the Colab launcher; and the tests
+(<code>tests/test_caption_decoder.py</code>, <code>tests/test_caption_training.py</code>).</p>
+<p><strong>Member 5 (integration lead).</strong> TODO (Member 5): write your line: shared encoder loader, task registry and CLI for the 3 tasks, tracker interface and backends, configs, README and requirements, reproducibility check, report, video, zip.</p></body></html>

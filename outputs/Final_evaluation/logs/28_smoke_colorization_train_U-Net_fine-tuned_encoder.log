@@ -1,0 +1,13 @@
+$ /usr/bin/python3 -m src.cli train    --config configs/colorization_l1_finetuned.yaml --smoke --data-root /tmp/colorization_cache --tracker none
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Wrote 0 grayscale image IDs to /content/Deep-project/outputs/colorization/smoke/excluded_grayscale.csv
+[colorization] train: 64 in splits.csv, 0 grayscale excluded, 64 used (raw JPEGs, augmentation on)
+[colorization] validation: 32 in splits.csv, 0 grayscale excluded, 32 used (raw JPEGs, augmentation off)
+Encoder checkpoint: /content/Deep-project/outputs/baseline/best.pth
+  SHA-256 c9f97ff032a5cba2f4f6f3ff01bcbe05fb61a3aaf684775695dd13bead291bdf
+Run colorization/m2/unet-l1-finetuned-smoke on cuda: 14,208,770 of 14,208,770 parameters trainable; folder /content/Deep-project/outputs/colorization/smoke/checkpoints/colorization/m2/unet-l1-finetuned-smoke
+epoch   1/1  train_loss 0.2990  val_loss 0.1828  PSNR 16.41  SSIM 0.848  colorfulness 22.6/40.3  3s  *best*
+[colorization] validation: 32 in splits.csv, 0 grayscale excluded, 32 used (raw JPEGs, augmentation off)
+Figures: /content/Deep-project/outputs/colorization/smoke/figures/colorization/m2/unet-l1-finetuned-smoke
+Best epoch 1: val_loss 0.1828  val_psnr 16.4081  val_ssim 0.8479  val_mae 0.1216  val_mae_255 30.9974  val_colorfulness_pred 22.6023  val_colorfulness_gt 40.2861  val_n_images 32.0000
