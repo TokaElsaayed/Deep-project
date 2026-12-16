@@ -1,0 +1,8 @@
+$ /usr/bin/python3 -m src.cli train    --config configs/caption_lstm.yaml --smoke --data-root /tmp/m5_data --tracker none
+
+Run caption/m4/lstm-baseline-smoke on cuda: lstm decoder, 4,302,723 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /content/Deep-project/outputs/captioning/smoke/checkpoints/m4/lstm-baseline
+epoch   1/1  train 6.830  val 6.378  BLEU-4 0.017  CIDEr 0.000  unique 4.7%  len 25.0  1s  *best*
+  WARNING: only 4.7% distinct captions (mode collapse?). Most common: "this bird and and and and and and and and and and and and and and and and and and and and and and and"
+Best epoch 1 by val_cider: val_loss 6.3776  val_perplexity 588.5046  val_bleu1 0.1875  val_bleu2 0.0924  val_bleu3 0.0344  val_bleu4 0.0172  val_rouge_l 0.2236  val_cider 0.0000  val_unique_ratio 0.0469  val_avg_length 25.0000  val_vocab_used 5.0000  val_most_common_share 0.9062
+Cached features unchanged (SHA-256 a323cbf24dd9): the encoder stayed frozen.
+Next: python -m src.evaluation.caption_evaluate --checkpoint /content/Deep-project/outputs/captioning/smoke/checkpoints/m4/lstm-baseline/best.pt --split validation --run caption/m4/lstm-baseline --root /tmp/m5_data --tracker mlflow

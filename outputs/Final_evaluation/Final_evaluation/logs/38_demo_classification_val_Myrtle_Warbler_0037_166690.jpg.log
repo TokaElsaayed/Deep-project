@@ -1,0 +1,27 @@
+$ /usr/bin/python3 -m src.cli predict --config configs/cls_efficientnet_b3.yaml --image /content/Final_evaluation/demo/photos/val_Myrtle_Warbler_0037_166690.jpg --top-k 3 --json
+
+{
+  "model": "efficientnet_b3",
+  "image": "/content/Final_evaluation/demo/photos/val_Myrtle_Warbler_0037_166690.jpg",
+  "smoke": false,
+  "predictions": [
+    {
+      "rank": 1,
+      "class_index": 121,
+      "class_name": "Harris Sparrow",
+      "probability": 0.5334913730621338
+    },
+    {
+      "rank": 2,
+      "class_index": 170,
+      "class_name": "Myrtle Warbler",
+      "probability": 0.1278127282857895
+    },
+    {
+      "rank": 3,
+      "class_index": 132,
+      "class_name": "White throated Sparrow",
+      "probability": 0.08706148713827133
+    }
+  ]
+}

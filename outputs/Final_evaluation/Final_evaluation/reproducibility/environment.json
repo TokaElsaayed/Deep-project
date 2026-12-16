@@ -1,0 +1,13 @@
+{
+  "platform": "colab",
+  "started_utc": "2026-12-16T22:44:37+00:00",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "repo": "https://github.com/TokaElsaayed/Deep-project.git",
+  "branch": "main",
+  "commit": "ca03acf98e9de6410085f6bb3baed75e1ea55c89",
+  "commit_line": "ca03acf Demo: test_data with 12 validation photos as examples (2026-12-16)",
+  "data_root": "/tmp/m5_data"
+}

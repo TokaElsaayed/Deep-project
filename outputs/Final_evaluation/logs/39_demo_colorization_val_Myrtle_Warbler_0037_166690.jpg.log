@@ -1,0 +1,3 @@
+$ /usr/bin/python3 -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint /content/Deep-project/outputs/colorization/final/unet-l1-finetuned/best.pt --image /content/Final_evaluation/demo/photos/val_Myrtle_Warbler_0037_166690.jpg --output-dir /content/Final_evaluation/demo/colorized
+
+Saved /content/Final_evaluation/demo/colorized/val_Myrtle_Warbler_0037_166690_colorized.png

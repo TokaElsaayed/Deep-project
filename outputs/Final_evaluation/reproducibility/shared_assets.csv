@@ -1,0 +1,4 @@
+file,what,fingerprint,matches_readme
+outputs/baseline/best.pth,"Task 1 encoder, epoch 91 (56.04%)",c9f97ff032a5cba2f4f6f3ff01bcbe05fb61a3aaf684775695dd13bead291bdf,True
+outputs/eda/splits.csv,frozen split (LF or CRLF line endings),f655f23974d4a0a422195ba3f621cca9e9e13f819448ab267e789b4394dbef40,True
+outputs/captioning/vocab.json,"caption vocabulary (1155 tokens, max_len 26)",b8c7177984ad,True

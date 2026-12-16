@@ -1,0 +1,26 @@
+$ /usr/bin/python3 -m src.cli evaluate --config configs/cls_efficientnet_b3.yaml --smoke --tracker none
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+  "model": "efficientnet_b3",
+  "checkpoint": "outputs/transfer_learning/efficientnet_b3/feature_extraction/best_checkpoint.pth",
+  "best_validation_accuracy": 0.692992213570634,
+  "best_validation_loss": 1.190702788424041,
+  "best_epoch": 23,
+  "test_accuracy": 0.71875,
+  "test_loss": 1.0042774677276611,
+  "macro_precision": 0.6176470588235294,
+  "macro_recall": 0.6176470588235294,
+  "macro_f1": 0.6127450980392156,
+  "weighted_precision": 0.734375,
+  "weighted_recall": 0.71875,
+  "weighted_f1": 0.71875,
+  "test_samples": 32,
+  "total_training_seconds": 2112.8990415820035,
+  "test_inference_seconds_end_to_end": 4.1315946029999395,
+  "test_inference_seconds_per_image": 0.1291123313437481,
+  "test_timing_method": "wall-clock around the full DataLoader iteration, including preprocessing and transfers; CUDA synchronized at end",
+  "input_crop_size": 300,
+  "averaging_methods": "macro and weighted; per-class scores are one-vs-rest"
+}
+Results: /content/Deep-project/outputs/cli_runs/efficientnet_b3/smoke/efficientnet_b3/evaluation_metrics.json
