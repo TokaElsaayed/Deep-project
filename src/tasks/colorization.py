@@ -34,8 +34,12 @@ RESIZE_SIZE = CACHE_SIZE
 
 
 def default_checkpoint(config: dict) -> Path:
-    """<checkpoint_root>/<run_name>/best.pt, the best-on-validation model of the config's run."""
-    return repo_path(config["output"]["checkpoint_root"]) / config["run_name"] / "best.pt"
+    """<checkpoint_root>/<run_name>/best.pt, the best-on-validation model of the config's run.
+    If that run folder has no best.pt, the config's committed `final_checkpoint` (only the final config has one)."""
+    run = repo_path(config["output"]["checkpoint_root"]) / config["run_name"] / "best.pt"
+    if not run.is_file() and config.get("final_checkpoint"):
+        return repo_path(config["final_checkpoint"])
+    return run
 
 
 class ColorizationPredictor:

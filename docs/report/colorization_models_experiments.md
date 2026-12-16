@@ -119,6 +119,26 @@ Each experiment changes ONE setting compared with the baseline.
 Figures: `comparison_validation.png` (bars), `comparison_curves_validation.png` (all runs per epoch),
 `curves_<run>.png` (train vs validation curves per run), `figures/<run>/triplets_validation.png`.
 
+![Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run).](../../outputs/colorization/figures/m2_comparison/comparison_validation.png)
+
+*Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run).*
+
+![Figure 4.2: validation metrics per epoch, all runs on one chart.](../../outputs/colorization/figures/m2_comparison/comparison_curves_validation.png)
+
+*Figure 4.2: validation metrics per epoch, all runs on one chart.*
+
+![Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned.](../../outputs/colorization/figures/m2_comparison/curves_unet-l1-finetuned.png)
+
+*Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned.*
+
+![Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth.](../../outputs/colorization/figures/colorization/m2/unet-l1-finetuned/triplets_validation.png)
+
+*Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth.*
+
+![Figure 4.5: final model, best and worst validation photos by PSNR.](../../outputs/colorization/figures/colorization/m2/unet-l1-finetuned/best_worst_validation.png)
+
+*Figure 4.5: final model, best and worst validation photos by PSNR.*
+
 **Baseline findings (6 Dec):**
 - **Fidelity:** it beats the grayscale bound on PSNR (+1.26 dB) and MAE (12.3 vs 14.9 on 0–255). SSIM is
   about equal, because SSIM mostly measures structure, which the gray image already has.
@@ -228,6 +248,14 @@ Test split, 5,790 images, 2026-12-08 (MLflow runs `colorization/m2/unet-l1-finet
 
 Figures: `comparison_test.png` (bars), `examples_test.png` (fixed-seed test images: gray | ours | ECCV16 |
 SIGGRAPH17 | ground truth).
+
+![Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound.](../../outputs/colorization/benchmark/comparison_test.png)
+
+*Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound.*
+
+![Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth.](../../outputs/colorization/benchmark/examples_test.png)
+
+*Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth.*
 
 ## 6. Final selection
 

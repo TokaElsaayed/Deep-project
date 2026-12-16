@@ -1,3 +1,0 @@
-$ /usr/bin/python3 -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint /content/Deep-project/outputs/colorization/final/unet-l1-finetuned/best.pt --image /content/Final_evaluation/demo/photos/val_Black_Tern_0020_144163.jpg --output-dir /content/Final_evaluation/demo/colorized
-
-Saved /content/Final_evaluation/demo/colorized/val_Black_Tern_0020_144163_colorized.png

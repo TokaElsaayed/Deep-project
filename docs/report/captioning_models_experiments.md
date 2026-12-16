@@ -108,6 +108,10 @@ scores BLEU-4 0.569 and CIDEr 0.393 on validation, so BLEU alone cannot show tha
 
 Unique = share of distinct captions among the 899. Chart: `outputs/captioning/figures/caption__m4__final/comparison_validation.png`.
 
+![Figure 5.1: every decoder and decoding setting on validation, with the reference rows.](../../outputs/captioning/figures/caption__m4__final/comparison_validation.png)
+
+*Figure 5.1: every decoder and decoding setting on validation, with the reference rows.*
+
 **Training** (`outputs/captioning/training/m4/<run>/curves.png`; best epoch = highest validation CIDEr of greedy captions):
 
 | Run | Epochs run | Best epoch | Val. loss at best | Val. CIDEr (greedy) at best |
@@ -120,6 +124,14 @@ Unique = share of distinct captions among the 899. Chart: `outputs/captioning/fi
 Every run passed the frozen-encoder check (cached features unchanged after training). In epoch 1 every run wrote
 fewer than 6% distinct captions (the trainer warns of a collapse below 10%), in epoch 2 between 7.3% and 10.3%, and
 from epoch 3 on always more than 12.5%.
+
+![Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch.](../../outputs/captioning/training/m4/lstm-baseline/curves.png)
+
+*Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch.*
+
+![Figure 5.3: the same curves for the attention LSTM.](../../outputs/captioning/training/m4/attention/curves.png)
+
+*Figure 5.3: the same curves for the attention LSTM.*
 
 ### What the results show
 
@@ -151,6 +163,10 @@ from epoch 3 on always more than 12.5%.
   uses, which is consistent with the small difference between the two decoders.
 - The regularizer may contribute. For a caption of a given length, its penalty is smallest when every position gets
   the same total attention, and uniform weights do exactly that. We did not train without it, so we cannot say how much it matters.
+
+![Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos).](../../outputs/captioning/figures/caption__m4__attention/attention_validation.png)
+
+*Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos).*
 
 ## 6. Final selection rule (written before the runs)
 
@@ -187,6 +203,18 @@ the training captions; the most common one, "this bird has wings that are brown 
 constant baseline's sentence), is written for 25.1% of the images. The model has learned to pick a template and
 fill in the wing and belly colours from the image. That is enough for CIDEr 0.775 against 0.405 for the fixed
 sentence, but it is a narrow description of the bird.
+
+![Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions.](../../outputs/captioning/figures/caption__m4__final/examples_test.png)
+
+*Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions.*
+
+![Figure 6.2: final model, best test photos by per-image CIDEr.](../../outputs/captioning/figures/caption__m4__final/best_test.png)
+
+*Figure 6.2: final model, best test photos by per-image CIDEr.*
+
+![Figure 6.3: final model, worst test photos by per-image CIDEr.](../../outputs/captioning/figures/caption__m4__final/worst_test.png)
+
+*Figure 6.3: final model, worst test photos by per-image CIDEr.*
 
 ## 7. Failures and limitations (Member 4)
 

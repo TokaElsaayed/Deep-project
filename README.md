@@ -77,19 +77,27 @@ python -m unittest discover -s tests         # optional check, a few minutes on 
 
 - **Java** is needed only for the METEOR caption metric (`apt-get install default-jre-headless` on Colab).
 - **Data:** CUB-200-2011 downloads from the Hugging Face Hub on first use. The split is always `outputs/eda/splits.csv`.
-- **Big files** (colorization image cache, caption features, Milestone 2 checkpoints) live outside git, in a data
-  folder passed with `--data-root` (the team's is `dl_project/` on Google Drive).
+- **Big generated files** (colorization image cache, caption features, new training runs) live outside git, in a data
+  folder passed with `--data-root` (the team's is `dl_project/` on Google Drive). The final checkpoints are in the
+  repo (`git lfs pull`).
 
 ### Command line
 
 Every task trains and predicts through `python -m src.cli <train|evaluate|predict> --config <config>`. The task comes
 from the config, or from `--task classification|colorization|caption`. `python -m src.cli <command> --help` lists every option.
+With `--task` and no `--config`, the task's final model is used, so the shortest commands work as they are:
+
+```bash
+python -m src.cli predict --task classification --image bird.jpg   # species (EfficientNet-B3)
+python -m src.cli predict --task colorization   --image bird.jpg   # saves the colorized photo
+python -m src.cli predict --task caption        --image bird.jpg   # prints the caption (beam search, k = 3)
+```
 
 | Option | Use |
 |---|---|
 | `--smoke` | quick pipeline check on a few images (never a result) |
 | `--tracker mlflow` | log the run to MLflow (`none`, `mlflow` or `wandb`) |
-| `--checkpoint PATH` | the model to evaluate or predict with |
+| `--checkpoint PATH` | the model to evaluate or predict with; default: the run folder's `best.pt`, else the committed final model |
 | `--data-root PATH` | colorization and captioning: the data folder |
 | `--final` | colorization and captioning `evaluate`: allow the test split (already done for the final models) |
 | `--decode greedy\|beam`, `--beam-size K` | captioning: decoding; the default is the final model's, beam search with k = 3 |

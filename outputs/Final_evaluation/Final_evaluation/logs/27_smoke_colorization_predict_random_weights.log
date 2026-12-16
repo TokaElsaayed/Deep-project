@@ -1,3 +1,0 @@
-$ /usr/bin/python3 -m src.cli predict  --config configs/colorization_l1_finetuned.yaml --smoke
-
-Saved /content/Deep-project/outputs/colorization/smoke/predictions/smoke_input_colorized.png

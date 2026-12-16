@@ -1,3 +1,0 @@
-$ /usr/bin/python3 -m src.cli predict --config configs/colorization_l1_finetuned.yaml --checkpoint /content/Deep-project/outputs/colorization/final/unet-l1-finetuned/best.pt --image /content/Final_evaluation/demo/photos/val_Pelagic_Cormorant_0083_23557.jpg --output-dir /content/Final_evaluation/demo/colorized
-
-Saved /content/Final_evaluation/demo/colorized/val_Pelagic_Cormorant_0083_23557_colorized.png

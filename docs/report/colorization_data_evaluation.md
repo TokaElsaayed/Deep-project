@@ -21,6 +21,14 @@ results are in `docs/report/colorization_models_experiments.md`.
 - **Augmentation:** random crop and horizontal flip, on train only. No color augmentation, because the colors are the
   label [D3.5].
 
+![Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target).](../../outputs/colorization/eda/lab_examples.png)
+
+*Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target).*
+
+![Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed.](../../outputs/colorization/eda/augmentation_examples.png)
+
+*Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed.*
+
 ## 2. What the training colors look like
 
 Train split only, 5,088 images (`outputs/colorization/eda/`).
@@ -29,6 +37,14 @@ Train split only, 5,088 images (`outputs/colorization/eda/`).
 - **Colors lean warm:** b has mean +9.1, and a has mean −2.6. The safe guess for a model is a brownish color, not gray.
 - **Strong bird colors are small, rare patches.** A loss averaged over pixels gives them little weight, so dull
   predictions are the expected failure.
+
+![Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray.](../../outputs/colorization/eda/ab_histogram.png)
+
+*Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray.*
+
+![Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo.](../../outputs/colorization/eda/colorfulness.png)
+
+*Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo.*
 
 ## 3. Metrics and the lower bound
 

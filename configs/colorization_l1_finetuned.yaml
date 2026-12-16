@@ -9,6 +9,8 @@ task: colorization
 run_name: colorization/m2/unet-l1-finetuned  # team plan format: <task>/<member>/<short-description>
 run_type: experiment                       # tracker tag: baseline | experiment | final | failed
 seed: 42
+final_checkpoint: outputs/colorization/final/unet-l1-finetuned/best.pt   # FINAL MODEL (Git LFS): used by
+                                           # predict when no --checkpoint is given and the run folder has none
 
 data:
   config: configs/colorization_data.yaml   # Member 1's file: split, image size, augmentation, loader

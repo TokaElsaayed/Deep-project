@@ -1,3 +1,0 @@
-$ /usr/bin/python3 -m src.cli predict --config configs/caption_lstm.yaml --checkpoint /content/Deep-project/outputs/captioning/final/best.pt --image /content/Final_evaluation/demo/photos/val_Black_Tern_0020_144163.jpg --json --output-dir /content/Final_evaluation/demo/caption
-
-{"caption": "this bird has wings that are black and has a white belly", "tokens": [10, 6, 8, 18, 25, 28, 9, 5, 8, 4, 11, 16, 2], "decode": "beam", "k": 3}

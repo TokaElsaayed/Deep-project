@@ -8,6 +8,8 @@ task: caption
 run_name: caption/m4/lstm-baseline       # team plan format: <task>/<member>/<short-description>
 run_type: baseline                       # tracker tag: baseline | experiment | final | failed
 seed: 42
+final_checkpoint: outputs/captioning/final/best.pt   # FINAL MODEL (epoch 11): used by predict when no
+                                         # --checkpoint is given and the run folder has none
 
 data:
   config: configs/caption_data.yaml      # Member 3's file: vocab.json, features, tokens, tracking settings

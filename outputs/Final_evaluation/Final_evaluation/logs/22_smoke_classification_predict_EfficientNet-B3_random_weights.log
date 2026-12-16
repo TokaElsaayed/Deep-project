@@ -1,8 +1,0 @@
-$ /usr/bin/python3 -m src.cli predict  --config configs/cls_efficientnet_b3.yaml --smoke
-
-efficientnet_b3 (SMOKE: random weights) | image: synthetic
-  1. Least Tern                            0.5%  (class 146)
-  2. Parakeet Auklet                       0.5%  (class 6)
-  3. Red eyed Vireo                        0.5%  (class 153)
-  4. American Redstart                     0.5%  (class 108)
-  5. Painted Bunting                       0.5%  (class 15)

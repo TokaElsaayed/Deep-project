@@ -34,6 +34,10 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMANDS = ("train", "evaluate", "predict")
 # Options only colorization / caption read: classification refuses them instead of silently ignoring them.
 MILESTONE_2_OPTIONS = ("data_root", "resume", "split", "final", "again", "zhang_repo", "decode", "k")
+# --task without --config: the task's final model (so `predict --task caption --image bird.jpg` works as is)
+FINAL_CONFIGS = {"classification": Path("configs/cls_efficientnet_b3.yaml"),
+                 "colorization": Path("configs/colorization_l1_finetuned.yaml"),
+                 "caption": Path("configs/caption_lstm.yaml")}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -46,7 +50,7 @@ def build_parser() -> argparse.ArgumentParser:
     for command in COMMANDS:
         sub = commands.add_parser(command, help=help_text[command])
         sub.add_argument("--task", choices=TASK_NAMES, help="defaults to the config's 'task'")
-        sub.add_argument("--config", type=Path, required=True)
+        sub.add_argument("--config", type=Path, help="default with --task: the task's final model config")
         sub.add_argument("--root", type=Path, default=ROOT, help="base for relative paths in the config")
         sub.add_argument("--device", help="auto (default), cpu or cuda")
         sub.add_argument("--checkpoint", type=Path, help="override the config's checkpoint")
@@ -83,6 +87,10 @@ def load_config(path: Path) -> dict[str, Any]:
 def main(argv=None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.config is None:
+        if args.task is None:
+            parser.error("give --config, or --task to use that task's final model config")
+        args.config = ROOT / FINAL_CONFIGS[args.task]
     config = load_config(args.config)
     task_name = args.task or config.get("task", "classification")
     if args.task and config.get("task") and args.task != config["task"]:

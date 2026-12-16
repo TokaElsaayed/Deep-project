@@ -1,5 +1,0 @@
-store,source,experiment,experiment_id,runs,finished,types,csv
-committed_results,/content/Deep-project/mlflow.db,cub200-captioning,3,18,18,"experiment: 10, baseline: 7, final: 1",runs__committed_results__cub200-captioning.csv
-committed_results,/content/Deep-project/mlflow.db,cub200-colorization,2,10,10,"baseline: 4, experiment: 4, final: 2",runs__committed_results__cub200-colorization.csv
-committed_results,/content/Deep-project/mlflow.db,cub200-classification,1,10,10,,runs__committed_results__cub200-classification.csv
-live_caption_validation_check,/tmp/m5_data/tracking/mlflow.db,cub200-captioning,1,1,1,experiment: 1,runs__live_caption_validation_check__cub200-captioning.csv

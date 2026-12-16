@@ -41,6 +41,24 @@ class OptionTests(unittest.TestCase):
             get_task.assert_called_once_with(name)
             get_task.return_value.predict.assert_called_once()
 
+    def test_task_alone_uses_the_final_model_config(self):
+        for task, config in (("colorization", COLORIZATION), ("caption", CAPTION),
+                             ("classification", ROOT / "configs/cls_efficientnet_b3.yaml")):
+            with mock.patch("src.cli.get_task") as get_task:
+                main(["predict", "--task", task, "--image", "b.jpg"])
+            get_task.assert_called_once_with(task)
+            args = get_task.return_value.predict.call_args[0][1]
+            self.assertEqual(Path(args.config).resolve(), config.resolve())
+
+    def test_no_config_and_no_task_is_an_error(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as error:
+            main(["predict", "--image", "b.jpg"])
+        self.assertIn("--task", error.getvalue())
+
+    def test_final_configs_name_committed_checkpoints(self):
+        for config in (COLORIZATION, CAPTION):
+            self.assertTrue((ROOT / load_config(config)["final_checkpoint"]).is_file(), config.name)
+
     def test_classification_refuses_milestone_2_options(self):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as error:
             main(["evaluate", "--config", str(ROOT / "configs/cls_resnet50.yaml"), "--final", "--data-root", "x"])
@@ -98,6 +116,31 @@ class CaptionTaskTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 self.evaluate(*test, output_dir=folder)
             self.assertEqual(self.evaluate(*test, "--again", output_dir=folder)[1], "caption/m4/final")
+
+
+@unittest.skipUnless(HAS_TORCH, "needs torch")
+class DefaultCheckpointTests(unittest.TestCase):
+    """No --checkpoint: the run folder's best.pt if it exists, else the config's committed final model."""
+
+    def check(self, module, config_path, run_folder_args):
+        from importlib import import_module
+        default_checkpoint = import_module(module).default_checkpoint
+        config = load_config(config_path)
+        with tempfile.TemporaryDirectory() as folder:
+            config["output"]["checkpoint_root"] = folder           # an empty run folder
+            final = default_checkpoint(config, *run_folder_args)
+            self.assertEqual(final.resolve(), (ROOT / config["final_checkpoint"]).resolve())
+            run = default_checkpoint({**config, "final_checkpoint": None}, *run_folder_args)
+            self.assertTrue(str(run).startswith(folder), run)       # no final model named: the run folder
+            run.parent.mkdir(parents=True)
+            run.write_bytes(b"x")                                   # a trained best.pt wins over the final model
+            self.assertEqual(default_checkpoint(config, *run_folder_args), run)
+
+    def test_colorization(self):
+        self.check("src.tasks.colorization", COLORIZATION, ())
+
+    def test_caption(self):
+        self.check("src.tasks.caption", CAPTION, (None,))
 
 
 if __name__ == "__main__":

@@ -152,9 +152,13 @@ class CaptionTask(Task):
 
 
 def default_checkpoint(config: dict, data_root: str | None = None) -> Path:
-    """<root>/checkpoints/caption/m4/<name>/best.pt: the best-on-validation decoder of the config's run."""
+    """<root>/checkpoints/caption/m4/<name>/best.pt: the best-on-validation decoder of the config's run.
+    If that run folder has no best.pt, the config's committed `final_checkpoint` (only the final config has one)."""
     from src.training.train_caption import run_folder
-    return run_folder(config, {}, data_root, smoke=False) / "best.pt"
+    run = run_folder(config, {}, data_root, smoke=False) / "best.pt"
+    if not run.is_file() and config.get("final_checkpoint"):
+        return repo_path(config["final_checkpoint"])
+    return run
 
 
 def main(argv=None) -> None:
