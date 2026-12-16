@@ -40,3 +40,5 @@ outputs/captioning/**/*.pt
 # Captioning (Member 4): decoder run folders when trained without --root, and predict outputs
 outputs/captioning/checkpoints/
 outputs/captioning/predictions/
+# Member 4: the final caption decoder (LSTM baseline, epoch 11, beam 3 at use; 17 MB), committed for the CLI demo
+!outputs/captioning/final/best.pt
