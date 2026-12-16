@@ -43,8 +43,9 @@ The transfer checkpoints are stored with Git LFS. Run `git lfs install && git lf
 - **Colorization report:** `docs/report/colorization_data_evaluation.md`, `docs/report/colorization_models_experiments.md`
 - **Captioning report:** `docs/report/captioning_data.md`, `docs/report/captioning_models_experiments.md`
 - **Shared decisions:** `DECISIONS.md`
-- **Checkpoints** (team Drive, not in git): `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` and
-  `dl_project/checkpoints/caption/m4/lstm-baseline/best.pt`
+- **Final checkpoints** (in the repo, fetched by `git lfs pull`):
+  `outputs/colorization/final/unet-l1-finetuned/best.pt` (colorization, epoch 25) and
+  `outputs/captioning/final/best.pt` (captioning, `caption/m4/lstm-baseline`, epoch 11)
 
 Training and inference commands: [Setup and run commands](#setup-and-run-commands).
 
@@ -111,23 +112,24 @@ Hyperparameter tuning: `HYPERPARAMETER_TUNING.md`. Grad-CAM: `python -m src.visu
 python scripts/cache_colorization.py --root /content/colorization        # once: 128 x 128 image cache, < 1 min
 python -m src.cli train   --task colorization --config configs/colorization_l1_finetuned.yaml --data-root /content/colorization
 python -m src.cli predict --task colorization --config configs/colorization_l1_finetuned.yaml \
-    --checkpoint dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt --image bird.jpg
+    --checkpoint outputs/colorization/final/unet-l1-finetuned/best.pt --image bird.jpg
 ```
 
 - `predict` saves `outputs/colorization/predictions/<name>_colorized.png`: the gray input next to the colorized photo.
 - The other experiments: `configs/colorization.yaml` (baseline), `colorization_l1_perceptual.yaml`,
   `colorization_resnet50_frozen.yaml` (pretrained comparison).
 - Test evaluation with the Zhang et al. benchmark (done once for the final model):
-  `python -m src.cli evaluate --task colorization --config configs/colorization_l1_finetuned.yaml --final --data-root /content/colorization --checkpoint <best.pt> --zhang-repo <clone of richzhang/colorization>`.
+  `python -m src.cli evaluate --task colorization --config configs/colorization_l1_finetuned.yaml --final --data-root /content/colorization --checkpoint outputs/colorization/final/unet-l1-finetuned/best.pt --zhang-repo <clone of richzhang/colorization>`.
 
 ### Task 2.2: captioning (final model: `configs/caption_lstm.yaml`, beam search k = 3)
 
 ```bash
 python -m src.data.caption_prepare --root dl_project                     # once: captions, vocabulary, tokens, frozen-encoder features
 python -m src.cli train    --task caption --config configs/caption_lstm.yaml --data-root dl_project
-python -m src.cli evaluate --task caption --config configs/caption_lstm.yaml --data-root dl_project   # validation scores
+python -m src.cli evaluate --task caption --config configs/caption_lstm.yaml --data-root dl_project \
+    --checkpoint outputs/captioning/final/best.pt                       # validation scores
 python -m src.cli predict  --task caption --config configs/caption_lstm.yaml \
-    --checkpoint dl_project/checkpoints/caption/m4/lstm-baseline/best.pt --image bird.jpg
+    --checkpoint outputs/captioning/final/best.pt --image bird.jpg
 ```
 
 - `predict` prints the caption. The vocabulary is saved inside `best.pt`, so no other file is needed.

@@ -244,7 +244,8 @@ best epoch 25 of 30). Recorded in `DECISIONS.md` on 2026-12-08.
   - It loses less color than the perceptual run.
 - **Test:** of our runs, only this one was scored on the test split. It was scored three times, with identical
   results and no choice made from them (process note, section 5). Its scores are in the benchmark table (section 5).
-- **Deliverable:** `dl_project/checkpoints/colorization/m2/unet-l1-finetuned/best.pt` on the shared Drive.
+- **Deliverable:** `outputs/colorization/final/unet-l1-finetuned/best.pt` in the repo (Git LFS; epoch 25, validation
+  PSNR 24.06 dB, the same numbers as the table in section 4).
 
 ## 7. Failures and limitations (Member 2's entries)
 
