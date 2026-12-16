@@ -157,6 +157,16 @@ The Milestone 1 runs are rebuilt from the committed results with `python -m src.
 The notebooks in `notebooks/` only launch the commands above on Colab or Kaggle; they hold no project code.
 `notebooks/member5_integration_launcher.ipynb` runs every check and the end-to-end demo in one session.
 
+### Demo page (all three tasks)
+
+```bash
+pip install gradio
+python -m src.demo_app --share        # upload a bird photo -> species, colorized photo, caption
+```
+
+The page uses the final models in the repo and the same predictor classes as `python -m src.cli predict`.
+On Colab: `notebooks/demo_app.ipynb` (T4, run the cells in order, open the `gradio.live` link it prints).
+
 ---
 
 ## Task 1.1 (EDA)
