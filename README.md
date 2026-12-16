@@ -161,8 +161,11 @@ The notebooks in `notebooks/` only launch the commands above on Colab or Kaggle;
 
 ```bash
 pip install gradio
-python -m src.demo_app --share        # upload a bird photo -> species, colorized photo, caption
+python -m src.demo_app --share --examples test_data   # upload a bird photo -> species, colorized photo, caption
 ```
+
+`test_data/` holds 12 validation photos (never test photos, one per species) to try on the page; its `README.md`
+lists each photo's true species and one human caption to compare with.
 
 The page uses the final models in the repo and the same predictor classes as `python -m src.cli predict`.
 On Colab: `notebooks/demo_app.ipynb` (T4, run the cells in order, open the `gradio.live` link it prints).
