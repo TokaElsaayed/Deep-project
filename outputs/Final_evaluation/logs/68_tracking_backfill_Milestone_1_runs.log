@@ -1,7 +1,7 @@
 $ /usr/bin/python3 -m src.tracking.backfill --backend mlflow
 
-2026/12/16 22:54:45 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
-2026/12/16 22:54:45 INFO mlflow.store.db.utils: Updating database tables
+2026/12/16 23:50:28 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/16 23:50:28 INFO mlflow.store.db.utils: Updating database tables
 basic_cnn                          epochs=  0  val=0.1001  test=0.1001  artifacts=1
 scratch_resnet_experiment9         epochs=100  val=0.5339  test=0.5604  artifacts=2
 efficientnet_b3_feature_extraction epochs= 30  val=0.6930  test=0.7031  artifacts=1

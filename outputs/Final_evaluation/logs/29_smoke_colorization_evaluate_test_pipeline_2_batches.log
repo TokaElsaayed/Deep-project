@@ -4,5 +4,5 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 [colorization] test: 32 in splits.csv, 0 grayscale excluded, 32 used (raw JPEGs, augmentation off)
 Encoder checkpoint: /content/Deep-project/outputs/baseline/best.pth
   SHA-256 c9f97ff032a5cba2f4f6f3ff01bcbe05fb61a3aaf684775695dd13bead291bdf
-unet-l1-finetuned (smoke)    PSNR 16.96  SSIM 0.858  MAE 0.1184  colorfulness 21.9/37.9  (32 images, 2s)
+unet-l1-finetuned (smoke)    PSNR 16.96  SSIM 0.858  MAE 0.1184  colorfulness 21.9/37.9  (32 images, 3s)
 Benchmark table and figures: /content/Deep-project/outputs/colorization/smoke/benchmark

@@ -3,21 +3,22 @@ $ /usr/bin/python3 -m src.data.caption_prepare --root /tmp/m5_data --no-features
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 
 Generating train split:   0%|          | 0/5994 [00:00<?, ? examples/s]
-Generating train split:  17%|█▋        | 1000/5994 [00:00<00:03, 1294.92 examples/s]
-Generating train split:  33%|███▎      | 2000/5994 [00:01<00:02, 1765.25 examples/s]
-Generating train split:  50%|█████     | 2997/5994 [00:01<00:01, 2818.08 examples/s]
-Generating train split:  67%|██████▋   | 3997/5994 [00:02<00:01, 1906.00 examples/s]
-Generating train split:  83%|████████▎ | 4997/5994 [00:02<00:00, 2094.63 examples/s]
-Generating train split: 100%|██████████| 5994/5994 [00:04<00:00, 945.54 examples/s] 
-Generating train split: 100%|██████████| 5994/5994 [00:04<00:00, 1282.18 examples/s]
+Generating train split:  17%|█▋        | 1000/5994 [00:00<00:04, 1110.57 examples/s]
+Generating train split:  33%|███▎      | 2000/5994 [00:01<00:02, 1742.75 examples/s]
+Generating train split:  50%|█████     | 2997/5994 [00:01<00:01, 2727.29 examples/s]
+Generating train split:  67%|██████▋   | 3997/5994 [00:02<00:01, 1565.28 examples/s]
+Generating train split:  83%|████████▎ | 4997/5994 [00:02<00:00, 1684.50 examples/s]
+Generating train split: 100%|██████████| 5994/5994 [00:05<00:00, 798.68 examples/s] 
+Generating train split: 100%|██████████| 5994/5994 [00:05<00:00, 1093.34 examples/s]
 
 Generating test split:   0%|          | 0/5794 [00:00<?, ? examples/s]
-Generating test split:  17%|█▋        | 1000/5794 [00:01<00:05, 878.77 examples/s]
-Generating test split:  35%|███▍      | 2000/5794 [00:01<00:03, 1135.37 examples/s]
-Generating test split:  50%|█████     | 2897/5794 [00:02<00:02, 1414.36 examples/s]
-Generating test split:  67%|██████▋   | 3897/5794 [00:03<00:01, 1035.16 examples/s]
-Generating test split:  85%|████████▍ | 4897/5794 [00:06<00:01, 560.15 examples/s] 
-Generating test split: 100%|██████████| 5794/5794 [00:06<00:00, 840.18 examples/s]
+Generating test split:  17%|█▋        | 1000/5794 [00:01<00:05, 867.50 examples/s]
+Generating test split:  35%|███▍      | 2000/5794 [00:01<00:03, 1216.26 examples/s]
+Generating test split:  50%|█████     | 2897/5794 [00:01<00:01, 1719.26 examples/s]
+Generating test split:  67%|██████▋   | 3897/5794 [00:03<00:01, 1254.58 examples/s]
+Generating test split:  85%|████████▍ | 4897/5794 [00:03<00:00, 1422.35 examples/s]
+Generating test split: 100%|██████████| 5794/5794 [00:05<00:00, 903.38 examples/s] 
+Generating test split: 100%|██████████| 5794/5794 [00:05<00:00, 1069.97 examples/s]
 Wrote 117850 captions of 11785 images to /tmp/m5_data/captions.csv
             images  captions  min_per_image  max_per_image  images_without_10  changed_by_cleaning
 partition                                                                                         

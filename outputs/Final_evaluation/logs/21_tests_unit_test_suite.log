@@ -1,21 +1,33 @@
 $ /usr/bin/python3 -m unittest discover -s tests
 
-...............EEEEEEEEEEEEE../content/Deep-project/src/evaluation/caption_metrics.py:289: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+............................../content/Deep-project/src/evaluation/caption_metrics.py:289: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
   table = new if table.empty else pd.concat([table, new], ignore_index=True)[RUNS_COLUMNS]
-............F...............................Saved /tmp/tmpce66rbpf/comparison.png
-Run caption/m4/unit-test on cpu: lstm decoder, 39,439 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpsk53zexx/root/checkpoints/caption/m4/unit-test
+..........................caption/m4/toy: tests.test_caption_evaluate:build_toy on validation (4 images, 7a3e2c7e2783_128), decode beam (k 3), cpu
+caption/m4/toy                   validation bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 0.0316  rouge_l 1.0000  meteor nan  cider 4.9828  unique 0.500  len 3.0  (n = 4)
+caption/m4/toy: tests.test_caption_evaluate:build_toy on validation (4 images, 7a3e2c7e2783_128), decode beam (k 5), cpu
+caption/m4/toy                   validation bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 0.0316  rouge_l 1.0000  meteor nan  cider 4.9828  unique 0.500  len 3.0  (n = 4)
+Note: tests.test_caption_evaluate:load_plain_state_dict gave no vocab_fingerprint, so the vocabulary match with vocab.json (93cae1f2c5ad) is NOT checked.
+caption/m4/plain: member4_format.pth on validation (4 images, 7a3e2c7e2783_128), decode beam (k 4), cpu
+caption/m4/plain                 validation bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 0.0316  rouge_l 1.0000  meteor nan  cider 4.9828  unique 0.500  len 3.0  (n = 4)
+caption/m4/file                  validation bleu1 0.8333  bleu2 0.6455  bleu3 0.5928  bleu4 0.0214  rouge_l 0.8333  meteor nan  cider 2.4914  unique 0.250  len 3.0  (n = 4)
+caption/m4/toy: tests.test_caption_evaluate:build_toy on validation (4 images, 7a3e2c7e2783_128), decode greedy, cpu
+caption/m4/toy                   validation bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 0.0316  rouge_l 1.0000  meteor nan  cider 4.9828  unique 0.500  len 3.0  (n = 4)
+caption/m4/toy: tests.test_caption_evaluate:build_toy on test (4 images, 7a3e2c7e2783_128), decode greedy, cpu
+caption/m4/toy                   test       bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 0.0316  rouge_l 1.0000  meteor nan  cider 4.9828  unique 0.500  len 3.0  (n = 4)
+Saved /tmp/tmp252ya6mr/comparison.png
+Run caption/m4/unit-test on cpu: lstm decoder, 39,439 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpq7ot8_ba/root/checkpoints/caption/m4/unit-test
 epoch   1/3  train 2.132  val 1.288  BLEU-4 0.517  CIDEr 4.842  unique 100.0%  len 4.0  0s  *best*
 epoch   2/3  train 0.791  val 0.298  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 epoch   3/3  train 0.165  val 0.059  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s
 Best epoch 2 by val_cider: val_loss 0.2981  val_perplexity 1.3473  val_bleu1 1.0000  val_bleu2 1.0000  val_bleu3 1.0000  val_bleu4 1.0000  val_rouge_l 1.0000  val_cider 9.1667  val_unique_ratio 1.0000  val_avg_length 5.3333  val_vocab_used 11.0000  val_most_common_share 0.3333
 Cached features unchanged (SHA-256 6ffaf04323cd): the encoder stayed frozen.
-Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpsk53zexx/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpsk53zexx/root --tracker mlflow
-Run caption/m4/unit-test-smoke on cpu: lstm decoder, 39,439 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpsk53zexx/out/smoke/checkpoints/m4/unit-test
+Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpq7ot8_ba/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpq7ot8_ba/root --tracker mlflow
+Run caption/m4/unit-test-smoke on cpu: lstm decoder, 39,439 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpq7ot8_ba/out/smoke/checkpoints/m4/unit-test
 epoch   1/1  train 2.710  val 2.474  BLEU-4 0.000  CIDEr 0.069  unique 100.0%  len 5.5  0s  *best*
 Best epoch 1 by val_cider: val_loss 2.4740  val_perplexity 11.8702  val_bleu1 0.3636  val_bleu2 0.0000  val_bleu3 0.0000  val_bleu4 0.0000  val_rouge_l 0.5244  val_cider 0.0689  val_unique_ratio 1.0000  val_avg_length 5.5000  val_vocab_used 3.0000  val_most_common_share 0.5000
 Cached features unchanged (SHA-256 6ffaf04323cd): the encoder stayed frozen.
-Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpsk53zexx/out/smoke/checkpoints/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpsk53zexx/root --tracker mlflow
-Run caption/m4/unit-test on cpu: attention decoder, 42,336 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmp8v5h6hoz/root/checkpoints/caption/m4/unit-test
+Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpq7ot8_ba/out/smoke/checkpoints/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpq7ot8_ba/root --tracker mlflow
+Run caption/m4/unit-test on cpu: attention decoder, 42,336 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpzmmuj8ht/root/checkpoints/caption/m4/unit-test
 epoch   1/40  train 2.167  val 1.329  BLEU-4 0.000  CIDEr 1.092  unique 100.0%  len 3.7  0s  *best*
 epoch   2/40  train 0.821  val 0.304  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 epoch   3/40  train 0.168  val 0.058  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
@@ -57,69 +69,69 @@ epoch  38/40  train 0.001  val 0.001  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  
 epoch  39/40  train 0.001  val 0.000  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 epoch  40/40  train 0.000  val 0.000  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 Best epoch 40 by val_loss: val_loss 0.0005  val_perplexity 1.0005  val_bleu1 1.0000  val_bleu2 1.0000  val_bleu3 1.0000  val_bleu4 1.0000  val_rouge_l 1.0000  val_cider 9.1667  val_unique_ratio 1.0000  val_avg_length 5.3333  val_vocab_used 11.0000  val_most_common_share 0.3333
-Cached features unchanged (SHA-256 6ffaf04323cd): the encoder stayed frozen.
-Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmp8v5h6hoz/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmp8v5h6hoz/root --tracker mlflow
+Cached features unchanged (SHA-256 6ffaf04323cd): the encoder stayed frozen..................................................s..........................................................................................s....................................
+Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpzmmuj8ht/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpzmmuj8ht/root --tracker mlflow
 caption/m4/unit-test: src.models.caption_decoder:build_decoder on validation (3 images, c9f97ff032a5_128), decode beam (k 2), cpu
 caption/m4/unit-test             validation bleu1 1.0000  bleu2 1.0000  bleu3 1.0000  bleu4 1.0000  rouge_l 1.0000  meteor nan  cider 9.1667  unique 1.000  len 5.3  (n = 3)
-Resumed from /tmp/tmp8v5h6hoz/root/checkpoints/caption/m4/unit-test/last.pt: epoch 40 done, continuing at epoch 41
-Run caption/m4/unit-test on cpu: attention decoder, 42,336 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmp8v5h6hoz/root/checkpoints/caption/m4/unit-test
+Resumed from /tmp/tmpzmmuj8ht/root/checkpoints/caption/m4/unit-test/last.pt: epoch 40 done, continuing at epoch 41
+Run caption/m4/unit-test on cpu: attention decoder, 42,336 trainable parameters; features c9f97ff032a5_128 [512, 8, 8]; folder /tmp/tmpzmmuj8ht/root/checkpoints/caption/m4/unit-test
 epoch  41/42  train 0.000  val 0.000  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 epoch  42/42  train 0.000  val 0.000  BLEU-4 1.000  CIDEr 9.167  unique 100.0%  len 5.3  0s  *best*
 Best epoch 42 by val_loss: val_loss 0.0004  val_perplexity 1.0004  val_bleu1 1.0000  val_bleu2 1.0000  val_bleu3 1.0000  val_bleu4 1.0000  val_rouge_l 1.0000  val_cider 9.1667  val_unique_ratio 1.0000  val_avg_length 5.3333  val_vocab_used 11.0000  val_most_common_share 0.3333
 Cached features unchanged (SHA-256 6ffaf04323cd): the encoder stayed frozen.
-Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmp8v5h6hoz/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmp8v5h6hoz/root --tracker mlflow
+Next: python -m src.evaluation.caption_evaluate --checkpoint /tmp/tmpzmmuj8ht/root/checkpoints/caption/m4/unit-test/best.pt --split validation --run caption/m4/unit-test --root /tmp/tmpzmmuj8ht/root --tracker mlflow
 Reference check OK: test accuracy 0.5594 vs expected 0.5604 (difference -0.10 points, tolerance +/-0.10 points)
-Reference check FAILED: test accuracy 0.5593 vs expected 0.5604 (difference -0.11 points, tolerance +/-0.10 points)..........................s..........................................................................................s....................................
+Reference check FAILED: test accuracy 0.5593 vs expected 0.5604 (difference -0.11 points, tolerance +/-0.10 points)
 Reference check FAILED: test accuracy 0.2263 vs expected 0.5604 (difference -33.41 points, tolerance +/-0.10 points)
 Reference check OK: test accuracy 0.5602 vs expected 0.5604 (difference -0.02 points, tolerance +/-0.10 points)
-Wrote 2 grayscale image IDs to /tmp/tmpbkcduxzy/out/excluded_grayscale.csv
-Cached 4 train images in 0s: /tmp/tmpbkcduxzy/work/image_cache/train_36.pt (0 MB)
-Cached 3 validation images in 0s: /tmp/tmpbkcduxzy/work/image_cache/validation_36.pt (0 MB)
-Cached 4 test images in 0s: /tmp/tmpbkcduxzy/work/image_cache/test_36.pt (0 MB)
-Wrote 2 grayscale image IDs to /tmp/tmpcerq1xnx/out/excluded_grayscale.csv
-Cached 3 validation images in 0s: /tmp/tmpcerq1xnx/work/image_cache/validation_36.pt (0 MB)
-Wrote 2 grayscale image IDs to /tmp/tmprqv0nqdp/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpp8ko8da_/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpqf3kz1ob/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpkryjnfx1/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpeh0kndzy/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpzajoyeqt/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmp6xk8it0h/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpz76u_w7b/out/excluded_grayscale.csv
+Cached 4 train images in 0s: /tmp/tmpz76u_w7b/work/image_cache/train_36.pt (0 MB)
+Cached 3 validation images in 0s: /tmp/tmpz76u_w7b/work/image_cache/validation_36.pt (0 MB)
+Cached 4 test images in 0s: /tmp/tmpz76u_w7b/work/image_cache/test_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmpt1pwkebx/out/excluded_grayscale.csv
+Cached 3 validation images in 0s: /tmp/tmpt1pwkebx/work/image_cache/validation_36.pt (0 MB)
+Wrote 2 grayscale image IDs to /tmp/tmpysr5f1r_/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp4pvd3gf_/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpo48gm9ic/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp246zhme2/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp5m0y_65_/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp6rpvpm63/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpn_gnt8tm/out/excluded_grayscale.csv
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
-Wrote 2 grayscale image IDs to /tmp/tmpck77kzk1/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmph5_7txh6/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpwveo04q3/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpjomx3t2l/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpzocke8ok/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp4ga_fuyb/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpuntc4_8m/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmppemwxslu/out/excluded_grayscale.csv
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
-Wrote 2 grayscale image IDs to /tmp/tmpucg91p7d/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp2ky2p0xp/out/excluded_grayscale.csv
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
-Wrote 2 grayscale image IDs to /tmp/tmpdacxb0xn/out/excluded_grayscale.csv
-Wrote 2 grayscale image IDs to /tmp/tmpj10gruxa/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmp6mng82vv/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmptycoyrck/out/excluded_grayscale.csv
 [colorization] train: 5 in splits.csv, 1 grayscale excluded, 4 used (raw JPEGs, augmentation on)
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
 epoch   1/2  train_loss 0.3021  val_loss 0.1961  PSNR 16.61  SSIM 0.444  colorfulness 9.1/68.5  0s  *best*
 epoch   2/2  train_loss 0.2107  val_loss 0.1964  PSNR 16.58  SSIM 0.444  colorfulness 9.6/68.5  0s
-Wrote 2 grayscale image IDs to /tmp/tmpzr3wqcri/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpvp_lews2/out/excluded_grayscale.csv
 [colorization] train: 5 in splits.csv, 1 grayscale excluded, 4 used (raw JPEGs, augmentation on)
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
-Wrote 2 grayscale image IDs to /tmp/tmpj8lx318h/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpnm8aws_q/out/excluded_grayscale.csv
 [colorization] train: 5 in splits.csv, 1 grayscale excluded, 4 used (raw JPEGs, augmentation on)
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
 epoch   1/1  train_loss 0.3021  val_loss 0.1961  PSNR 16.61  SSIM 0.444  colorfulness 9.1/68.5  0s  *best*
-Resumed from /tmp/tmpj8lx318h/run/last.pt: epoch 1 done, continuing at epoch 2
+Resumed from /tmp/tmpnm8aws_q/run/last.pt: epoch 1 done, continuing at epoch 2
 epoch   2/2  train_loss 0.2144  val_loss 0.1964  PSNR 16.58  SSIM 0.444  colorfulness 9.6/68.5  0s
-Wrote 2 grayscale image IDs to /tmp/tmp_b0m7vrj/out/excluded_grayscale.csv
+Wrote 2 grayscale image IDs to /tmp/tmpp1myiljt/out/excluded_grayscale.csv
 [colorization] train: 5 in splits.csv, 1 grayscale excluded, 4 used (raw JPEGs, augmentation on)
 [colorization] validation: 3 in splits.csv, 0 grayscale excluded, 3 used (raw JPEGs, augmentation off)
 Checkpoint records stem_stride=1; using it instead of 2.
-Device: cpu | models: scratch_resnet | output: /tmp/tmpmdveglnm/smoke
+Device: cpu | models: scratch_resnet | output: /tmp/tmpvf0phhv8/smoke
 Live check scratch_resnet: 4/4 predictions match the saved CSV
-Wrote gradcam_scratch_resnet.png, selection.csv and summary.json to /tmp/tmpmdveglnm/smoke
+Wrote gradcam_scratch_resnet.png, selection.csv and summary.json to /tmp/tmpvf0phhv8/smoke
 method  trials  epoch_budget  pruned_trials  epochs_trained  best_val_acc  best_trial  trials_to_best  minutes_to_best  total_minutes  mean_minutes_per_trial  best_max_lr  best_weight_decay
   grid       3            10              0              30          0.30           1               2              2.0            3.0                     1.0        0.002               0.02
 random       3            10              0              30          0.31           2               3              3.0            3.0                     1.0        0.003               0.03
 
-Saved comparison to /tmp/tmpqpwt_fjq
+Saved comparison to /tmp/tmpa6i5uktr
 candidate  max_lr  weight_decay  short_run_val_acc  epochs  best_val_acc  best_epoch  test_acc  test_acc_tta training_minutes  selected
  baseline  0.0020         0.030                NaN       2          0.53           2      0.58         0.585             None     False
    optuna  0.0017         0.089              0.089       2          0.55           2      0.56         0.565             None      True
@@ -128,359 +140,20 @@ Selected on validation accuracy: optuna (val 55.00%, test 56.00%)
 grid has the same settings as baseline; training it once.
 
   epoch 1/2:   0%|          | 0/2 [00:00<?, ?it/s]
-  epoch 1/2:  50%|█████     | 1/2 [00:00<00:00,  3.66it/s]
-  epoch 1/2: 100%|██████████| 2/2 [00:00<00:00,  3.96it/s]
+  epoch 1/2:  50%|█████     | 1/2 [00:00<00:00,  3.53it/s]
+  epoch 1/2: 100%|██████████| 2/2 [00:00<00:00,  3.82it/s]
                                                           
 
 Evaluating:   0%|          | 0/2 [00:00<?, ?it/s]
-Evaluating: 100%|██████████| 2/2 [00:00<00:00, 17.20it/s]
+Evaluating: 100%|██████████| 2/2 [00:00<00:00, 18.66it/s]
                                                          
-...........2026/12/16 22:50:27 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
-2026/12/16 22:50:27 INFO mlflow.store.db.utils: Updating database tables
+...........2026/12/16 23:46:15 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/16 23:46:15 INFO mlflow.store.db.utils: Updating database tables
 ......
-======================================================================
-ERROR: test_bad_builder_fails_when_saving (test_caption_evaluate.EvaluateCommandTest.test_bad_builder_fails_when_saving)
 ----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
+Ran 250 tests in 84.744s
 
-======================================================================
-ERROR: test_beam_size_signature_tensor_output_and_max_len (test_caption_evaluate.EvaluateCommandTest.test_beam_size_signature_tensor_output_and_max_len)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_beam_width_comes_from_config_or_flags (test_caption_evaluate.EvaluateCommandTest.test_beam_width_comes_from_config_or_flags)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_missing_features_folder_is_explained (test_caption_evaluate.EvaluateCommandTest.test_missing_features_folder_is_explained)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_other_checkpoint_format_through_a_loader_hook (test_caption_evaluate.EvaluateCommandTest.test_other_checkpoint_format_through_a_loader_hook)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_plan_interface_k_only_for_beam (test_caption_evaluate.EvaluateCommandTest.test_plan_interface_k_only_for_beam)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_predictions_file_command_logs_to_tracker (test_caption_evaluate.EvaluateCommandTest.test_predictions_file_command_logs_to_tracker)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_predictions_must_cover_the_split (test_caption_evaluate.EvaluateCommandTest.test_predictions_must_cover_the_split)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_round_trip_and_generation (test_caption_evaluate.EvaluateCommandTest.test_round_trip_and_generation)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_saved_checkpoint_carries_the_vocabulary (test_caption_evaluate.EvaluateCommandTest.test_saved_checkpoint_carries_the_vocabulary)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_scores_runs_csv_and_tracker (test_caption_evaluate.EvaluateCommandTest.test_scores_runs_csv_and_tracker)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_test_split_needs_final (test_caption_evaluate.EvaluateCommandTest.test_test_split_needs_final)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-ERROR: test_wrong_vocabulary_is_refused (test_caption_evaluate.EvaluateCommandTest.test_wrong_vocabulary_is_refused)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_evaluate.py", line 85, in setUp
-    self.ckpt = save_decoder_checkpoint(self.tmp / "decoder.pt", self.model, "tests.test_caption_evaluate:build_toy",
-                ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        {"channels": 3}, self.vocab, self.payload, {"epoch": 7},
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                        vocab_path=self.cfg["vocab_file"])
-                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 76, in save_decoder_checkpoint
-    resolve(builder)                                            # fail now, not at evaluation time
-    ~~~~~~~^^^^^^^^^
-  File "/content/Deep-project/src/evaluation/caption_evaluate.py", line 62, in resolve
-    return getattr(importlib.import_module(module), name)
-                   ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
-  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1333, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'tests.test_caption_evaluate'
-
-======================================================================
-FAIL: test_interpreter_exits_after_a_failure (test_caption_metrics.MeteorGuardTest.test_interpreter_exits_after_a_failure)
-pycocoevalcap's Meteor.__del__ waits on a lock a failed run still holds: Python must still exit.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/content/Deep-project/tests/test_caption_metrics.py", line 127, in test_interpreter_exits_after_a_failure
-    self.assertEqual(done.returncode, 0, done.stderr)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: 1 != 0 : Traceback (most recent call last):
-  File "<string>", line 4, in <module>
-    from tests.test_caption_metrics import JVM_WARNING, REFS, fake_meteor
-ModuleNotFoundError: No module named 'tests.test_caption_metrics'
-
-
-----------------------------------------------------------------------
-Ran 245 tests in 81.580s
-
-FAILED (failures=1, errors=13, skipped=2)
+OK (skipped=2)
   epoch 01/2 | val acc 0.00%
   Pruned by Optuna (below the median of earlier trials).
 Stopping: another trial would exceed --max-hours. Re-run the same command to continue.

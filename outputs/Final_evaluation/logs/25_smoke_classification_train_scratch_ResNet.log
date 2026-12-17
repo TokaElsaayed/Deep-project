@@ -4,20 +4,20 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 Loading dataset 'Multimodal-Fatima/CUB_train', split='train' ...
 
 Caching train images:   0%|          | 0/64 [00:00<?, ?it/s]
-Caching train images:  39%|███▉      | 25/64 [00:00<00:00, 247.00it/s]
-Caching train images:  83%|████████▎ | 53/64 [00:00<00:00, 263.44it/s]
-Caching train images: 100%|██████████| 64/64 [00:00<00:00, 261.17it/s]
+Caching train images:  39%|███▉      | 25/64 [00:00<00:00, 244.24it/s]
+Caching train images:  84%|████████▍ | 54/64 [00:00<00:00, 263.87it/s]
+Caching train images: 100%|██████████| 64/64 [00:00<00:00, 259.57it/s]
 
 Caching validation images:   0%|          | 0/32 [00:00<?, ?it/s]
-Caching validation images:  88%|████████▊ | 28/32 [00:00<00:00, 271.90it/s]
-Caching validation images: 100%|██████████| 32/32 [00:00<00:00, 271.73it/s]
+Caching validation images:  88%|████████▊ | 28/32 [00:00<00:00, 275.33it/s]
+Caching validation images: 100%|██████████| 32/32 [00:00<00:00, 274.51it/s]
 Device: cuda
 Training images: 64 | validation images: 32
 Saving this run to: /content/Deep-project/outputs/cli_runs/scratch_resnet/smoke
 
 Epoch 1/1:   0%|          | 0/1 [00:00<?, ?it/s]
-Epoch 1/1: 100%|██████████| 1/1 [00:01<00:00,  1.19s/it]
-Epoch 1/1: 100%|██████████| 1/1 [00:01<00:00,  1.19s/it]
+Epoch 1/1: 100%|██████████| 1/1 [00:01<00:00,  1.23s/it]
+Epoch 1/1: 100%|██████████| 1/1 [00:01<00:00,  1.23s/it]
 
 Evaluating:   0%|          | 0/1 [00:00<?, ?it/s]
                                                  
