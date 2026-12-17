@@ -9,7 +9,7 @@ tr:nth-child(even) td { background: #f3f3f0; }
 code { background: #f1f1f1; padding: 0 3px; font-size: 9pt; } pre { background: #f6f6f6; padding: 8px; font-size: 8.5pt; white-space: pre-wrap; }
 img { max-width: 100%; page-break-inside: avoid; display: block; margin: 8px auto; }
 </style></head><body><h1>TeamXX: From Pixels to Language, Milestones 1 and 2 report</h1>
-<p>CSE 485/488 Deep Learning · commit <code>ca03acf</code> · built 2026-12-16</p>
+<p>CSE 485/488 Deep Learning · commit <code>9144cae</code> · built 2026-12-16</p>
 <h2>1. Introduction</h2>
 <p>This report covers both milestones of <em>From Pixels to Language</em> (CSE 485/488) on the CUB-200-2011 bird photos.
 <strong>Milestone 1, Task 1: classification</strong> (name the species of a bird photo, 200 classes; section 2). <strong>Milestone 2</strong> builds two tasks
@@ -48,7 +48,7 @@ the final models only.</p>
 </tr>
 </tbody>
 </table>
-<p>Every number in this table was checked against its committed result file (section 8.4). Code: <a href="https://github.com/TokaElsaayed/Deep-project">https://github.com/TokaElsaayed/Deep-project</a> at commit <code>ca03acf</code>.</p>
+<p>Every number in this table was checked against its committed result file (section 8.4). Code: <a href="https://github.com/TokaElsaayed/Deep-project">https://github.com/TokaElsaayed/Deep-project</a> at commit <code>9144cae</code>.</p>
 <p><img alt="Demo: one validation photo through the three final models" src="figures/demo_grid.png" /></p>
 <h2>2. Milestone 1: bird species classification on CUB-200-2011</h2>
 <p><em>The Milestone 1 report, unchanged. Source: <code>docs/report/milestone1_report.md</code>.</em></p>
@@ -236,6 +236,10 @@ results are in <code>docs/report/colorization_models_experiments.md</code>.</p>
 <li><strong>Augmentation:</strong> random crop and horizontal flip, on train only. No color augmentation, because the colors are the
   label [D3.5].</li>
 </ul>
+<p><img alt="Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target)." src="figures/outputs__colorization__eda__lab_examples.png" /></p>
+<p><em>Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target).</em></p>
+<p><img alt="Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed." src="figures/outputs__colorization__eda__augmentation_examples.png" /></p>
+<p><em>Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed.</em></p>
 <h3>2. What the training colors look like</h3>
 <p>Train split only, 5,088 images (<code>outputs/colorization/eda/</code>).</p>
 <ul>
@@ -244,6 +248,10 @@ results are in <code>docs/report/colorization_models_experiments.md</code>.</p>
 <li><strong>Strong bird colors are small, rare patches.</strong> A loss averaged over pixels gives them little weight, so dull
   predictions are the expected failure.</li>
 </ul>
+<p><img alt="Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray." src="figures/outputs__colorization__eda__ab_histogram.png" /></p>
+<p><em>Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray.</em></p>
+<p><img alt="Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo." src="figures/outputs__colorization__eda__colorfulness.png" /></p>
+<p><em>Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo.</em></p>
 <h3>3. Metrics and the lower bound</h3>
 <p>PSNR, SSIM and MAE are computed on RGB in [0, 1], per image, then averaged [D5.1, D5.2]. Colorfulness (Hasler and
 Süsstrunk) is reported next to them, because the other three reward dull colors.</p>
@@ -518,6 +526,16 @@ Each experiment changes ONE setting compared with the baseline.</p>
 </table>
 <p>Figures: <code>comparison_validation.png</code> (bars), <code>comparison_curves_validation.png</code> (all runs per epoch),
 <code>curves_&lt;run&gt;.png</code> (train vs validation curves per run), <code>figures/&lt;run&gt;/triplets_validation.png</code>.</p>
+<p><img alt="Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run)." src="figures/outputs__colorization__figures__m2_comparison__comparison_validation.png" /></p>
+<p><em>Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run).</em></p>
+<p><img alt="Figure 4.2: validation metrics per epoch, all runs on one chart." src="figures/outputs__colorization__figures__m2_comparison__comparison_curves_validation.png" /></p>
+<p><em>Figure 4.2: validation metrics per epoch, all runs on one chart.</em></p>
+<p><img alt="Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned." src="figures/outputs__colorization__figures__m2_comparison__curves_unet-l1-finetuned.png" /></p>
+<p><em>Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned.</em></p>
+<p><img alt="Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth." src="figures/outputs__colorization__figures__colorization__m2__unet-l1-finetuned__triplets_va" /></p>
+<p><em>Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth.</em></p>
+<p><img alt="Figure 4.5: final model, best and worst validation photos by PSNR." src="figures/outputs__colorization__figures__colorization__m2__unet-l1-finetuned__best_worst_" /></p>
+<p><em>Figure 4.5: final model, best and worst validation photos by PSNR.</em></p>
 <p><strong>Baseline findings (6 Dec):</strong>
 - <strong>Fidelity:</strong> it beats the grayscale bound on PSNR (+1.26 dB) and MAE (12.3 vs 14.9 on 0–255). SSIM is
   about equal, because SSIM mostly measures structure, which the gray image already has.
@@ -666,6 +684,10 @@ Each experiment changes ONE setting compared with the baseline.</p>
   from Kaggle (<code>colorization/m2/*-test</code>).</p>
 <p>Figures: <code>comparison_test.png</code> (bars), <code>examples_test.png</code> (fixed-seed test images: gray | ours | ECCV16 |
 SIGGRAPH17 | ground truth).</p>
+<p><img alt="Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound." src="figures/outputs__colorization__benchmark__comparison_test.png" /></p>
+<p><em>Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound.</em></p>
+<p><img alt="Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth." src="figures/outputs__colorization__benchmark__examples_test.png" /></p>
+<p><em>Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth.</em></p>
 <h3>6. Final selection</h3>
 <p><strong>Final model: <code>colorization/m2/unet-l1-finetuned</code></strong> (scratch ResNet encoder fine-tuned at lr 3e-5, L1 loss,
 best epoch 25 of 30). Recorded in <code>DECISIONS.md</code> on 2026-12-08.
@@ -1337,6 +1359,8 @@ scores BLEU-4 0.569 and CIDEr 0.393 on validation, so BLEU alone cannot show tha
 </tbody>
 </table>
 <p>Unique = share of distinct captions among the 899. Chart: <code>outputs/captioning/figures/caption__m4__final/comparison_validation.png</code>.</p>
+<p><img alt="Figure 5.1: every decoder and decoding setting on validation, with the reference rows." src="figures/outputs__captioning__figures__caption__m4__final__comparison_validation.png" /></p>
+<p><em>Figure 5.1: every decoder and decoding setting on validation, with the reference rows.</em></p>
 <p><strong>Training</strong> (<code>outputs/captioning/training/m4/&lt;run&gt;/curves.png</code>; best epoch = highest validation CIDEr of greedy captions):</p>
 <table>
 <thead>
@@ -1382,6 +1406,10 @@ scores BLEU-4 0.569 and CIDEr 0.393 on validation, so BLEU alone cannot show tha
 <p>Every run passed the frozen-encoder check (cached features unchanged after training). In epoch 1 every run wrote
 fewer than 6% distinct captions (the trainer warns of a collapse below 10%), in epoch 2 between 7.3% and 10.3%, and
 from epoch 3 on always more than 12.5%.</p>
+<p><img alt="Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch." src="figures/outputs__captioning__training__m4__lstm-baseline__curves.png" /></p>
+<p><em>Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch.</em></p>
+<p><img alt="Figure 5.3: the same curves for the attention LSTM." src="figures/outputs__captioning__training__m4__attention__curves.png" /></p>
+<p><em>Figure 5.3: the same curves for the attention LSTM.</em></p>
 <h4>What the results show</h4>
 <ol>
 <li><strong>Every decoder beats the constant caption on CIDEr</strong> (0.47-0.77 against 0.39), so the captions depend on the
@@ -1413,6 +1441,8 @@ from epoch 3 on always more than 12.5%.</p>
 <li>The regularizer may contribute. For a caption of a given length, its penalty is smallest when every position gets
   the same total attention, and uniform weights do exactly that. We did not train without it, so we cannot say how much it matters.</li>
 </ul>
+<p><img alt="Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos)." src="figures/outputs__captioning__figures__caption__m4__attention__attention_validation.png" /></p>
+<p><em>Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos).</em></p>
 <h3>6. Final selection rule (written before the runs)</h3>
 <p>Among the <strong>main-encoder</strong> runs (scratch ResNet; the ResNet-50 run is excluded, team plan section 7), and over every
 decoding tried on validation, take the highest <strong>validation CIDEr</strong>. If two are within 0.01 CIDEr, take the one with
@@ -1515,6 +1545,12 @@ the training captions; the most common one, "this bird has wings that are brown 
 constant baseline's sentence), is written for 25.1% of the images. The model has learned to pick a template and
 fill in the wing and belly colours from the image. That is enough for CIDEr 0.775 against 0.405 for the fixed
 sentence, but it is a narrow description of the bird.</p>
+<p><img alt="Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions." src="figures/outputs__captioning__figures__caption__m4__final__examples_test.png" /></p>
+<p><em>Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions.</em></p>
+<p><img alt="Figure 6.2: final model, best test photos by per-image CIDEr." src="figures/outputs__captioning__figures__caption__m4__final__best_test.png" /></p>
+<p><em>Figure 6.2: final model, best test photos by per-image CIDEr.</em></p>
+<p><img alt="Figure 6.3: final model, worst test photos by per-image CIDEr." src="figures/outputs__captioning__figures__caption__m4__final__worst_test.png" /></p>
+<p><em>Figure 6.3: final model, worst test photos by per-image CIDEr.</em></p>
 <h3>References</h3>
 <ul>
 <li>K. Xu et al., "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention", ICML 2015.</li>
@@ -1584,8 +1620,8 @@ per-epoch curves, its final validation metrics and its checkpoint folder. Experi
 <p><img alt="mlflow_val_psnr_curves" src="figures/colorization_m2__mlflow_val_psnr_curves.png" /></p>
 <h2>8. Reproducibility</h2>
 <p><em>Member 5. A fresh Colab session (Tesla T4, Python 3.13.18, torch 2.14.1+cu130) cloned
-<code>main</code> at commit <code>ca03acf Demo: test_data with 12 validation photos as examples (2026-12-16)</code> and ran everything below with <code>notebooks/member5_integration_launcher.ipynb</code> on
-2026-12-16 22:44 UTC. Logs: <code>Final_evaluation/logs/</code>.</em></p>
+<code>main</code> at commit <code>9144cae Report figures in the member sections, predict defaults to the final models, tests package, remove duplicate results folder (2026-12-17)</code> and ran everything below with <code>notebooks/member5_integration_launcher.ipynb</code> on
+2026-12-16 23:41 UTC. Logs: <code>Final_evaluation/logs/</code>.</em></p>
 <h3>8.1 Shared assets (team plan, section 2)</h3>
 <table>
 <thead>
@@ -1632,44 +1668,44 @@ per-epoch curves, its final validation metrics and its checkpoint folder. Experi
 <tr>
 <td>tests</td>
 <td>unit test suite</td>
-<td>FAIL</td>
-<td>245 tests; FAILED (failures=1, errors=13, skipped=2)</td>
-<td>94.6</td>
+<td>PASS</td>
+<td>250 tests; OK (skipped=2)</td>
+<td>98.2</td>
 </tr>
 <tr>
 <td>smoke: classification</td>
 <td>predict (EfficientNet-B3, random weights)</td>
 <td>PASS</td>
 <td></td>
-<td>5.4</td>
+<td>5.5</td>
 </tr>
 <tr>
 <td>smoke: classification</td>
 <td>evaluate (scratch ResNet)</td>
 <td>PASS</td>
 <td></td>
-<td>7.8</td>
+<td>8.0</td>
 </tr>
 <tr>
 <td>smoke: classification</td>
 <td>evaluate (EfficientNet-B3)</td>
 <td>PASS</td>
 <td></td>
-<td>13.0</td>
+<td>12.0</td>
 </tr>
 <tr>
 <td>smoke: classification</td>
 <td>train (scratch ResNet)</td>
 <td>PASS</td>
 <td></td>
-<td>9.4</td>
+<td>9.5</td>
 </tr>
 <tr>
 <td>smoke: classification</td>
 <td>train (ResNet-50)</td>
 <td>PASS</td>
 <td></td>
-<td>16.8</td>
+<td>15.9</td>
 </tr>
 <tr>
 <td>smoke: colorization</td>
@@ -1683,21 +1719,21 @@ per-epoch curves, its final validation metrics and its checkpoint folder. Experi
 <td>train (U-Net, fine-tuned encoder)</td>
 <td>PASS</td>
 <td></td>
-<td>21.5</td>
+<td>20.8</td>
 </tr>
 <tr>
 <td>smoke: colorization</td>
 <td>evaluate (test pipeline, 2 batches)</td>
 <td>PASS</td>
 <td></td>
-<td>12.3</td>
+<td>12.2</td>
 </tr>
 <tr>
 <td>smoke: caption</td>
 <td>train (LSTM, 3 batches)</td>
 <td>PASS</td>
 <td></td>
-<td>11.8</td>
+<td>12.1</td>
 </tr>
 </tbody>
 </table>
@@ -2017,7 +2053,6 @@ python -m src.cli predict --config configs/caption_lstm.yaml --checkpoint output
 <ul>
 <li><strong>setup / git lfs install</strong>: exit code 1</li>
 <li><strong>setup / git lfs pull</strong>: exit code 1</li>
-<li><strong>tests / unit test suite</strong>: 245 tests; FAILED (failures=1, errors=13, skipped=2)</li>
 </ul>
 <h2>10. Team contributions</h2>
 <p><strong>Member 1 (Colorization data and evaluation).</strong> Member 1: the encoder checkpoint check; the Lab conversion; the dataset with the grayscale exclusion, augmentation and

@@ -17,8 +17,8 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
   "weighted_f1": 0.71875,
   "test_samples": 32,
   "total_training_seconds": 2112.8990415820035,
-  "test_inference_seconds_end_to_end": 4.1315946029999395,
-  "test_inference_seconds_per_image": 0.1291123313437481,
+  "test_inference_seconds_end_to_end": 3.626180520999924,
+  "test_inference_seconds_per_image": 0.11331814128124762,
   "test_timing_method": "wall-clock around the full DataLoader iteration, including preprocessing and transfers; CUDA synchronized at end",
   "input_crop_size": 300,
   "averaging_methods": "macro and weighted; per-class scores are one-vs-rest"

@@ -1,6 +1,6 @@
 # TeamXX: From Pixels to Language, Milestones 1 and 2 report
 
-CSE 485/488 Deep Learning · commit `ca03acf` · built 2026-12-16
+CSE 485/488 Deep Learning · commit `9144cae` · built 2026-12-16
 
 ## 1. Introduction
 
@@ -18,7 +18,7 @@ the final models only.
 | 2.1 Colorization | U-Net on the scratch ResNet, fine-tuned, L1 loss | PSNR 23.92 dB, SSIM 0.9236, colorfulness 19.3 (real photos 37.9) | gray image: 22.68 dB, 0.9238; Zhang SIGGRAPH17: 23.73 dB, 0.9248 |
 | 2.2 Captioning | LSTM decoder, beam search (k = 3) | BLEU-4 0.669, CIDEr 0.775, 1.9% distinct captions | one constant caption: 0.576, 0.405; BLIP zero-shot: 0.075, 0.034 |
 
-Every number in this table was checked against its committed result file (section 8.4). Code: <https://github.com/TokaElsaayed/Deep-project> at commit `ca03acf`.
+Every number in this table was checked against its committed result file (section 8.4). Code: <https://github.com/TokaElsaayed/Deep-project> at commit `9144cae`.
 
 ![Demo: one validation photo through the three final models](figures/demo_grid.png)
 
@@ -149,6 +149,14 @@ results are in `docs/report/colorization_models_experiments.md`.
 - **Augmentation:** random crop and horizontal flip, on train only. No color augmentation, because the colors are the
   label [D3.5].
 
+![Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target).](figures/outputs__colorization__eda__lab_examples.png)
+
+*Figure 1.1: eight train photos, each split into L (the model input) and a, b (the color target).*
+
+![Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed.](figures/outputs__colorization__eda__augmentation_examples.png)
+
+*Figure 1.2: training augmentation, random crop and horizontal flip only; the colors are never changed.*
+
 ### 2. What the training colors look like
 
 Train split only, 5,088 images (`outputs/colorization/eda/`).
@@ -157,6 +165,14 @@ Train split only, 5,088 images (`outputs/colorization/eda/`).
 - **Colors lean warm:** b has mean +9.1, and a has mean −2.6. The safe guess for a model is a brownish color, not gray.
 - **Strong bird colors are small, rare patches.** A loss averaged over pixels gives them little weight, so dull
   predictions are the expected failure.
+
+![Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray.](figures/outputs__colorization__eda__ab_histogram.png)
+
+*Figure 2.1: the a and b values of all train pixels (log scale), jointly and one channel at a time; most pixels are close to gray.*
+
+![Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo.](figures/outputs__colorization__eda__colorfulness.png)
+
+*Figure 2.2: colorfulness (Hasler and Süsstrunk) and mean color strength (chroma) per train photo.*
 
 ### 3. Metrics and the lower bound
 
@@ -304,6 +320,26 @@ Each experiment changes ONE setting compared with the baseline.
 Figures: `comparison_validation.png` (bars), `comparison_curves_validation.png` (all runs per epoch),
 `curves_<run>.png` (train vs validation curves per run), `figures/<run>/triplets_validation.png`.
 
+![Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run).](figures/outputs__colorization__figures__m2_comparison__comparison_validation.png)
+
+*Figure 4.1: the four runs and the grayscale lower bound on validation (best epoch of each run).*
+
+![Figure 4.2: validation metrics per epoch, all runs on one chart.](figures/outputs__colorization__figures__m2_comparison__comparison_curves_validation.png)
+
+*Figure 4.2: validation metrics per epoch, all runs on one chart.*
+
+![Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned.](figures/outputs__colorization__figures__m2_comparison__curves_unet-l1-finetuned.png)
+
+*Figure 4.3: training vs validation curves of the final model, unet-l1-finetuned.*
+
+![Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth.](figures/outputs__colorization__figures__colorization__m2__unet-l1-finetuned__triplets_va)
+
+*Figure 4.4: final model on validation photos: grayscale input, our colorization, ground truth.*
+
+![Figure 4.5: final model, best and worst validation photos by PSNR.](figures/outputs__colorization__figures__colorization__m2__unet-l1-finetuned__best_worst_)
+
+*Figure 4.5: final model, best and worst validation photos by PSNR.*
+
 **Baseline findings (6 Dec):**
 - **Fidelity:** it beats the grayscale bound on PSNR (+1.26 dB) and MAE (12.3 vs 14.9 on 0–255). SSIM is
   about equal, because SSIM mostly measures structure, which the gray image already has.
@@ -413,6 +449,14 @@ Test split, 5,790 images, 2026-12-08 (MLflow runs `colorization/m2/unet-l1-finet
 
 Figures: `comparison_test.png` (bars), `examples_test.png` (fixed-seed test images: gray | ours | ECCV16 |
 SIGGRAPH17 | ground truth).
+
+![Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound.](figures/outputs__colorization__benchmark__comparison_test.png)
+
+*Figure 5.1: test split (5,790 photos): ours, Zhang ECCV16, Zhang SIGGRAPH17 and the grayscale lower bound.*
+
+![Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth.](figures/outputs__colorization__benchmark__examples_test.png)
+
+*Figure 5.2: six test photos picked with seed 42: gray | ours | ECCV16 | SIGGRAPH17 | ground truth.*
 
 ### 6. Final selection
 
@@ -742,6 +786,10 @@ scores BLEU-4 0.569 and CIDEr 0.393 on validation, so BLEU alone cannot show tha
 
 Unique = share of distinct captions among the 899. Chart: `outputs/captioning/figures/caption__m4__final/comparison_validation.png`.
 
+![Figure 5.1: every decoder and decoding setting on validation, with the reference rows.](figures/outputs__captioning__figures__caption__m4__final__comparison_validation.png)
+
+*Figure 5.1: every decoder and decoding setting on validation, with the reference rows.*
+
 **Training** (`outputs/captioning/training/m4/<run>/curves.png`; best epoch = highest validation CIDEr of greedy captions):
 
 | Run | Epochs run | Best epoch | Val. loss at best | Val. CIDEr (greedy) at best |
@@ -754,6 +802,14 @@ Unique = share of distinct captions among the 899. Chart: `outputs/captioning/fi
 Every run passed the frozen-encoder check (cached features unchanged after training). In epoch 1 every run wrote
 fewer than 6% distinct captions (the trainer warns of a collapse below 10%), in epoch 2 between 7.3% and 10.3%, and
 from epoch 3 on always more than 12.5%.
+
+![Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch.](figures/outputs__captioning__training__m4__lstm-baseline__curves.png)
+
+*Figure 5.2: LSTM baseline (the final model) per epoch: training vs validation loss, validation BLEU-4 and CIDEr, and the share of distinct captions; dashed line = best epoch.*
+
+![Figure 5.3: the same curves for the attention LSTM.](figures/outputs__captioning__training__m4__attention__curves.png)
+
+*Figure 5.3: the same curves for the attention LSTM.*
 
 #### What the results show
 
@@ -785,6 +841,10 @@ from epoch 3 on always more than 12.5%.
   uses, which is consistent with the small difference between the two decoders.
 - The regularizer may contribute. For a caption of a given length, its penalty is smallest when every position gets
   the same total attention, and uniform weights do exactly that. We did not train without it, so we cannot say how much it matters.
+
+![Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos).](figures/outputs__captioning__figures__caption__m4__attention__attention_validation.png)
+
+*Figure 5.4: attention heatmaps per generated word (attention LSTM, greedy, validation photos).*
 
 ### 6. Final selection rule (written before the runs)
 
@@ -821,6 +881,18 @@ the training captions; the most common one, "this bird has wings that are brown 
 constant baseline's sentence), is written for 25.1% of the images. The model has learned to pick a template and
 fill in the wing and belly colours from the image. That is enough for CIDEr 0.775 against 0.405 for the fixed
 sentence, but it is a narrow description of the bird.
+
+![Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions.](figures/outputs__captioning__figures__caption__m4__final__examples_test.png)
+
+*Figure 6.1: final model on test photos picked at random (seed 42): generated caption and reference captions.*
+
+![Figure 6.2: final model, best test photos by per-image CIDEr.](figures/outputs__captioning__figures__caption__m4__final__best_test.png)
+
+*Figure 6.2: final model, best test photos by per-image CIDEr.*
+
+![Figure 6.3: final model, worst test photos by per-image CIDEr.](figures/outputs__captioning__figures__caption__m4__final__worst_test.png)
+
+*Figure 6.3: final model, worst test photos by per-image CIDEr.*
 
 ### References
 
@@ -873,8 +945,8 @@ Member 2's MLflow screenshots of the colorization runs (2026-12-08):
 ## 8. Reproducibility
 
 *Member 5. A fresh Colab session (Tesla T4, Python 3.13.18, torch 2.14.1+cu130) cloned
-`main` at commit `ca03acf Demo: test_data with 12 validation photos as examples (2026-12-16)` and ran everything below with `notebooks/member5_integration_launcher.ipynb` on
-2026-12-16 22:44 UTC. Logs: `Final_evaluation/logs/`.*
+`main` at commit `9144cae Report figures in the member sections, predict defaults to the final models, tests package, remove duplicate results folder (2026-12-17)` and ran everything below with `notebooks/member5_integration_launcher.ipynb` on
+2026-12-16 23:41 UTC. Logs: `Final_evaluation/logs/`.*
 
 ### 8.1 Shared assets (team plan, section 2)
 
@@ -888,16 +960,16 @@ Member 2's MLflow screenshots of the colorization runs (2026-12-08):
 
 | section | check | status | detail | seconds |
 |---|---|---|---|---|
-| tests | unit test suite | FAIL | 245 tests; FAILED (failures=1, errors=13, skipped=2) | 94.6 |
-| smoke: classification | predict (EfficientNet-B3, random weights) | PASS |  | 5.4 |
-| smoke: classification | evaluate (scratch ResNet) | PASS |  | 7.8 |
-| smoke: classification | evaluate (EfficientNet-B3) | PASS |  | 13.0 |
-| smoke: classification | train (scratch ResNet) | PASS |  | 9.4 |
-| smoke: classification | train (ResNet-50) | PASS |  | 16.8 |
+| tests | unit test suite | PASS | 250 tests; OK (skipped=2) | 98.2 |
+| smoke: classification | predict (EfficientNet-B3, random weights) | PASS |  | 5.5 |
+| smoke: classification | evaluate (scratch ResNet) | PASS |  | 8.0 |
+| smoke: classification | evaluate (EfficientNet-B3) | PASS |  | 12.0 |
+| smoke: classification | train (scratch ResNet) | PASS |  | 9.5 |
+| smoke: classification | train (ResNet-50) | PASS |  | 15.9 |
 | smoke: colorization | predict (random weights) | PASS |  | 5.7 |
-| smoke: colorization | train (U-Net, fine-tuned encoder) | PASS |  | 21.5 |
-| smoke: colorization | evaluate (test pipeline, 2 batches) | PASS |  | 12.3 |
-| smoke: caption | train (LSTM, 3 batches) | PASS |  | 11.8 |
+| smoke: colorization | train (U-Net, fine-tuned encoder) | PASS |  | 20.8 |
+| smoke: colorization | evaluate (test pipeline, 2 batches) | PASS |  | 12.2 |
+| smoke: caption | train (LSTM, 3 batches) | PASS |  | 12.1 |
 
 ### 8.3 Numbers reproduced on this machine
 
@@ -1035,7 +1107,6 @@ Checks that failed in the reproducibility run (section 8):
 
 - **setup / git lfs install**: exit code 1
 - **setup / git lfs pull**: exit code 1
-- **tests / unit test suite**: 245 tests; FAILED (failures=1, errors=13, skipped=2)
 
 
 ## 10. Team contributions
