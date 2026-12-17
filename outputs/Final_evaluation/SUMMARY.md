@@ -116,4 +116,4 @@
 | `final_models_manifest.json` | path, size and SHA-256 of the 3 final checkpoints |
 | `demo/` | demo photos, outputs, `demo_grid.png`, `demo_results.json`, `demo_commands.sh` |
 | `tracking/` | the MLflow stores of this run, one CSV per experiment, `experiments.csv`, screenshots, the committed result tables |
-| `report/` | the final combined report, `CSE485-CSE488_Deep_Learning_Report.pdf` (from the later run at `f18db71`; this summary's checks are from the run before it) |
+| `report/` | the final combined report, `CSE485-CSE488_Deep_Learning_Report.pdf` (24-page final version; this summary's checks are from an earlier run) |
