@@ -4,20 +4,24 @@ One scratch-trained CNN encoder (CUB-200-2011 birds) is the backbone of three ta
 colorization of grayscale photos, and caption generation. Setup and the exact training and inference commands for
 every task: [Setup and run commands](#setup-and-run-commands).
 
+**Final report (Milestones 1 and 2):** `outputs/Final_evaluation/report/CSE485-CSE488_Deep_Learning_Report.pdf`.
+Working notes (transfer learning, tuning, bug post-mortem, audit, the handoffs and the colorization decisions):
+`docs/PROJECT_NOTES.md`.
+
 ## Milestone 1 at a glance: bird species classification (CUB-200-2011)
 
 | Model | Test accuracy | Details |
 |---|---:|---|
 | Scratch ResNet (Experiment 9) | 56.04% | `outputs/baseline/README.md` |
-| ResNet-50, fine-tuned | 66.29% | `TRANSFER_LEARNING.md` |
+| ResNet-50, fine-tuned | 66.29% | `docs/PROJECT_NOTES.md`, section 1 |
 | **EfficientNet-B3, frozen backbone (final model)** | **70.31%** | selected on validation accuracy |
 | *Benchmark:* CLIP ViT-B/16, zero-shot / linear probe | 55.32% / 80.32% | external pretrained model on our split; `docs/report/benchmark.md` |
 
 - **Report text** (metrics, model selection, analysis, limitations): `docs/report/milestone1_report.md`
 - **Benchmark** against published results and CLIP: `docs/report/benchmark.md`
 - **Grad-CAM:** `outputs/gradcam/observations.md`
-- **Bug post-mortem** (22.6% vs 56.04%): `docs/report/bug_postmortem.md`
-- **Hyperparameter tuning:** `HYPERPARAMETER_TUNING.md`, `outputs/hyperparameter_tuning/README.md`
+- **Bug post-mortem** (22.6% vs 56.04%): `docs/PROJECT_NOTES.md`, section 3
+- **Hyperparameter tuning:** `docs/PROJECT_NOTES.md`, section 2, `outputs/hyperparameter_tuning/README.md`
 
 Everything runs through the CLI or a module entry point; notebooks only launch them (`notebooks/colab_launcher.ipynb`):
 
@@ -112,7 +116,7 @@ python -m src.cli predict  --task classification --config configs/cls_efficientn
 ```
 
 The configs point to the committed checkpoints, so `evaluate` and `predict` work right after cloning.
-Hyperparameter tuning: `HYPERPARAMETER_TUNING.md`. Grad-CAM: `python -m src.visualization.gradcam_report --config configs/gradcam.yaml`.
+Hyperparameter tuning: `docs/PROJECT_NOTES.md`, section 2. Grad-CAM: `python -m src.visualization.gradcam_report --config configs/gradcam.yaml`.
 
 ### Task 2.1: colorization (final model: `configs/colorization_l1_finetuned.yaml`)
 

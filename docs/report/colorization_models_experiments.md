@@ -3,7 +3,7 @@
 Member 2's report sections (team plan, section 1), for Member 5 to combine into the report. Every number comes
 from the MLflow run named next to its table (team plan, section 6) and from the files named next to it
 (`outputs/colorization/figures/`, `outputs/colorization/benchmark/`). Data, metrics and their explanations are Member 1's sections
-(`docs/report/colorization_HANDOFF.md`, `colorization_decisions.md`).
+(`docs/PROJECT_NOTES.md`, sections 6 and 7).
 
 ## 1. Models
 

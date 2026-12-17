@@ -36,7 +36,7 @@ fixed:
   batch_size: 64
   # All recorded tuning and final runs (Kaggle, 2026-10-30 to 11-02) were trained with a
   # stride-1 stem, because src/models/scratch_resnet.py used 1 at the time. Experiment 9
-  # itself used 2 (docs/report/bug_postmortem.md). Kept at 1 so the recorded runs stay
+  # itself used 2 (docs/PROJECT_NOTES.md, section 3). Kept at 1 so the recorded runs stay
   # reproducible; set to 2 to tune the Experiment 9 architecture instead.
   stem_stride: 1
 

@@ -7,7 +7,7 @@
 > Tracker: experiment `cub200-captioning`, run names in the tables.
 
 Data, vocabulary, features and metrics are Member 3's (`docs/report/captioning_data.md`,
-`docs/report/captioning_HANDOFF.md`). This section uses them as they are.
+`docs/PROJECT_NOTES.md`, section 8). This section uses them as they are.
 
 ## 1. What the decoder receives
 

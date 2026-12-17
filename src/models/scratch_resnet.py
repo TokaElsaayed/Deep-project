@@ -49,7 +49,7 @@ class ScratchResNet(nn.Module):
     was trained with 2, so a 128x128 input reaches the last stage as an 8x8 map. With 1 the
     same weights load without error (a stride has no parameters) but see 2x larger feature
     maps than in training; that mismatch caused the 22.6% evaluation bug
-    (docs/report/bug_postmortem.md). The recorded hyperparameter-tuning runs used 1.
+    (docs/PROJECT_NOTES.md, section 3). The recorded hyperparameter-tuning runs used 1.
     """
 
     def __init__(self, num_classes=200, dropout=0.3, stem_stride=EXPERIMENT_9_STEM_STRIDE):

@@ -34,7 +34,7 @@ The winner is chosen on validation accuracy; the test split was only used for re
 
 ## Important: these runs use stem stride 1
 
-All runs here were made from branch `hyperparameter-tuning` (commit `65257bf`), where `ScratchResNet` had stem stride 1. The reported Experiment 9 model (`outputs/baseline/best.pth`, 53.39% val / 56.04% test) used stride 2 (see `docs/report/bug_postmortem.md`). Consequences:
+All runs here were made from branch `hyperparameter-tuning` (commit `65257bf`), where `ScratchResNet` had stem stride 1. The reported Experiment 9 model (`outputs/baseline/best.pth`, 53.39% val / 56.04% test) used stride 2 (see `docs/PROJECT_NOTES.md`, section 3). Consequences:
 
 - The "Baseline" row is **not** a retrain of the same network as Experiment 9. It uses the same hyperparameters on the stride-1 variant, which keeps 2× larger feature maps (16×16 vs 8×8 in the last stage). That is why it differs from Experiment 9 (53.06% vs 53.39% val, 56.96% vs 56.04% test).
 - Within this table the comparison is fair: all four runs share the stride-1 architecture, seed, data and recipe, and differ only in `max_lr` and `weight_decay`.

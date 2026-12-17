@@ -38,7 +38,7 @@ Train a convolutional neural network from random initialization to classify 200 
 
 TTA averages predictions from the original and horizontally flipped versions of each test image. It is reported separately from standard test accuracy.
 
-Verification (2026-12-01): `scripts/diagnose_scratch_eval.py --split test` reproduced the standard test accuracy exactly (3,247 / 5,794 = 56.04%) with a stride-2 stem. An earlier evaluation that reported 22.6% loaded this checkpoint into a stride-1 model; see `docs/report/bug_postmortem.md`.
+Verification (2026-12-01): `scripts/diagnose_scratch_eval.py --split test` reproduced the standard test accuracy exactly (3,247 / 5,794 = 56.04%) with a stride-2 stem. An earlier evaluation that reported 22.6% loaded this checkpoint into a stride-1 model; see `docs/PROJECT_NOTES.md`, section 3.
 
 ## Artifacts
 - `best.pth`: best model checkpoint

@@ -1,4 +1,4 @@
-"""Guards against the 22.6% vs 56.04% evaluation bug (docs/report/bug_postmortem.md).
+"""Guards against the 22.6% vs 56.04% evaluation bug (docs/PROJECT_NOTES.md, section 3).
 
 Fast tests run on CPU in seconds. The slow test downloads CUB_test and evaluates the
 Experiment 9 checkpoint on the full test split. Enable it with RUN_SLOW=1 (GPU recommended):

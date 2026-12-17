@@ -1,6 +1,6 @@
 # Task 2.1 colorization: data and evaluation (Member 1)
 
-The reason behind each choice is in `docs/report/colorization_decisions.md` (entry numbers in brackets). The models and
+The reason behind each choice is in `docs/PROJECT_NOTES.md`, section 7 (entry numbers in brackets). The models and
 results are in `docs/report/colorization_models_experiments.md`.
 
 ## 1. Data

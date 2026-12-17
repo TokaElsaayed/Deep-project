@@ -116,7 +116,7 @@ def transfer_runs(root: Path) -> list[BackfillRun]:
                            + (f"; {metrics_path.relative_to(root)}" if selected else ""),
                            selected=str(selected).lower(),
                            note="" if selected else "not selected on validation; test metrics only in the superseded "
-                                                    "notebook CSV (docs/report/transfer_results_verification.md)"),
+                                                    "notebook CSV (docs/PROJECT_NOTES.md, section 4)"),
                 params={"model": model, "stage": stage, "pretrained": "ImageNet", "input_size": metrics["input_crop_size"],
                         "batch_size": config["training"]["batch_size"], "mixed_precision": config["training"]["mixed_precision"],
                         "fine_tune_backbone_blocks": config["training"]["fine_tune_backbone_blocks"] if stage == "fine_tuning" else 0,

@@ -26,8 +26,8 @@
 All of them are also in the MLflow experiment `cub200-classification` (see section 8).
 
 **Verification:**
-- The scratch result was reproduced exactly: 3,247 of 5,794 images correct (`docs/report/bug_postmortem.md`). It was reproduced again through the new CLI on Colab (`python -m src.cli evaluate --config configs/cls_scratch_resnet.yaml`, 2026-12-01): 56.04% standard, 56.54% with flip TTA. The reported TTA value is 56.56%, so that is 1 image apart, from mixed-precision rounding.
-- The EfficientNet-B3 result was reproduced to within 1 image (`docs/report/transfer_results_verification.md`).
+- The scratch result was reproduced exactly: 3,247 of 5,794 images correct (`docs/PROJECT_NOTES.md`, section 3). It was reproduced again through the new CLI on Colab (`python -m src.cli evaluate --config configs/cls_scratch_resnet.yaml`, 2026-12-01): 56.04% standard, 56.54% with flip TTA. The reported TTA value is 56.56%, so that is 1 image apart, from mixed-precision rounding.
+- The EfficientNet-B3 result was reproduced to within 1 image (`docs/PROJECT_NOTES.md`, section 4).
 
 ## 3. Metrics
 
