@@ -72,7 +72,7 @@ Python 3.9 or newer and PyTorch. Training needs a GPU; the project was trained o
 
 ```bash
 git clone https://github.com/TokaElsaayed/Deep-project.git && cd Deep-project
-git lfs install && git lfs pull              # the Milestone 1 transfer checkpoints are Git LFS files
+git lfs install && git lfs pull              # the large model checkpoints (transfer, colorization) are Git LFS files
 python -m venv .venv                         # on Colab/Kaggle, skip the venv: torch is already installed
 .venv\Scripts\activate                       # Windows; Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
@@ -96,6 +96,9 @@ python -m src.cli predict --task classification --image bird.jpg   # species (Ef
 python -m src.cli predict --task colorization   --image bird.jpg   # saves the colorized photo
 python -m src.cli predict --task caption        --image bird.jpg   # prints the caption (beam search, k = 3)
 ```
+
+`bird.jpg` stands for any bird photo. The repo has 12 in `test_data/` (validation photos; `test_data/README.md` gives
+each one's species and a human caption), for example `--image test_data/Barn_Swallow_0066_130214.jpg`.
 
 | Option | Use |
 |---|---|
